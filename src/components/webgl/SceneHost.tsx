@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getQuality, type QualityTier } from "./quality";
 import type { SceneHandle, SceneModule } from "./engine";
 
-export type SceneName = "heroTerrain" | "pointSphere";
+export type SceneName = "heroGrid" | "heroTerrain" | "pointSphere";
 
 export interface SceneHostProps {
   scene: SceneName;
@@ -19,11 +19,14 @@ type SceneFactory = (opts: { color?: string }) => SceneModule;
 
 // Dynamic imports keep three.js + postprocessing out of the initial bundle.
 const sceneLoaders: Record<SceneName, () => Promise<SceneFactory>> = {
+  heroGrid: () => import("./scenes/heroGrid").then((m) => m.createHeroGrid),
   heroTerrain: () => import("./scenes/heroTerrain").then((m) => m.createHeroTerrain),
   pointSphere: () => import("./scenes/pointSphere").then((m) => m.createPointSphere),
 };
 
 const FALLBACK_GRADIENT: Record<SceneName, string> = {
+  heroGrid:
+    "radial-gradient(ellipse 70% 40% at 50% 85%, rgba(0,0,0,0.05), transparent 70%), #fff",
   heroTerrain:
     "radial-gradient(ellipse 80% 55% at 50% 100%, rgba(0,255,194,0.22), transparent 70%), #fff",
   pointSphere:
