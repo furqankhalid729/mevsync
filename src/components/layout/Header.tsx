@@ -1,0 +1,135 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/motion";
+import { navCta, navItems } from "@/content/nav";
+import { RollingLink } from "@/components/motion/RollingLink";
+import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
+
+export function Header() {
+  const pathname = usePathname();
+  const header = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpenRef = useRef(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    menuOpenRef.current = menuOpen;
+  }, [menuOpen]);
+
+  // Entrance + hide on scroll down / show on scroll up.
+  useGSAP(
+    () => {
+      const el = header.current;
+      if (!el) return;
+      const reduced = prefersReducedMotion();
+
+      if (!reduced) {
+        gsap.from(el, { yPercent: -100, opacity: 0, duration: 0.9, delay: 0.3 });
+      }
+
+      let hidden = false;
+      const toggle = (hide: boolean) => {
+        if (hide === hidden) return;
+        hidden = hide;
+        gsap.to(el, {
+          yPercent: hide ? -110 : 0,
+          duration: reduced ? 0 : 0.5,
+          overwrite: "auto",
+        });
+      };
+
+      ScrollTrigger.create({
+        start: 0,
+        end: "max",
+        onUpdate: (self) => {
+          if (menuOpenRef.current) return;
+          if (self.direction === 1 && self.scroll() > 120) toggle(true);
+          else if (self.direction === -1) toggle(false);
+        },
+      });
+    },
+    { scope: header },
+  );
+
+  // Theme swap over sections marked data-header-theme="dark". Re-run per route.
+  useGSAP(
+    () => {
+      const sections = gsap.utils.toArray<HTMLElement>(
+        '[data-header-theme="dark"]',
+      );
+      const triggers: ScrollTrigger[] = [];
+      const sync = () =>
+        setTheme(triggers.some((t) => t.isActive) ? "dark" : "light");
+
+      sections.forEach((section) => {
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top top+=40",
+            end: "bottom top+=40",
+            onToggle: sync,
+          }),
+        );
+      });
+      sync();
+    },
+    { dependencies: [pathname] },
+  );
+
+  const effectiveTheme = menuOpen ? "dark" : theme;
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }, []);
+
+  return (
+    <>
+      <header
+        ref={header}
+        data-theme={effectiveTheme}
+        className="fixed inset-x-0 top-0 z-50 text-black transition-colors duration-(--duration-default) ease-(--ease-default) data-[theme=dark]:text-white"
+      >
+        <div className="mx-auto grid max-w-[1800px] grid-cols-[1fr_auto_1fr] items-center px-5 py-4 md:px-8">
+          <Logo />
+
+          <nav aria-label="Primary" className="hidden lg:block">
+            <ul className="flex items-center gap-8 text-sm font-medium uppercase">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <RollingLink href={item.href}>{item.label}</RollingLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="col-start-3 flex items-center justify-end gap-6">
+            <RollingLink
+              href={navCta.href}
+              className="hidden text-sm font-medium uppercase md:inline-flex"
+            >
+              {navCta.label}
+            </RollingLink>
+            <button
+              ref={menuButton}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+              className="text-sm font-medium uppercase lg:hidden"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+      </header>
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
+    </>
+  );
+}
