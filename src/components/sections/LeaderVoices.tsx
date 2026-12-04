@@ -13,8 +13,8 @@ import type { Voice } from "@/types/content";
  * Voices carousel. Two tracks slide together around a fixed centre: company
  * wordmarks on top, avatars below. The centred item is sharp; neighbours are
  * faded and blurred. The active avatar's accent ring fills over ADVANCE_MS and
- * the carousel slides on when it completes. Hovering or focusing the section
- * pauses the ring; reduced motion turns auto-advance off.
+ * the carousel slides on when it completes. The ring pauses while the section
+ * is off screen; reduced motion turns auto-advance off.
  *
  * PLACEHOLDER: company marks are glyph + wordmark stand-ins (same as the logo
  * row); swap for real client logos later.
@@ -56,7 +56,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
   const reduced = usePrefersReducedMotion();
   const n = voices.length;
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(true);
   const root = useRef<HTMLElement>(null);
 
   const go = (i: number) => setActive(((i % n) + n) % n);
@@ -74,6 +74,15 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
     },
     { dependencies: [active], scope: root },
   );
+
+  // The timer only runs while the section is on screen.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setPaused(!e.isIntersecting), { threshold: 0.35 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Keyboard: arrows move between voices while focus is inside the section.
   useEffect(() => {
@@ -95,10 +104,6 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
       ref={root}
       aria-labelledby={`${uid}-heading`}
       aria-roledescription="carousel"
-      onPointerEnter={() => setPaused(true)}
-      onPointerLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
       className="relative overflow-hidden bg-[#f7f7f7] py-20 text-black md:py-24"
     >
       <div
@@ -178,7 +183,6 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
                 {on ? (
                   // Timer ring: fills over ADVANCE_MS, then the carousel advances.
                   <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute inset-0 -rotate-90">
-                    <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-black/10" />
                     <circle
                       key={active}
                       cx="50"
@@ -186,7 +190,8 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
                       r="47"
                       fill="none"
                       stroke="var(--color-accent)"
-                      strokeWidth="3"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
                       pathLength={1}
                       strokeDasharray="1"
                       strokeDashoffset={reduced ? 0 : 1}
