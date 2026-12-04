@@ -13,6 +13,7 @@ import { MobileMenu } from "./MobileMenu";
 export function Header() {
   const pathname = usePathname();
   const header = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuOpenRef = useRef(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
@@ -22,7 +23,8 @@ export function Header() {
     menuOpenRef.current = menuOpen;
   }, [menuOpen]);
 
-  // Entrance + hide on scroll down / show on scroll up.
+  // Entrance for the whole header; on scroll only the centre nav slides away
+  // (down = hide, up = show) while the logo and CTA stay in place.
   useGSAP(
     () => {
       const el = header.current;
@@ -35,10 +37,13 @@ export function Header() {
 
       let hidden = false;
       const toggle = (hide: boolean) => {
-        if (hide === hidden) return;
+        const navEl = nav.current;
+        if (!navEl || hide === hidden) return;
         hidden = hide;
-        gsap.to(el, {
-          yPercent: hide ? -110 : 0,
+        // autoAlpha also sets visibility:hidden, so hidden links can't be tabbed to.
+        gsap.to(navEl, {
+          yPercent: hide ? -150 : 0,
+          autoAlpha: hide ? 0 : 1,
           duration: reduced ? 0 : 0.5,
           overwrite: "auto",
         });
@@ -99,11 +104,11 @@ export function Header() {
         <div className="header-container grid grid-cols-[1fr_auto] items-center py-6 md:pt-[60px] md:pb-12 lg:grid-cols-[1fr_auto_1fr]">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden justify-self-center lg:block">
+          <nav ref={nav} aria-label="Primary" className="hidden justify-self-center lg:block">
             <ul className="-mx-2.5 flex items-center">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <RollingLink href={item.href} className="text-body-xs px-[21px] py-2.5 uppercase">
+                  <RollingLink href={item.href} className="px-[18px] py-2.5 text-[13px] leading-[18px] tracking-[-0.02em] uppercase">
                     {item.label}
                   </RollingLink>
                 </li>

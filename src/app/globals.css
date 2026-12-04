@@ -61,7 +61,7 @@
   --spacing-lg: 64px;
   --spacing-safe-area: 24px;
   --layout-page-width: 1440px;
-  --layout-header-max: 1440px;
+  --layout-header-max: 1250px;
 }
 
 @media (min-width: 768px) {
