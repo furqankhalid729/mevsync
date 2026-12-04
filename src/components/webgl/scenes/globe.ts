@@ -6,6 +6,7 @@ import {
   Color,
   FrontSide,
   Group,
+  LineSegments,
   Mesh,
   PerspectiveCamera,
   Points,
@@ -129,16 +130,24 @@ const pinVert = /* glsl */ `
   uniform float uTime;
   uniform float uPixelRatio;
   uniform float uReveal;
+  uniform float uCycle;
   attribute float aSeed;
+  attribute float aArrive;   // seconds into the cycle when a link lands here
   varying float vA;
   void main() {
     vec4 world = modelMatrix * vec4(position, 1.0);
     vec3 wn = normalize(world.xyz);
     float facing = dot(wn, normalize(cameraPosition - world.xyz));
+    float t = mod(uTime, uCycle);
+    float since = t - aArrive;
+    // Dim until reached, then a quick flash that settles into a steady glow.
+    float lit = step(0.0, since);
+    float flash = lit * exp(-max(since, 0.0) * 3.0);
+    float fadeOut = 1.0 - smoothstep(uCycle - 0.9, uCycle, t);
     float pulse = 0.5 + 0.5 * sin(uTime * 2.2 + aSeed * 6.28);
-    vA = smoothstep(0.05, 0.35, facing) * uReveal;
+    vA = smoothstep(0.05, 0.35, facing) * uReveal * (0.3 + 0.7 * lit * fadeOut + flash);
     vec4 mv = viewMatrix * world;
-    gl_PointSize = (7.0 + pulse * 9.0) * uPixelRatio * (8.0 / -mv.z);
+    gl_PointSize = (6.0 + pulse * 5.0 * lit + flash * 18.0) * uPixelRatio * (8.0 / -mv.z);
     gl_Position = projectionMatrix * mv;
   }
 `;
@@ -152,6 +161,46 @@ const pinFrag = /* glsl */ `
     float core = smoothstep(0.18, 0.0, d);
     float ring = smoothstep(0.5, 0.35, d) * smoothstep(0.25, 0.4, d) * 0.6;
     gl_FragColor = vec4(mix(uColor, vec3(1.0), core * 0.6) * (core + ring) * vA, 1.0);
+  }
+`;
+
+/*
+ * Links: lifted great-circle arcs drawn one after another. Each grows from
+ * its start pin with a bright head, then stays as a faint trace until the
+ * whole network fades and the sequence starts again.
+ */
+const arcVert = /* glsl */ `
+  uniform float uTime;
+  uniform float uReveal;
+  uniform float uCycle;
+  uniform float uDraw;
+  attribute float aT;       // 0..1 along the arc
+  attribute float aStart;   // seconds into the cycle when this arc starts
+  varying float vA;
+  varying float vHead;
+  void main() {
+    vec4 world = modelMatrix * vec4(position, 1.0);
+    vec3 wn = normalize(world.xyz);
+    float facing = dot(wn, normalize(cameraPosition - world.xyz));
+    float t = mod(uTime, uCycle);
+    float grow = clamp((t - aStart) / uDraw, 0.0, 1.0);
+    float drawn = step(aT, grow) * step(0.0001, grow);
+    // Bright head travelling along, a softer tail, a faint settled trace.
+    float head = smoothstep(grow - 0.22, grow, aT) * (1.0 - step(0.999, grow));
+    float fadeOut = 1.0 - smoothstep(uCycle - 0.9, uCycle, t);
+    vHead = head;
+    vA = drawn * (0.28 + head * 0.9) * fadeOut * smoothstep(-0.1, 0.25, facing) * uReveal;
+    gl_Position = projectionMatrix * viewMatrix * world;
+  }
+`;
+
+const arcFrag = /* glsl */ `
+  uniform vec3 uColor;
+  varying float vA;
+  varying float vHead;
+  void main() {
+    vec3 col = mix(uColor, vec3(0.9, 1.0, 0.96), vHead * 0.7);
+    gl_FragColor = vec4(col * vA, 1.0);
   }
 `;
 
@@ -187,6 +236,20 @@ const PINS: [number, number][] = [
   [24, 62],
   [-30, -8],
 ];
+
+// Pin order the links travel in: 1 -> 2 -> 3 ... and back to the start.
+const LINKS: [number, number][] = [
+  [0, 1],
+  [1, 3],
+  [3, 4],
+  [4, 2],
+  [2, 5],
+  [5, 0],
+];
+const LINK_STEP = 1.35; // seconds between link starts
+const LINK_DRAW = 1.1; // seconds for one link to draw
+const LINK_HOLD = 2.4; // full network stays up before fading
+const CYCLE = LINKS.length * LINK_STEP + LINK_DRAW + LINK_HOLD;
 
 function fromLatLon(lat: number, lon: number, r: number): [number, number, number] {
   const phi = (lat * Math.PI) / 180;
@@ -316,20 +379,80 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
         pp[i * 3 + 2] = z;
         ps[i] = i / PINS.length;
       });
+      // When each pin is first reached in the link sequence.
+      const arrive = new Float32Array(PINS.length).fill(CYCLE);
+      arrive[LINKS[0][0]] = 0;
+      LINKS.forEach(([, to], i) => {
+        arrive[to] = Math.min(arrive[to], i * LINK_STEP + LINK_DRAW);
+      });
       const pinGeo = new BufferGeometry();
       pinGeo.setAttribute("position", new BufferAttribute(pp, 3));
       pinGeo.setAttribute("aSeed", new BufferAttribute(ps, 1));
+      pinGeo.setAttribute("aArrive", new BufferAttribute(arrive, 1));
       globe.add(
         new Points(
           pinGeo,
           new ShaderMaterial({
-            uniforms: { uTime: time, uPixelRatio: pixelRatio, uReveal: reveal, uColor: { value: accent } },
+            uniforms: {
+              uTime: time,
+              uPixelRatio: pixelRatio,
+              uReveal: reveal,
+              uCycle: { value: CYCLE },
+              uColor: { value: accent },
+            },
             vertexShader: pinVert,
             fragmentShader: pinFrag,
             ...additive,
           }),
         ),
       );
+
+      // Links: great-circle arcs between pins, lifted off the surface in
+      // proportion to their length.
+      const SEG = 80;
+      const arcPos: number[] = [];
+      const arcT: number[] = [];
+      const arcStart: number[] = [];
+      const arcIndex: number[] = [];
+      LINKS.forEach(([from, to], li) => {
+        const A = fromLatLon(PINS[from][0], PINS[from][1], 1);
+        const B = fromLatLon(PINS[to][0], PINS[to][1], 1);
+        const omega = Math.acos(Math.min(1, Math.max(-1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
+        const lift = 0.05 + 0.3 * (omega / Math.PI);
+        const base = arcPos.length / 3;
+        for (let s = 0; s <= SEG; s++) {
+          const u = s / SEG;
+          const ka = Math.sin((1 - u) * omega) / Math.sin(omega);
+          const kb = Math.sin(u * omega) / Math.sin(omega);
+          const r = 1.01 + lift * Math.sin(Math.PI * u);
+          arcPos.push((A[0] * ka + B[0] * kb) * r, (A[1] * ka + B[1] * kb) * r, (A[2] * ka + B[2] * kb) * r);
+          arcT.push(u);
+          arcStart.push(li * LINK_STEP);
+          if (s > 0) arcIndex.push(base + s - 1, base + s);
+        }
+      });
+      const arcGeo = new BufferGeometry();
+      arcGeo.setAttribute("position", new BufferAttribute(new Float32Array(arcPos), 3));
+      arcGeo.setAttribute("aT", new BufferAttribute(new Float32Array(arcT), 1));
+      arcGeo.setAttribute("aStart", new BufferAttribute(new Float32Array(arcStart), 1));
+      arcGeo.setIndex(arcIndex);
+      const arcs = new LineSegments(
+        arcGeo,
+        new ShaderMaterial({
+          uniforms: {
+            uTime: time,
+            uReveal: reveal,
+            uCycle: { value: CYCLE },
+            uDraw: { value: LINK_DRAW },
+            uColor: { value: accent },
+          },
+          vertexShader: arcVert,
+          fragmentShader: arcFrag,
+          ...additive,
+        }),
+      );
+      arcs.frustumCulled = false;
+      globe.add(arcs);
 
       globe.rotation.x = 0.32;
       scene.add(globe);
