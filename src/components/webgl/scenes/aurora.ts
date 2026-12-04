@@ -1,15 +1,9 @@
 import {
   AdditiveBlending,
-  BoxGeometry,
   BufferAttribute,
   BufferGeometry,
   Color,
-  EdgesGeometry,
-  Group,
-  LineBasicMaterial,
-  LineSegments,
   Mesh,
-  MeshBasicMaterial,
   PerspectiveCamera,
   PlaneGeometry,
   Points,
@@ -26,15 +20,11 @@ export interface AuroraOptions {
 
 /*
  * Dark night landscape for the statement section: a procedural mountain
- * valley lit from behind by moving aurora curtains, a starfield, low mist,
- * and a glowing lattice beam standing in the valley.
+ * valley lit from behind by moving aurora curtains, a starfield and low mist.
  *
  * Everything is procedural (no models or textures). Draw order: sky glow and
  * stars -> aurora curtains -> terrain (depth tested, occludes the sky) ->
- * mist -> beam.
- *
- * BRANDING NOTE: the leaning beam echoes the hero's "/" motif; swap it with
- * the hero centerpiece in the rebrand phase.
+ * mist.
  */
 
 const FOG = new Color("#04100c");
@@ -228,7 +218,7 @@ const starFrag = /* glsl */ `
 
 /* ------------------------------------------------------------------- scene */
 
-export function createAurora(opts: AuroraOptions = {}): SceneModule {
+export function createAurora(_opts: AuroraOptions = {}): SceneModule {
   const scene = new Scene();
   const camera = new PerspectiveCamera(42, 1, 0.1, 200);
   const CAM = { x: 0, y: 2.6, z: 14 };
@@ -236,19 +226,13 @@ export function createAurora(opts: AuroraOptions = {}): SceneModule {
   camera.position.set(CAM.x, CAM.y, CAM.z);
   camera.lookAt(LOOK.x, LOOK.y, LOOK.z);
 
-  const accent = new Color(opts.color ?? "#00ffc2");
   const glow = new Color("#1fd38f");
   const time = { value: 0 };
   const reveal = { value: 0 };
   const pixelRatio = { value: 1 };
   const curtainMats: ShaderMaterial[] = [];
   const pointer = { x: 0, y: 0 };
-  const beamPivot = new Group();
-  const beamSpin = new Group();
-  beamPivot.add(beamSpin);
   let revealTween: gsap.core.Timeline | null = null;
-  let beamLine: LineBasicMaterial | null = null;
-  let beamFill: MeshBasicMaterial | null = null;
 
   return {
     id: "aurora",
@@ -258,7 +242,7 @@ export function createAurora(opts: AuroraOptions = {}): SceneModule {
     depth: true,
     post: {
       bloom: { intensity: 1.1, threshold: 0.12, smoothing: 0.5, radius: 0.75 },
-      vignette: { offset: 0.25, darkness: 0.75 },
+      vignette: { offset: 0.3, darkness: 0.4 },
     },
 
     init({ quality }: SceneInitContext) {
@@ -370,32 +354,9 @@ export function createAurora(opts: AuroraOptions = {}): SceneModule {
       mist.renderOrder = 3;
       scene.add(mist);
 
-      // Beam: translucent glowing prism with bright edges.
-      const box = new BoxGeometry(0.75, 6.2, 0.75);
-      beamFill = new MeshBasicMaterial({
-        color: accent,
-        transparent: true,
-        opacity: 0,
-        blending: AdditiveBlending,
-        depthWrite: false,
-      });
-      beamLine = new LineBasicMaterial({ color: accent, transparent: true, opacity: 0, depthWrite: false });
-      const fill = new Mesh(box, beamFill);
-      const edges = new LineSegments(new EdgesGeometry(box), beamLine);
-      fill.renderOrder = 4;
-      edges.renderOrder = 5;
-      beamSpin.add(fill, edges);
-      beamPivot.position.set(0.2, 3.2, -1.5);
-      beamPivot.rotation.set(0.05, 0, -0.42);
-      beamPivot.scale.set(1, 0.001, 1);
-      scene.add(beamPivot);
-
       revealTween = gsap
         .timeline({ delay: 0.1 })
-        .to(reveal, { value: 1, duration: 2.4, ease: "power2.out" }, 0)
-        .to(beamPivot.scale, { y: 1, duration: 1.6, ease: "expo.out" }, 0.6)
-        .to(beamLine, { opacity: 1, duration: 0.8 }, 0.6)
-        .to(beamFill, { opacity: 0.16, duration: 1.2 }, 0.8);
+        .to(reveal, { value: 1, duration: 2.4, ease: "power2.out" }, 0);
     },
 
     resize(w, h, dpr) {
@@ -419,16 +380,11 @@ export function createAurora(opts: AuroraOptions = {}): SceneModule {
       camera.position.x = CAM.x + pointer.x * 1.2;
       camera.position.y = CAM.y + pointer.y * 0.5 + (state.progress - 0.5) * -0.8;
       camera.lookAt(LOOK.x + pointer.x * 1.5, LOOK.y, LOOK.z);
-
-      beamSpin.rotation.y += dt * 0.25;
-      beamPivot.position.y = 3.2 + Math.sin(state.time * 0.7) * 0.08;
     },
 
     dispose() {
       revealTween?.kill();
       revealTween = null;
-      beamLine = null;
-      beamFill = null;
       curtainMats.length = 0;
     },
   };

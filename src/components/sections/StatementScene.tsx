@@ -11,10 +11,18 @@ export function StatementScene({ data }: { data: DisplayText }) {
   return (
     <section
       data-header-theme="dark"
-      className={`relative isolate flex items-center overflow-hidden py-28 text-white ${aurora ? "min-h-svh bg-[#04100c]" : "min-h-[85svh] bg-black"}`}
+      className={`relative isolate flex items-center overflow-hidden bg-black py-28 text-white ${aurora ? "min-h-svh" : "min-h-[85svh]"}`}
     >
       {data.scene ? (
-        <SceneHost scene={data.scene} className="absolute inset-0 -z-10" />
+        <SceneHost
+          scene={data.scene}
+          className={
+            aurora
+              ? // Landscape held to the page max width, every edge melting into black.
+                "absolute inset-y-0 left-1/2 -z-10 w-[min(100vw,var(--layout-header-max))] -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent),linear-gradient(to_bottom,transparent,#000_10%,#000_82%,transparent)]"
+              : "absolute inset-0 -z-10"
+          }
+        />
       ) : null}
       <div className="content-container flex flex-col items-center gap-8 text-center">
         {data.eyebrow ? (
