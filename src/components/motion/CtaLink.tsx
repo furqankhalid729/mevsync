@@ -8,13 +8,15 @@ interface CtaLinkProps {
   className?: string;
   /** "sm": compact link. "lg": hero CTA (body-lg, bold, 10px hit padding). */
   size?: "sm" | "lg";
+  /** Trailing glyph; "↓" for in-page jumps. */
+  arrow?: string;
 }
 
 /**
  * Text CTA with an accent underline that wipes out to the right and back in
  * from the left on hover, plus a nudging arrow.
  */
-export function CtaLink({ href, children, className, size = "sm" }: CtaLinkProps) {
+export function CtaLink({ href, children, className, size = "sm", arrow = "→" }: CtaLinkProps) {
   return (
     <Link
       href={href}
@@ -39,7 +41,7 @@ export function CtaLink({ href, children, className, size = "sm" }: CtaLinkProps
         aria-hidden="true"
         className="transition-transform duration-(--duration-arrow) ease-(--ease-default) group-hover:translate-x-1 motion-reduce:transition-none"
       >
-        →
+        {arrow}
       </span>
     </Link>
   );

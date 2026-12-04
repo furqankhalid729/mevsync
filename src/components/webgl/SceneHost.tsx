@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getQuality, type QualityTier } from "./quality";
 import type { SceneHandle, SceneModule } from "./engine";
 
-export type SceneName = "heroGrid" | "heroTerrain" | "pointSphere" | "aurora" | "flowField";
+export type SceneName = "heroGrid" | "heroTerrain" | "pointSphere" | "aurora" | "flowField" | "globe";
 
 export interface SceneHostProps {
   scene: SceneName;
@@ -24,6 +24,7 @@ const sceneLoaders: Record<SceneName, () => Promise<SceneFactory>> = {
   pointSphere: () => import("./scenes/pointSphere").then((m) => m.createPointSphere),
   aurora: () => import("./scenes/aurora").then((m) => m.createAurora),
   flowField: () => import("./scenes/flowField").then((m) => m.createFlowField),
+  globe: () => import("./scenes/globe").then((m) => m.createGlobe),
 };
 
 const FALLBACK_GRADIENT: Record<SceneName, string> = {
@@ -35,6 +36,8 @@ const FALLBACK_GRADIENT: Record<SceneName, string> = {
     "radial-gradient(circle at 50% 50%, rgba(0,255,194,0.18), transparent 45%), #000",
   aurora:
     "radial-gradient(ellipse 90% 45% at 50% 30%, rgba(31,211,143,0.28), transparent 70%), linear-gradient(#04100c, #020806)",
+  globe:
+    "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 38%, rgba(0,255,194,0.22) 41%, transparent 52%), #000",
   flowField:
     "radial-gradient(ellipse 70% 30% at 50% 50%, rgba(31,211,143,0.18), transparent 70%), #010403",
 };

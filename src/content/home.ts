@@ -39,7 +39,7 @@ const voiceSeeds: [string, string, string, string][] = [
   ["Rafael Costa", "Managing Director, Lumen", "A partner that cares about the outcome more than the deliverable. Placeholder quote.", "rafael"],
 ];
 
-const voices: Voice[] = voiceSeeds.map(([name, role, quote, seed]) => ({
+export const voices: Voice[] = voiceSeeds.map(([name, role, quote, seed]) => ({
   name,
   role,
   quote,
@@ -54,7 +54,7 @@ const studio = (city: string, seeds: string[]): { label: string; href: string; i
   ),
 });
 
-const studios = [
+export const studios = [
   studio("Studio North", ["n1", "n2", "n3", "n4", "n5"]),
   studio("Studio South", ["s1", "s2", "s3", "s4", "s5"]),
 ];
