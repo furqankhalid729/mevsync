@@ -21,7 +21,7 @@ export function HeroDisplay({ data }: { data: DisplayText }) {
           {data.scene ? (
             <SceneHost
               scene={data.scene}
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[calc(100%+200px)] w-screen -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[calc(100%+200px)] w-[min(100vw,var(--layout-header-max))] -translate-x-1/2 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] -translate-y-1/2"
             />
           ) : null}
           <div className="relative z-1 flex w-full flex-col items-center">
