@@ -60,8 +60,8 @@
   --spacing-xs: 14px;
   --spacing-lg: 64px;
   --spacing-safe-area: 24px;
-  --layout-page-width: 1440px;
-  --layout-header-max: 1250px;
+  --layout-page-width: 1350px;
+  --layout-header-max: 1350px;
 }
 
 @media (min-width: 768px) {
