@@ -110,14 +110,15 @@ export const home: { slices: Slice[] } = {
     {
       type: "marquee",
       variant: "awards",
+      title: "Recognised by the industry. 60+ awards and counting.",
       items: [
-        { label: "Design Awards", href: "/awards" },
-        { label: "Web Honors", href: "/awards" },
-        { label: "Brand Prize", href: "/awards" },
-        { label: "Craft Guild", href: "/awards" },
-        { label: "Digital Medal", href: "/awards" },
-        { label: "Studio of the Year", href: "/awards" },
-      ].map((item, i) => ({ ...item, label: `${item.label} (${[12, 8, 21, 5, 14, 3][i]})` })),
+        { label: "Design Awards", value: "12", href: "/awards" },
+        { label: "Web Honors", value: "8", href: "/awards" },
+        { label: "Brand Prize", value: "21", href: "/awards" },
+        { label: "Craft Guild", value: "5", href: "/awards" },
+        { label: "Digital Medal", value: "14", href: "/awards" },
+        { label: "Studio of the Year", value: "3", href: "/awards" },
+      ],
     },
     { type: "scroll_anchor", id: "work" },
     {

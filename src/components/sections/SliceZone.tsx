@@ -31,7 +31,7 @@ function renderSlice(slice: Slice) {
         case "stats":
           return <StatsMarquee title={slice.title} items={slice.items} />;
         case "awards":
-          return <AwardsMarquee items={slice.items} />;
+          return <AwardsMarquee title={slice.title} items={slice.items} />;
       }
       return null;
     case "card_grid":
