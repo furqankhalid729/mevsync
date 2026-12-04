@@ -142,7 +142,7 @@ export const home: { slices: Slice[] } = {
     {
       type: "card_grid_small",
       title: "Insights",
-      subtitle: "Ideas, stories and perspectives",
+      subtitle: "Ideas, stories and perspectives.",
       cards: insightCards,
       cta: { label: "Explore all insights", href: "/insights" },
     },
