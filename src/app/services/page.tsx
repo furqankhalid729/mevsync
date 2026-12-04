@@ -45,15 +45,16 @@ export default function ServicesPage() {
     <div data-header-theme="dark" className="bg-black text-white">
       {/* Intro + the four services */}
       <section className="content-container pt-40 pb-24 md:pt-52 md:pb-32">
-        <div className="mx-auto max-w-[680px] text-center">
+        <div className="mx-auto max-w-[820px] text-center">
           <SectionHeading
             as="h1"
             title="Services"
             subtitle="What we make."
             tone="dark"
-            className="text-[clamp(2.5rem,6vw,5.5rem)]! font-medium tracking-[-0.05em]"
+            className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
+            subtitleClassName="text-[#4a4a4a]"
           />
-          <p className="text-body-md mx-auto mt-8 max-w-[540px] text-white">
+          <p className="text-body-md mx-auto mt-8 max-w-[780px] text-white">
             We build brands, digital experiences and content, then keep improving them with you.
             Each service brings strategy, design and technology together around a clear need, from a
             focused project to a long-term partnership.
@@ -90,14 +91,15 @@ export default function ServicesPage() {
 
       {/* Programs */}
       <section aria-labelledby="programs-heading" className="content-container py-24 md:py-32">
-        <div id="programs-heading" className="mx-auto max-w-[680px] text-center">
+        <div id="programs-heading" className="mx-auto max-w-[1120px] text-center">
           <SectionHeading
             title="Programs"
             subtitle="Start with the challenge."
             tone="dark"
-            className="text-[clamp(2.5rem,6vw,5.5rem)]! font-medium tracking-[-0.05em]"
+            className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
+            subtitleClassName="text-[#4a4a4a]"
           />
-          <p className="text-body-md mx-auto mt-8 max-w-[540px] text-white">
+          <p className="text-body-md mx-auto mt-8 max-w-[780px] text-white">
             When the challenge is bigger than one service, our programs bring the right skills
             together around a specific moment of growth or change.
           </p>
