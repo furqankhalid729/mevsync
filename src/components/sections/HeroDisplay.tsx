@@ -14,14 +14,14 @@ import type { DisplayText } from "@/types/content";
  */
 export function HeroDisplay({ data }: { data: DisplayText }) {
   return (
-    <section className="relative">
+    <section className="relative overflow-x-clip">
       <div aria-hidden className="space-h-lg" />
       <div className="content-container max-w-(--layout-header-max)">
         <div className="relative w-full py-[80px]">
           {data.scene ? (
             <SceneHost
               scene={data.scene}
-              className="pointer-events-none absolute top-1/2 left-1/2 h-[calc(100%+200px)] w-[calc(100%+2*var(--spacing-safe-area))] max-w-[100vw] -translate-x-1/2 -translate-y-1/2"
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[calc(100%+200px)] w-screen -translate-x-1/2 -translate-y-1/2"
             />
           ) : null}
           <div className="relative z-1 flex w-full flex-col items-center">
