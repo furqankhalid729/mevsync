@@ -1,22 +1,120 @@
 "use client";
 
-import { useRef } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import { ParallaxImage } from "@/components/motion/ParallaxImage";
-import type { Img } from "@/types/content";
+import { usePrefersReducedMotion } from "@/lib/motion";
+import { CtaLink } from "@/components/motion/CtaLink";
+import { cn } from "@/lib/cn";
+import type { Img, Link as LinkData } from "@/types/content";
+
+interface Location {
+  label: string;
+  href?: string;
+  images: Img[];
+}
 
 interface PeopleGalleryProps {
   title: string;
   subtitle?: string;
-  images: Img[];
+  locations: Location[];
+  body?: string;
+  cta?: LinkData;
+}
+
+const SLIDE_MS = 4200;
+
+/**
+ * One studio location: images crossfade on a timer (paused off screen and
+ * under reduced motion), dots bottom-left pick a slide, the location chip
+ * bottom-right links to the studio page.
+ */
+function LocationSlider({ location, offset }: { location: Location; offset: number }) {
+  const reduced = usePrefersReducedMotion();
+  const root = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+  const [visible, setVisible] = useState(false);
+  const n = location.images.length;
+
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.3 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  // Restarts after every change (auto or picked), so a pick gets a full slot.
+  // `offset` staggers the two sliders so they never change together.
+  useEffect(() => {
+    if (reduced || !visible || n < 2) return;
+    const id = window.setTimeout(() => setIndex((i) => (i + 1) % n), SLIDE_MS + offset);
+    return () => window.clearTimeout(id);
+  }, [index, reduced, visible, n, offset]);
+
+  return (
+    <div
+      ref={root}
+      role="group"
+      aria-roledescription="slideshow"
+      aria-label={location.label}
+      className="relative aspect-[5/4] overflow-hidden rounded-md bg-gray-200"
+    >
+      {location.images.map((img, i) => (
+        <Image
+          key={img.src}
+          src={img.src}
+          alt={img.alt}
+          fill
+          sizes="(min-width: 640px) 640px, 92vw"
+          aria-hidden={i !== index}
+          className={cn(
+            "object-cover transition-[opacity,scale] duration-1000 ease-out motion-reduce:transition-none",
+            i === index ? "scale-100 opacity-100" : "scale-[1.04] opacity-0",
+          )}
+        />
+      ))}
+
+      <div className="absolute bottom-6 left-6 flex gap-1">
+        {location.images.map((img, i) => (
+          <button
+            key={img.src}
+            type="button"
+            aria-label={`Show photo ${i + 1} of ${n}`}
+            aria-current={i === index ? "true" : undefined}
+            onClick={() => setIndex(i)}
+            className="grid size-6 place-items-center"
+          >
+            <span
+              className={cn(
+                "size-2 rounded-full transition-colors duration-300",
+                i === index ? "bg-white" : "bg-white/45 hover:bg-white/80",
+              )}
+            />
+          </button>
+        ))}
+      </div>
+
+      {location.href ? (
+        <Link
+          href={location.href}
+          className="absolute right-6 bottom-6 rounded-sm bg-white/20 px-3 py-1.5 text-[14px] leading-none font-bold text-white/90 uppercase backdrop-blur-sm transition-colors hover:bg-white/30"
+        >
+          {location.label} <span aria-hidden>↗</span>
+        </Link>
+      ) : null}
+    </div>
+  );
 }
 
 /**
  * "Inspired by people." One oversized line of type that slides sideways as
- * the page scrolls (scrubbed), over a two-column photo grid at content width.
+ * the page scrolls (scrubbed), over two studio-location slideshows at content
+ * width, then a short paragraph and CTA.
  * Reduced motion: the line stays put and is clipped at the right edge.
  */
-export function PeopleGallery({ title, subtitle, images }: PeopleGalleryProps) {
+export function PeopleGallery({ title, subtitle, locations, body, cta }: PeopleGalleryProps) {
   const root = useRef<HTMLElement>(null);
   const line = useRef<HTMLHeadingElement>(null);
 
@@ -63,21 +161,22 @@ export function PeopleGallery({ title, subtitle, images }: PeopleGalleryProps) {
         {subtitle ? <span className="sr-only"> {subtitle}</span> : null}
       </h2>
 
-      <ul
-        aria-label="People gallery"
-        className="content-container mt-6 grid grid-cols-1 gap-x-7 gap-y-7 sm:grid-cols-2 md:mt-8"
-      >
-        {images.map((img) => (
-          <li key={img.src}>
-            <ParallaxImage
-              src={img.src}
-              alt={img.alt}
-              sizes="(min-width: 640px) 640px, 92vw"
-              className="aspect-[4/3] rounded-md"
-            />
-          </li>
+      <div className="content-container mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2 md:mt-8">
+        {locations.map((loc, i) => (
+          <LocationSlider key={loc.label} location={loc} offset={i * 1400} />
         ))}
-      </ul>
+      </div>
+
+      {body || cta ? (
+        <div className="content-container mt-20 flex flex-col items-center gap-14 text-center md:mt-28">
+          {body ? <p className="text-body-md max-w-[580px] text-black">{body}</p> : null}
+          {cta ? (
+            <CtaLink href={cta.href} size="lg" className="text-black">
+              {cta.label}
+            </CtaLink>
+          ) : null}
+        </div>
+      ) : null}
     </section>
   );
 }

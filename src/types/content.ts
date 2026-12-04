@@ -62,6 +62,14 @@ export type Slice =
   | { type: "card_grid"; title: string; subtitle?: string; cards: WorkCard[]; cta: Link }
   | { type: "card_grid_small"; title: string; subtitle?: string; cards: InsightCard[]; cta: Link }
   | { type: "leader_voices"; title: string; subtitle?: string; voices: Voice[] }
-  | { type: "inspired_by_people"; title: string; subtitle?: string; images: Img[] }
+  | {
+      type: "inspired_by_people";
+      title: string;
+      subtitle?: string;
+      /** One image slider per studio location. */
+      locations: { label: string; href?: string; images: Img[] }[];
+      body?: string;
+      cta?: Link;
+    }
   | { type: "vertical_spacing"; size: 72 | 100 | 152 | 200 | 256 }
   | { type: "scroll_anchor"; id: string };

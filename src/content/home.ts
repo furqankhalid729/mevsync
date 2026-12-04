@@ -46,13 +46,17 @@ const voices: Voice[] = voiceSeeds.map(([name, role, quote, seed]) => ({
   avatar: pic(`voice-${seed}`, 160, 160, `Portrait of ${name}`),
 }));
 
-const peopleImages: Img[] = [
-  pic("people-1", 900, 1200, "Placeholder photo: the team in a workshop"),
-  pic("people-2", 900, 1200, "Placeholder photo: a designer sketching"),
-  pic("people-3", 900, 1200, "Placeholder photo: an engineer at a desk"),
-  pic("people-4", 900, 1200, "Placeholder photo: a client meeting"),
-  pic("people-5", 900, 1200, "Placeholder photo: studio lunch"),
-  pic("people-6", 900, 1200, "Placeholder photo: a launch day celebration"),
+const studio = (city: string, seeds: string[]): { label: string; href: string; images: Img[] } => ({
+  label: city,
+  href: "/studio",
+  images: seeds.map((seed, i) =>
+    pic(`studio-${seed}`, 1200, 1000, `Placeholder photo ${i + 1} of the ${city} studio`),
+  ),
+});
+
+const studios = [
+  studio("Studio North", ["n1", "n2", "n3", "n4", "n5"]),
+  studio("Studio South", ["s1", "s2", "s3", "s4", "s5"]),
 ];
 
 export const home: { slices: Slice[] } = {
@@ -156,7 +160,9 @@ export const home: { slices: Slice[] } = {
       type: "inspired_by_people",
       title: "Inspired by people",
       subtitle: "The humans behind the work",
-      images: peopleImages,
+      locations: studios,
+      body: "Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy.",
+      cta: { label: "Explore the studio", href: "/studio" },
     },
   ],
 };

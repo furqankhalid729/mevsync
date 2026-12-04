@@ -45,7 +45,15 @@ function renderSlice(slice: Slice) {
     case "leader_voices":
       return <LeaderVoices title={slice.title} subtitle={slice.subtitle} voices={slice.voices} />;
     case "inspired_by_people":
-      return <PeopleGallery title={slice.title} subtitle={slice.subtitle} images={slice.images} />;
+      return (
+        <PeopleGallery
+          title={slice.title}
+          subtitle={slice.subtitle}
+          locations={slice.locations}
+          body={slice.body}
+          cta={slice.cta}
+        />
+      );
     case "vertical_spacing":
       return <Spacer size={slice.size} />;
     case "scroll_anchor":
