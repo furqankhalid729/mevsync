@@ -56,7 +56,7 @@ function Logo({ item, i }: { item: MarqueeItem; i: number }) {
 
 export function LogoMarquee({ title, items }: { title?: string; items: MarqueeItem[] }) {
   return (
-    <section aria-label="Clients we have worked with" className="pt-16 pb-6 lg:pt-24 lg:pb-8">
+    <section aria-label="Clients we have worked with" className="relative z-1 pt-6 pb-6">
       <div className="content-container grid items-center gap-10 lg:grid-cols-[220px_1fr] lg:gap-10">
         {title ? (
           <p className="text-body-md max-w-[220px] text-black">
