@@ -7,7 +7,7 @@ interface WorkGridProps {
   title: string;
   subtitle?: string;
   cards: WorkCardData[];
-  cta: Link;
+  cta?: Link;
   /** Short paragraph under the heading. */
   intro?: string;
   /** 2 (home) or 4 (inner pages, smaller cards). */
@@ -52,11 +52,13 @@ export function WorkGrid({ title, subtitle, cards, cta, intro, columns = 2 }: Wo
             </li>
           ))}
         </ul>
-        <div className="mt-12 md:mt-24 md:flex md:justify-center">
-          <CtaLink href={cta.href} size="lg" className="text-white">
-            {cta.label}
-          </CtaLink>
-        </div>
+        {cta ? (
+          <div className="mt-12 md:mt-24 md:flex md:justify-center">
+            <CtaLink href={cta.href} size="lg" className="text-white">
+              {cta.label}
+            </CtaLink>
+          </div>
+        ) : null}
       </div>
     </section>
   );

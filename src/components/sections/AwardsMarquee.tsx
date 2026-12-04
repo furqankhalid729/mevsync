@@ -1,4 +1,3 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Marquee } from "@/components/motion/Marquee";
 import type { MarqueeItem } from "@/types/content";
@@ -52,10 +51,8 @@ export function AwardsMarquee({ title, items }: { title?: string; items: Marquee
           itemClassName="gap-20 pr-20"
         >
           {items.map((item, i) => (
-            <Link
+            <div
               key={item.label}
-              href={item.href ?? "/awards"}
-              aria-label={item.value ? `${item.label}, ${item.value} awards` : item.label}
               className="group flex shrink-0 flex-col items-start gap-3 whitespace-nowrap"
             >
               <span className="flex h-12 items-center gap-2.5 text-white opacity-90 transition-opacity duration-(--duration-fast) group-hover:opacity-100">
@@ -67,7 +64,7 @@ export function AwardsMarquee({ title, items }: { title?: string; items: Marquee
                   ({item.value})
                 </span>
               ) : null}
-            </Link>
+            </div>
           ))}
         </Marquee>
       </div>

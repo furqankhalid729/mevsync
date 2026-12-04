@@ -75,7 +75,7 @@ export default function ServicesPage() {
       <LogoMarquee
         tone="dark"
         title="The ambitious brands we help move forward."
-        items={caseStudies.map((c) => ({ label: c.client, href: `/work/${c.slug}` }))}
+        items={caseStudies.map((c) => ({ label: c.client }))}
       />
 
       <WorkGrid
@@ -83,7 +83,7 @@ export default function ServicesPage() {
         subtitle="What we build."
         intro="Brands, digital experiences and content made to solve different business challenges."
         cards={workCards}
-        cta={{ label: "View all work", href: "/work" }}
+        cta={{ label: "See our impact", href: "/impact" }}
         columns={4}
       />
 
@@ -107,11 +107,6 @@ export default function ServicesPage() {
         <div className="mt-14 md:mt-20">
           <ProgramTiles programs={featuredPrograms} />
         </div>
-        <div className="mt-12 flex justify-center md:mt-20">
-          <CtaLink href="/programs" size="lg" className="text-white">
-            View all programs
-          </CtaLink>
-        </div>
       </section>
 
       <StatementScene
@@ -119,7 +114,7 @@ export default function ServicesPage() {
           eyebrow: "/ How we work",
           title: "Align what matters",
           body: "We bring business, creativity and technology together around one shared goal, working closely with your team so every decision stays focused on it.",
-          cta: { label: "Discover our method", href: "/method" },
+          cta: { label: "How we work", href: "/faqs#method" },
           scene: "flowField",
         }}
       />

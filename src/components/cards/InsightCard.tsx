@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import type { InsightCard as InsightCardData } from "@/types/content";
 
@@ -8,9 +7,7 @@ import type { InsightCard as InsightCardData } from "@/types/content";
  */
 export function InsightCard({ card }: { card: InsightCardData }) {
   return (
-    <Link
-      href={`/insights/${card.slug}`}
-      data-cursor="Read"
+    <article
       className="group flex flex-col gap-6 text-white"
     >
       <div className="relative overflow-hidden rounded-md bg-gray-900">
@@ -35,6 +32,6 @@ export function InsightCard({ card }: { card: InsightCardData }) {
         </span>
         {card.title}
       </h3>
-    </Link>
+    </article>
   );
 }

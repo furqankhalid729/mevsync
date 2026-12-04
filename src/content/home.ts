@@ -46,9 +46,8 @@ export const voices: Voice[] = voiceSeeds.map(([name, role, quote, seed]) => ({
   avatar: pic(`voice-${seed}`, 160, 160, `Portrait of ${name}`),
 }));
 
-const studio = (city: string, seeds: string[]): { label: string; href: string; images: Img[] } => ({
+const studio = (city: string, seeds: string[]): { label: string; images: Img[] } => ({
   label: city,
-  href: "/studio",
   images: seeds.map((seed, i) =>
     pic(`studio-${seed}`, 1200, 1000, `Placeholder photo ${i + 1} of the ${city} studio`),
   ),
@@ -75,7 +74,7 @@ export const home: { slices: Slice[] } = {
       type: "marquee",
       variant: "logos",
       title: "The ambitious brands we help move forward.",
-      items: caseStudies.map((c) => ({ label: c.client, href: `/work/${c.slug}` })),
+      items: caseStudies.map((c) => ({ label: c.client })),
     },
     {
       type: "display_text",
@@ -116,12 +115,12 @@ export const home: { slices: Slice[] } = {
       variant: "awards",
       title: "Recognised by the industry. 60+ awards and counting.",
       items: [
-        { label: "Design Awards", value: "12", href: "/awards" },
-        { label: "Web Honors", value: "8", href: "/awards" },
-        { label: "Brand Prize", value: "21", href: "/awards" },
-        { label: "Craft Guild", value: "5", href: "/awards" },
-        { label: "Digital Medal", value: "14", href: "/awards" },
-        { label: "Studio of the Year", value: "3", href: "/awards" },
+        { label: "Design Awards", value: "12" },
+        { label: "Web Honors", value: "8" },
+        { label: "Brand Prize", value: "21" },
+        { label: "Craft Guild", value: "5" },
+        { label: "Digital Medal", value: "14" },
+        { label: "Studio of the Year", value: "3" },
       ],
     },
     { type: "scroll_anchor", id: "work" },
@@ -130,7 +129,7 @@ export const home: { slices: Slice[] } = {
       title: "Work",
       subtitle: "what we build.",
       cards: workCards,
-      cta: { label: "View all work", href: "/work" },
+      cta: { label: "See our impact", href: "/impact" },
     },
     {
       type: "display_text",
@@ -139,7 +138,7 @@ export const home: { slices: Slice[] } = {
         eyebrow: "/ How we work",
         title: "Align what matters",
         body: "A repeatable method keeps strategy, design and engineering pointed at the same outcome from the first workshop to launch day.",
-        cta: { label: "Discover our method", href: "/method" },
+        cta: { label: "How we work", href: "/faqs#method" },
         scene: "flowField",
       },
     },
@@ -148,7 +147,6 @@ export const home: { slices: Slice[] } = {
       title: "Insights",
       subtitle: "Ideas, stories and perspectives.",
       cards: insightCards,
-      cta: { label: "Explore all insights", href: "/insights" },
     },
     {
       type: "leader_voices",
@@ -162,7 +160,7 @@ export const home: { slices: Slice[] } = {
       subtitle: "The humans behind the work",
       locations: studios,
       body: "Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy.",
-      cta: { label: "Explore the studio", href: "/studio" },
+      cta: { label: "Let's talk", href: "/contact" },
     },
   ],
 };

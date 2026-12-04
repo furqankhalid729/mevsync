@@ -43,7 +43,7 @@ export default function ImpactPage() {
         <LogoMarquee
           tone="dark"
           title="The ambitious brands we help move forward."
-          items={caseStudies.map((c) => ({ label: c.client, href: `/work/${c.slug}` }))}
+          items={caseStudies.map((c) => ({ label: c.client }))}
         />
       </div>
 
@@ -80,7 +80,6 @@ export default function ImpactPage() {
         subtitle="Project by project."
         intro="Every project starts with a different challenge. See how we approached each one and what we achieved alongside each team."
         cards={workCards}
-        cta={{ label: "View all work", href: "/work" }}
       />
 
       <section data-header-theme="dark" aria-labelledby="people-team-heading" className="bg-black py-24 md:py-32">
@@ -94,8 +93,8 @@ export default function ImpactPage() {
           <TeamCarousel people={team} />
         </div>
         <div className="mt-14 flex justify-center md:mt-20">
-          <CtaLink href="/studio" size="lg" className="text-white">
-            Discover the entire team
+          <CtaLink href="/contact" size="lg" className="text-white">
+            Talk to the team
           </CtaLink>
         </div>
       </section>
@@ -107,7 +106,7 @@ export default function ImpactPage() {
         subtitle="The humans behind the work"
         locations={studios}
         body="Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy."
-        cta={{ label: "Explore the studio", href: "/studio" }}
+        cta={{ label: "Let's talk", href: "/contact" }}
       />
     </div>
   );

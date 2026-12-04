@@ -7,7 +7,7 @@ interface InsightsGridProps {
   title: string;
   subtitle?: string;
   cards: InsightCardData[];
-  cta: Link;
+  cta?: Link;
 }
 
 /**
@@ -44,11 +44,13 @@ export function InsightsGrid({ title, subtitle, cards, cta }: InsightsGridProps)
             </li>
           ))}
         </ul>
-        <div className="mt-12 md:mt-24 md:flex md:justify-center">
-          <CtaLink href={cta.href} size="lg" className="text-white">
-            {cta.label}
-          </CtaLink>
-        </div>
+        {cta ? (
+          <div className="mt-12 md:mt-24 md:flex md:justify-center">
+            <CtaLink href={cta.href} size="lg" className="text-white">
+              {cta.label}
+            </CtaLink>
+          </div>
+        ) : null}
       </div>
     </section>
   );

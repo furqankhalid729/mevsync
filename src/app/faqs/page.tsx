@@ -52,8 +52,8 @@ export default function FaqsPage() {
           <TeamCarousel people={team} />
         </div>
         <div className="mt-14 flex justify-center md:mt-20">
-          <CtaLink href="/studio" size="lg" className="text-white">
-            Meet the team
+          <CtaLink href="/contact" size="lg" className="text-white">
+            Talk to the team
           </CtaLink>
         </div>
       </section>
@@ -62,7 +62,7 @@ export default function FaqsPage() {
         data={{
           title: "Empower brands",
           body: "We build the strategies, identities and digital experiences brands need to move forward with confidence.",
-          cta: { label: "View all work", href: "/work" },
+          cta: { label: "See our impact", href: "/impact" },
           scene: "pointSphere",
         }}
       />

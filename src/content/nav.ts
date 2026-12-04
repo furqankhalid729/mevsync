@@ -2,12 +2,8 @@ import type { Link } from "@/types/content";
 
 export const navItems: Link[] = [
   { label: "Impact", href: "/impact" },
-  { label: "Work", href: "/work" },
   { label: "Services", href: "/services" },
-  { label: "Programs", href: "/programs" },
-  { label: "Method", href: "/method" },
-  { label: "Insights", href: "/insights" },
-  { label: "Studio", href: "/studio" },
+  { label: "FAQs", href: "/faqs" },
 ];
 
 export const navCta: Link = { label: "Let's talk", href: "/contact" };
@@ -27,18 +23,19 @@ export const footerColumns: { title: string; links: Link[] }[] = [
     title: "Navigation",
     links: [
       { label: "Home", href: "/" },
-      { label: "Work", href: "/work" },
+      { label: "Impact", href: "/impact" },
       { label: "Services", href: "/services" },
-      { label: "Studio", href: "/studio" },
+      { label: "FAQs", href: "/faqs" },
       { label: "Contact", href: "/contact" },
     ],
   },
   {
-    title: "Resources",
+    title: "Services",
     links: [
-      { label: "Insights", href: "/insights" },
-      { label: "FAQs", href: "/faqs" },
-      { label: "Testimonials", href: "/testimonials" },
+      { label: "Branding", href: "/services#branding" },
+      { label: "Digital", href: "/services#digital" },
+      { label: "Labs", href: "/services#labs" },
+      { label: "Boost", href: "/services#boost" },
     ],
   },
 ];

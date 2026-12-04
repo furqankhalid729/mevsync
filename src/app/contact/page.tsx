@@ -65,11 +65,6 @@ export default function ContactPage() {
         <div className="mt-14 md:mt-20">
           <TeamCarousel people={team} />
         </div>
-        <div className="mt-14 flex justify-center md:mt-20">
-          <CtaLink href="/studio" size="lg" className="text-white">
-            Meet the team
-          </CtaLink>
-        </div>
       </section>
 
       <StatementScene
@@ -133,7 +128,6 @@ export default function ContactPage() {
         subtitle="The humans behind the work"
         locations={studios}
         body="Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy."
-        cta={{ label: "Explore the studio", href: "/studio" }}
       />
     </>
   );

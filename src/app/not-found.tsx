@@ -14,7 +14,7 @@ export default function NotFound() {
       <p className="mt-8 max-w-md text-lg text-gray-300">The page you are looking for moved, vanished or never existed.</p>
       <div className="mt-10 flex flex-wrap gap-8">
         <CtaLink href="/">Back home</CtaLink>
-        <CtaLink href="/work">See our work</CtaLink>
+        <CtaLink href="/impact">See our impact</CtaLink>
       </div>
     </section>
   );
