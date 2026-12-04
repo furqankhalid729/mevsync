@@ -109,7 +109,13 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
 
       <div className="content-container relative">
         <div id={`${uid}-heading`}>
-          <SectionHeading title={title} subtitle={subtitle} className="text-center font-medium tracking-[-0.04em]" />
+          <SectionHeading
+            title={title}
+            subtitle={subtitle}
+            className="mx-auto max-w-[860px] text-center font-medium tracking-[-0.05em]"
+            dotClassName="text-accent"
+            subtitleClassName="text-[#d2d2d2]"
+          />
         </div>
 
         {/* Company marks. */}
