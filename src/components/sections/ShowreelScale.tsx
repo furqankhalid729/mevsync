@@ -74,7 +74,8 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
             trigger: section.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: true,
+            // A short lag smooths wheel steps without feeling detached.
+            scrub: 0.6,
             invalidateOnRefresh: true,
           },
         });
@@ -96,8 +97,8 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
             width: () => mid().width,
             height: () => mid().height,
             borderRadius: 8,
-            duration: 0.55,
-            ease: "power2.inOut",
+            duration: 0.6,
+            ease: "none",
           },
           0,
         )
@@ -108,14 +109,14 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
               top: () => target().top,
               width: () => target().width,
               height: () => target().height,
-              duration: 0.45,
-              ease: "power2.inOut",
+              duration: 0.4,
+              ease: "sine.out",
             },
-            0.55,
+            0.6,
           )
           // Heading block rises from below the fold and settles as the
           // frame docks into its slot.
-          .fromTo(wrap, { y: () => st.clientHeight * 0.9 }, { y: 0, duration: 0.85, ease: "power1.out" }, 0.15);
+          .fromTo(wrap, { y: () => st.clientHeight * 0.9 }, { y: 0, duration: 0.9, ease: "none" }, 0.1);
       });
     },
     { scope: section },
