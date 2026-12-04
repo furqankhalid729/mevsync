@@ -23,8 +23,8 @@ export function Header() {
     menuOpenRef.current = menuOpen;
   }, [menuOpen]);
 
-  // Entrance for the whole header; on scroll only the centre nav slides away
-  // (down = hide, up = show) while the logo and CTA stay in place.
+  // Entrance for the whole header; the centre nav slides away once the page
+  // leaves the top and returns only at the top. Logo and CTA stay in place.
   useGSAP(
     () => {
       const el = header.current;
@@ -52,10 +52,11 @@ export function Header() {
       ScrollTrigger.create({
         start: 0,
         end: "max",
+        // Position-based, not direction-based: the links only come back
+        // once the page is scrolled back to the top of the hero.
         onUpdate: (self) => {
           if (menuOpenRef.current) return;
-          if (self.direction === 1 && self.scroll() > 120) toggle(true);
-          else if (self.direction === -1) toggle(false);
+          toggle(self.scroll() > 120);
         },
       });
     },
