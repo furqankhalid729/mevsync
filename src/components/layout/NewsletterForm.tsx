@@ -2,7 +2,7 @@
 
 import { useId, useState } from "react";
 
-/** UI only: no backend yet. */
+/** Pill-shaped email field with an arrow button. UI only: no backend yet. */
 export function NewsletterForm() {
   const id = useId();
   const [done, setDone] = useState(false);
@@ -13,29 +13,31 @@ export function NewsletterForm() {
         e.preventDefault();
         setDone(true);
       }}
-      className="w-full max-w-md"
+      className="w-full max-w-[360px]"
     >
       <label htmlFor={id} className="sr-only">
         Email address
       </label>
-      <div className="flex items-center border-b border-white/40 focus-within:border-accent">
+      <div className="flex h-14 items-center rounded-full border border-white/70 pr-2 pl-5 transition-colors focus-within:border-accent">
         <input
           id={id}
           type="email"
           required
-          placeholder="YOUR EMAIL HERE"
+          placeholder="Enter your email"
           autoComplete="email"
-          className="min-w-0 flex-1 bg-transparent py-3 text-sm uppercase text-white placeholder:text-gray-500 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
         />
         <button
           type="submit"
           aria-label="Subscribe"
-          className="px-2 py-3 text-lg text-white"
+          className="grid size-10 place-items-center rounded-full text-white transition-colors hover:bg-accent hover:text-black"
         >
-          →
+          <svg aria-hidden viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M4 12 12 4M5.5 4H12v6.5" />
+          </svg>
         </button>
       </div>
-      <p role="status" className="mt-2 min-h-5 text-xs text-gray-400">
+      <p role="status" className="mt-2 min-h-5 text-xs text-white/50">
         {done ? "Thanks! (Demo only, nothing was sent.)" : ""}
       </p>
     </form>
