@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { SectionHeading } from "@/components/sections/SectionHeading";
 import { LogoMarquee } from "@/components/sections/LogoMarquee";
 import { AwardsMarquee } from "@/components/sections/AwardsMarquee";
 import { WorkGrid } from "@/components/sections/WorkGrid";
@@ -7,6 +6,7 @@ import { StatementScene } from "@/components/sections/StatementScene";
 import { LeaderVoices } from "@/components/sections/LeaderVoices";
 import { PeopleGallery } from "@/components/sections/PeopleGallery";
 import { ImpactHero } from "@/components/pages/ImpactHero";
+import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
@@ -34,22 +34,6 @@ const workCards: WorkCard[] = caseStudies.slice(0, 8).map((c) => ({
 const awards: MarqueeItem[] =
   home.slices.flatMap((s) => (s.type === "marquee" && s.variant === "awards" ? s.items : []));
 
-/** Regular-weight "Title. subtitle" heading with a centred intro, as on the services page. */
-function Intro({ id, title, subtitle, children }: { id: string; title: string; subtitle?: string; children: string }) {
-  return (
-    <div id={id} className="mx-auto max-w-[1120px] text-center">
-      <SectionHeading
-        title={title}
-        subtitle={subtitle}
-        tone="dark"
-        className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
-        subtitleClassName="text-[#4a4a4a]"
-      />
-      <p className="text-body-md mx-auto mt-8 max-w-[640px] text-white">{children}</p>
-    </div>
-  );
-}
-
 export default function ImpactPage() {
   return (
     <div className="bg-black text-white">
@@ -69,10 +53,10 @@ export default function ImpactPage() {
         aria-labelledby="results-heading"
         className="content-container scroll-mt-24 py-24 md:py-32"
       >
-        <Intro id="results-heading" title="Measure what matters">
+        <PageIntro id="results-heading" title="Measure what matters">
           Every project has its own objective, from growth and reach to speed and scale. We measure
           the work against the outcomes that matter.
-        </Intro>
+        </PageIntro>
         <div className="mt-14 md:mt-20">
           <ImpactStatCards stats={impactCards} />
         </div>
@@ -101,10 +85,10 @@ export default function ImpactPage() {
 
       <section data-header-theme="dark" aria-labelledby="people-team-heading" className="bg-black py-24 md:py-32">
         <div className="content-container">
-          <Intro id="people-team-heading" title="People" subtitle="The team behind the work.">
+          <PageIntro id="people-team-heading" title="People" subtitle="The team behind the work.">
             Different perspectives, one shared way of working. Meet some of the people behind our
             projects.
-          </Intro>
+          </PageIntro>
         </div>
         <div className="mt-14 md:mt-20">
           <TeamCarousel people={team} />

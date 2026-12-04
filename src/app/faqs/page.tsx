@@ -1,31 +1,71 @@
 import type { Metadata } from "next";
-import { PageHero } from "@/components/pages/PageHero";
+import { PageIntro } from "@/components/pages/PageIntro";
+import { FaqList } from "@/components/pages/FaqList";
+import { TeamCarousel } from "@/components/pages/TeamCarousel";
+import { StatementScene } from "@/components/sections/StatementScene";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { faqs } from "@/content/pages/faqs";
+import { faqGroups } from "@/content/pages/faqs";
+import { team } from "@/content/pages/team";
 
 export const metadata: Metadata = {
   title: "FAQs",
-  description: "Answers to common questions about working with Mevsync.",
+  description:
+    "Answers to common questions about Mevsync's services, programs, process, investment and what happens after launch.",
 };
 
 export default function FaqsPage() {
   return (
     <>
-      <PageHero eyebrow="FAQs" title="Good questions" intro="Quick answers about how we work." />
-      <section className="bg-white px-5 pb-32 md:px-8">
-        <div className="max-w-4xl divide-y divide-gray-300 border-y border-gray-300">
-          {faqs.map((f) => (
-            <details key={f.q} className="group py-6">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-xl font-medium md:text-2xl [&::-webkit-details-marker]:hidden">
-                {f.q}
-                <span aria-hidden="true" className="text-3xl transition-transform group-open:rotate-45 motion-reduce:transition-none">+</span>
-              </summary>
-              <p className="mt-4 max-w-2xl text-lg text-gray-700">{f.a}</p>
-            </details>
-          ))}
+      {/* Light part: intro + grouped questions */}
+      <div className="bg-white pt-40 pb-24 text-black md:pt-52 md:pb-32">
+        <div className="content-container">
+          <PageIntro as="h1" tone="light" title="FAQs" subtitle="Good to know.">
+            Practical answers to common questions about our services, programs, process, investment
+            and what happens after launch. If you need to know more, we are here to help.
+          </PageIntro>
+
+          <div className="mx-auto mt-24 max-w-[620px] md:mt-32">
+            <FaqList groups={faqGroups} />
+          </div>
+
+          <div className="mt-20 flex justify-center md:mt-28">
+            <CtaLink href="/contact" size="lg">
+              Still have questions? Let&apos;s talk
+            </CtaLink>
+          </div>
         </div>
-        <CtaLink href="/contact" className="mt-12">Still curious? Ask us</CtaLink>
+      </div>
+
+      {/* People */}
+      <section
+        data-header-theme="dark"
+        aria-labelledby="faq-people-heading"
+        className="bg-black py-24 text-white md:py-32"
+      >
+        <div className="content-container">
+          <PageIntro id="faq-people-heading" title="People" subtitle="You'll hear from one of us.">
+            If you still have questions, get in touch. Someone from our team will help you define the
+            next step.
+          </PageIntro>
+        </div>
+        <div className="mt-14 md:mt-20">
+          <TeamCarousel people={team} />
+        </div>
+        <div className="mt-14 flex justify-center md:mt-20">
+          <CtaLink href="/studio" size="lg" className="text-white">
+            Meet the team
+          </CtaLink>
+        </div>
       </section>
+
+      <StatementScene
+        data={{
+          title: "Empower brands",
+          body: "We build the strategies, identities and digital experiences brands need to move forward with confidence.",
+          cta: { label: "View all work", href: "/work" },
+          scene: "pointSphere",
+        }}
+      />
     </>
   );
 }
