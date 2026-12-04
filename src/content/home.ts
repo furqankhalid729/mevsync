@@ -78,7 +78,8 @@ export const home: { slices: Slice[] } = {
       type: "display_text",
       variant: "showreel",
       data: {
-        title: "A short reel of recent work",
+        title: "Build clarity",
+        body: "Growth raises hard questions. We turn tangled problems into clear priorities, aligned decisions and products people can actually understand and use.",
         cta: { label: "See the outcomes", href: "/impact" },
         image: pic("showreel-poster", 1920, 1080, "Placeholder still from the studio reel"),
       },
