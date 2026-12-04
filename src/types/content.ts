@@ -56,7 +56,7 @@ export interface Voice {
 
 export type Slice =
   | { type: "display_text"; variant: "hero" | "showreel" | "statement"; data: DisplayText }
-  | { type: "marquee"; variant: "logos" | "stats" | "awards"; items: MarqueeItem[] }
+  | { type: "marquee"; variant: "logos" | "stats" | "awards"; title?: string; items: MarqueeItem[] }
   | { type: "card_grid"; title: string; subtitle?: string; cards: WorkCard[]; cta: Link }
   | { type: "card_grid_small"; title: string; subtitle?: string; cards: InsightCard[]; cta: Link }
   | { type: "leader_voices"; title: string; subtitle?: string; voices: Voice[] }

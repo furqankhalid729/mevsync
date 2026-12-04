@@ -27,7 +27,7 @@ function renderSlice(slice: Slice) {
     case "marquee":
       switch (slice.variant) {
         case "logos":
-          return <LogoMarquee items={slice.items} />;
+          return <LogoMarquee title={slice.title} items={slice.items} />;
         case "stats":
           return <StatsMarquee items={slice.items} />;
         case "awards":
