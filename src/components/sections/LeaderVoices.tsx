@@ -99,7 +99,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="relative overflow-hidden bg-[#f7f7f7] py-24 text-black md:py-32"
+      className="relative overflow-hidden bg-[#f7f7f7] py-20 text-black md:py-24"
     >
       <div
         aria-hidden
@@ -119,7 +119,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
         </div>
 
         {/* Company marks. */}
-        <div className="relative mt-16 h-10 md:mt-24 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+        <div className="relative mt-12 h-10 md:mt-16 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
           {voices.map((v, i) => {
             const d = rel(i, active, n);
             return (
@@ -145,15 +145,15 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
         <div
           data-fade
           aria-live="polite"
-          className="mx-auto mt-12 flex min-h-[160px] max-w-[620px] items-center justify-center text-center md:mt-14"
+          className="mx-auto mt-8 flex min-h-[132px] max-w-[600px] items-center justify-center text-center md:mt-10"
         >
-          <blockquote className="text-[20px] leading-[1.55] md:text-[22px]">
+          <blockquote className="text-[19px] leading-[1.6] md:text-[21px]">
             <p>{voice.quote}</p>
           </blockquote>
         </div>
 
         {/* Avatars. */}
-        <div className="relative mt-14 h-24 md:mt-20">
+        <div className="relative mt-8 h-[84px] md:mt-12">
           {voices.map((v, i) => {
             const d = rel(i, active, n);
             const on = d === 0;
@@ -164,7 +164,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
                 aria-label={`Show quote from ${v.name}`}
                 aria-current={on ? "true" : undefined}
                 onClick={() => go(i)}
-                className={cn("absolute top-1/2 left-1/2 -mt-12 grid size-24 place-items-center rounded-full", ease)}
+                className={cn("absolute top-1/2 left-1/2 -mt-[42px] grid size-[84px] place-items-center rounded-full", ease)}
                 style={slot(d, "min(30vw, 470px)", 1)}
               >
                 <Image
@@ -173,7 +173,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
                   width={160}
                   height={160}
                   sizes="80px"
-                  className={cn("rounded-full object-cover grayscale transition-[width,height] duration-700", on ? "size-[78px]" : "size-16")}
+                  className={cn("rounded-full object-cover grayscale transition-[width,height] duration-700", on ? "size-[72px]" : "size-16")}
                 />
                 {on ? (
                   // Timer ring: fills over ADVANCE_MS, then the carousel advances.
@@ -207,7 +207,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
           })}
         </div>
 
-        <div data-fade className="mt-6 text-center">
+        <div data-fade className="mt-4 text-center">
           <p className="text-[22px] leading-tight">{voice.name}</p>
           <p className="mt-1 text-[16px] text-gray-500">{voice.role}</p>
         </div>
