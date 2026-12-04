@@ -53,6 +53,13 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
           }
           return { left, top, width: slot.current!.offsetWidth, height: slot.current!.offsetHeight };
         };
+        // Inner content box of the container (inside its side padding).
+        const start = () => {
+          const cs = getComputedStyle(wrap);
+          const pl = parseFloat(cs.paddingLeft);
+          const pr = parseFloat(cs.paddingRight);
+          return { left: wrap.offsetLeft + pl, width: wrap.clientWidth - pl - pr };
+        };
         // Midway card: centered, ~2.2x the slot, high in the stage so the
         // rising heading passes underneath it.
         const mid = () => {
@@ -75,10 +82,12 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
         tl.fromTo(
           media.current,
           {
-            left: () => st.clientWidth * 0.04,
-            top: () => st.clientHeight * 0.12,
-            width: () => st.clientWidth * 0.92,
-            height: () => st.clientHeight * 0.95,
+            // Start at the content width (same edges as the logo row),
+            // close under the previous section.
+            left: () => start().left,
+            top: () => st.clientHeight * 0.03,
+            width: () => start().width,
+            height: () => st.clientHeight * 0.97,
             borderRadius: 12,
           },
           {
@@ -188,7 +197,7 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
         <div
           ref={media}
           aria-hidden
-          className="absolute top-[12%] left-[4%] z-10 h-[95%] w-[92%] overflow-hidden rounded-xl bg-gray-900 motion-reduce:hidden"
+          className="absolute top-[3%] left-[4%] z-10 h-[97%] w-[92%] overflow-hidden rounded-xl bg-gray-900 motion-reduce:hidden"
         >
           {mediaInner("100vw", true)}
           <div
