@@ -1,22 +1,28 @@
 "use client";
 
 import Image from "next/image";
-import {
-  useCallback,
-  useEffect,
-  useEffectEvent,
-  useId,
-  useRef,
-  useState,
-  type KeyboardEvent,
-} from "react";
-import { gsap, Flip, useGSAP } from "@/lib/gsap";
+import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
+import { gsap, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion, usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/cn";
 import { SectionHeading } from "./SectionHeading";
+import { glyphs, wordmark } from "./LogoMarquee";
 import type { Voice } from "@/types/content";
 
+/*
+ * Voices carousel. Two tracks slide together around a fixed centre: company
+ * wordmarks on top, avatars below. The centred item is sharp; neighbours are
+ * faded and blurred. The active avatar's accent ring fills over ADVANCE_MS and
+ * the carousel slides on when it completes. Hovering or focusing the section
+ * pauses the ring; reduced motion turns auto-advance off.
+ *
+ * PLACEHOLDER: company marks are glyph + wordmark stand-ins (same as the logo
+ * row); swap for real client logos later.
+ */
+
 const ADVANCE_MS = 7000;
+const LATTICE =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='166' height='288' viewBox='0 0 166 288'%3E%3Cpath d='M0 0H166M0 144H166M0 0V288M0 0L166 288M166 0L0 288' fill='none' stroke='%23000' stroke-opacity='0.06' stroke-width='1'/%3E%3C/svg%3E\")";
 
 interface LeaderVoicesProps {
   title: string;
@@ -24,64 +30,38 @@ interface LeaderVoicesProps {
   voices: Voice[];
 }
 
-/**
- * M13. Avatars are tabs (roving tabindex, arrow/Home/End keys). The ring indicator is
- * positioned imperatively and moved with Flip. The quote crossfades. Auto-advance
- * pauses on hover/focus, stops after the user picks a tab, and is off under reduced motion.
- */
+/** Signed shortest offset of i from active on a ring of n. */
+const rel = (i: number, active: number, n: number) => {
+  let d = (i - active) % n;
+  if (d > n / 2) d -= n;
+  if (d < -n / 2) d += n;
+  return d;
+};
+
+/** Slot style: slide along x by `step` per position, fade + blur with distance. */
+const slot = (d: number, step: string, maxVisible: number): CSSProperties => {
+  const a = Math.abs(d);
+  return {
+    transform: `translateX(calc(-50% + ${d} * ${step}))`,
+    opacity: a > maxVisible ? 0 : a === 0 ? 1 : a === 1 ? 0.4 : 0.15,
+    filter: a === 0 ? "none" : `blur(${Math.min(a, 2) * 1.5}px)${a ? " grayscale(1)" : ""}`,
+    pointerEvents: a > maxVisible ? "none" : undefined,
+  };
+};
+
+const company = (role: string) => role.split(",").slice(-1)[0].trim();
+
 export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
   const uid = useId();
   const reduced = usePrefersReducedMotion();
+  const n = voices.length;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const [interacted, setInteracted] = useState(false);
-
   const root = useRef<HTMLElement>(null);
-  const list = useRef<HTMLDivElement>(null);
-  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
-  const indicator = useRef<HTMLSpanElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  const activeRef = useRef(0);
 
-  const place = useCallback((index: number) => {
-    const tab = tabs.current[index];
-    const ind = indicator.current;
-    if (!tab || !ind) return;
-    ind.style.transform = `translate(${tab.offsetLeft}px, ${tab.offsetTop}px)`;
-    ind.style.width = `${tab.offsetWidth}px`;
-    ind.style.height = `${tab.offsetHeight}px`;
-    ind.style.opacity = "1";
-  }, []);
+  const go = (i: number) => setActive(((i % n) + n) % n);
 
-  const select = useCallback(
-    (index: number) => {
-      if (index === activeRef.current) return;
-      const ind = indicator.current;
-      const state = ind ? Flip.getState(ind) : null;
-      activeRef.current = index;
-      place(index);
-      if (state && !prefersReducedMotion()) {
-        Flip.from(state, { duration: 0.5, ease: "nk", overwrite: true });
-      }
-      setActive(index);
-    },
-    [place],
-  );
-
-  // Initial placement + keep aligned on resize.
-  useGSAP(
-    () => {
-      place(activeRef.current);
-      const el = list.current;
-      if (!el) return;
-      const ro = new ResizeObserver(() => place(activeRef.current));
-      ro.observe(el);
-      return () => ro.disconnect();
-    },
-    { scope: root },
-  );
-
-  // Quote crossfade on change (skip first paint and reduced motion).
+  // Quote + name crossfade (skip first paint and reduced motion).
   const first = useRef(true);
   useGSAP(
     () => {
@@ -89,115 +69,144 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
         first.current = false;
         return;
       }
-      if (prefersReducedMotion() || !panel.current) return;
-      gsap.fromTo(panel.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 });
+      if (prefersReducedMotion()) return;
+      gsap.fromTo("[data-fade]", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.05, ease: "power2.out" });
     },
     { dependencies: [active], scope: root },
   );
 
-  const advance = useEffectEvent(() => {
-    select((activeRef.current + 1) % voices.length);
-  });
-
+  // Keyboard: arrows move between voices while focus is inside the section.
   useEffect(() => {
-    if (reduced || paused || interacted) return;
-    const id = window.setInterval(advance, ADVANCE_MS);
-    return () => window.clearInterval(id);
-  }, [reduced, paused, interacted]);
-
-  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const last = voices.length - 1;
-    let next: number | null = null;
-    if (e.key === "ArrowRight" || e.key === "ArrowDown") next = active === last ? 0 : active + 1;
-    else if (e.key === "ArrowLeft" || e.key === "ArrowUp") next = active === 0 ? last : active - 1;
-    else if (e.key === "Home") next = 0;
-    else if (e.key === "End") next = last;
-    if (next === null) return;
-    e.preventDefault();
-    setInteracted(true);
-    select(next);
-    tabs.current[next]?.focus();
-  };
+    const el = root.current;
+    if (!el) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "ArrowRight") setActive((a) => (a + 1) % n);
+      else if (e.key === "ArrowLeft") setActive((a) => (a - 1 + n) % n);
+    };
+    el.addEventListener("keydown", onKey);
+    return () => el.removeEventListener("keydown", onKey);
+  }, [n]);
 
   const voice = voices[active];
-  const panelId = `${uid}-panel`;
+  const ease = "transition-[transform,opacity,filter] duration-700 ease-[cubic-bezier(0.65,0,0.35,1)] motion-reduce:transition-none";
 
   return (
     <section
       ref={root}
       aria-labelledby={`${uid}-heading`}
+      aria-roledescription="carousel"
       onPointerEnter={() => setPaused(true)}
       onPointerLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
       onBlur={() => setPaused(false)}
-      className="bg-white px-5 py-24 text-black md:px-8 md:py-32"
+      className="relative overflow-hidden bg-[#f7f7f7] py-24 text-black md:py-32"
     >
-      <div className="mx-auto max-w-[1600px]">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 top-0 h-[520px] [mask-image:radial-gradient(ellipse_55%_70%_at_50%_30%,#000_20%,transparent_75%)]"
+        style={{ backgroundImage: LATTICE, backgroundPosition: "center top" }}
+      />
+
+      <div className="content-container relative">
         <div id={`${uid}-heading`}>
-          <SectionHeading title={title} subtitle={subtitle} />
+          <SectionHeading title={title} subtitle={subtitle} className="text-center font-medium tracking-[-0.04em]" />
         </div>
 
+        {/* Company marks. */}
+        <div className="relative mt-16 h-10 md:mt-24 [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+          {voices.map((v, i) => {
+            const d = rel(i, active, n);
+            return (
+              <button
+                key={v.name}
+                type="button"
+                tabIndex={-1}
+                aria-hidden
+                onClick={() => go(i)}
+                className={cn("absolute top-0 left-1/2 flex h-10 items-center", ease)}
+                style={slot(d, "min(23vw, 300px)", 2)}
+              >
+                <span className="flex items-center gap-2 text-[19px] leading-none whitespace-nowrap">
+                  {glyphs[i % glyphs.length]}
+                  <span className={wordmark[i % wordmark.length]}>{company(v.role)}</span>
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Quote. */}
         <div
-          ref={panel}
-          id={panelId}
-          role="tabpanel"
-          aria-labelledby={`${uid}-tab-${active}`}
-          tabIndex={0}
-          className="mt-14 min-h-64 max-w-5xl md:mt-20"
+          data-fade
+          aria-live="polite"
+          className="mx-auto mt-12 flex min-h-[160px] max-w-[620px] items-center justify-center text-center md:mt-14"
         >
-          <blockquote className="text-2xl font-medium leading-tight tracking-tight md:text-5xl">
-            <p>&ldquo;{voice.quote}&rdquo;</p>
+          <blockquote className="text-[20px] leading-[1.55] md:text-[22px]">
+            <p>{voice.quote}</p>
           </blockquote>
-          <p className="mt-8 text-base font-medium">{voice.name}</p>
-          <p className="text-sm text-gray-600">{voice.role}</p>
         </div>
 
-        <div
-          ref={list}
-          role="tablist"
-          aria-label="Choose a voice"
-          onKeyDown={onKeyDown}
-          className="relative mt-12 flex flex-wrap gap-3 md:mt-16"
-        >
-          <span
-            ref={indicator}
-            aria-hidden="true"
-            className="pointer-events-none absolute left-0 top-0 rounded-full border-2 border-black opacity-0"
-          />
-          {voices.map((v, i) => (
-            <button
-              key={v.name}
-              ref={(el) => {
-                tabs.current[i] = el;
-              }}
-              type="button"
-              role="tab"
-              id={`${uid}-tab-${i}`}
-              aria-selected={i === active}
-              aria-controls={panelId}
-              aria-label={`${v.name}, ${v.role}`}
-              tabIndex={i === active ? 0 : -1}
-              onClick={() => {
-                setInteracted(true);
-                select(i);
-              }}
-              className="relative rounded-full p-1"
-            >
-              <Image
-                src={v.avatar.src}
-                alt=""
-                width={56}
-                height={56}
-                sizes="56px"
-                className={cn(
-                  "size-12 rounded-full object-cover transition-[filter,opacity] duration-(--duration-fast) md:size-14",
-                  i === active ? "opacity-100" : "opacity-50 grayscale hover:opacity-100",
-                )}
-              />
-            </button>
-          ))}
+        {/* Avatars. */}
+        <div className="relative mt-14 h-24 md:mt-20">
+          {voices.map((v, i) => {
+            const d = rel(i, active, n);
+            const on = d === 0;
+            return (
+              <button
+                key={v.name}
+                type="button"
+                aria-label={`Show quote from ${v.name}`}
+                aria-current={on ? "true" : undefined}
+                onClick={() => go(i)}
+                className={cn("absolute top-1/2 left-1/2 -mt-12 grid size-24 place-items-center rounded-full", ease)}
+                style={slot(d, "min(30vw, 470px)", 1)}
+              >
+                <Image
+                  src={v.avatar.src}
+                  alt=""
+                  width={160}
+                  height={160}
+                  sizes="80px"
+                  className={cn("rounded-full object-cover grayscale transition-[width,height] duration-700", on ? "size-[78px]" : "size-16")}
+                />
+                {on ? (
+                  // Timer ring: fills over ADVANCE_MS, then the carousel advances.
+                  <svg viewBox="0 0 100 100" aria-hidden className="pointer-events-none absolute inset-0 -rotate-90">
+                    <circle cx="50" cy="50" r="47" fill="none" stroke="currentColor" strokeWidth="1.5" className="text-black/10" />
+                    <circle
+                      key={active}
+                      cx="50"
+                      cy="50"
+                      r="47"
+                      fill="none"
+                      stroke="var(--color-accent)"
+                      strokeWidth="3"
+                      pathLength={1}
+                      strokeDasharray="1"
+                      strokeDashoffset={reduced ? 0 : 1}
+                      onAnimationEnd={() => go(active + 1)}
+                      style={
+                        reduced
+                          ? undefined
+                          : {
+                              animation: `voice-ring ${ADVANCE_MS}ms linear forwards`,
+                              animationPlayState: paused ? "paused" : "running",
+                            }
+                      }
+                    />
+                  </svg>
+                ) : null}
+              </button>
+            );
+          })}
+        </div>
+
+        <div data-fade className="mt-6 text-center">
+          <p className="text-[22px] leading-tight">{voice.name}</p>
+          <p className="mt-1 text-[16px] text-gray-500">{voice.role}</p>
         </div>
       </div>
+      <style>{`@keyframes voice-ring { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }`}</style>
     </section>
   );
 }

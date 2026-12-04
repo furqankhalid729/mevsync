@@ -149,7 +149,7 @@ export const home: { slices: Slice[] } = {
     {
       type: "leader_voices",
       title: "Voices",
-      subtitle: "From ambitious leaders",
+      subtitle: "From ambitious leaders.",
       voices,
     },
     {

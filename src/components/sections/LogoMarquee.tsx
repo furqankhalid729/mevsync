@@ -11,7 +11,7 @@ import type { MarqueeItem } from "@/types/content";
  * simple glyph + wordmark. Swap these for real SVG logos (same slots) later.
  */
 
-const glyphs: ReactNode[] = [
+export const glyphs: ReactNode[] = [
   // ring
   <svg key="g0" viewBox="0 0 24 24" className="size-5" aria-hidden><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" strokeWidth="3" /></svg>,
   // triangle
@@ -27,7 +27,7 @@ const glyphs: ReactNode[] = [
 ];
 
 // Vary the wordmark treatment so the row reads as different brands.
-const wordmark = [
+export const wordmark = [
   "font-bold tracking-[-0.03em]",
   "font-black uppercase tracking-[0.06em] text-[15px]",
   "font-medium lowercase tracking-[-0.02em]",
