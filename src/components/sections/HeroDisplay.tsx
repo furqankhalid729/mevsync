@@ -12,7 +12,7 @@ import type { DisplayText } from "@/types/content";
  * text-shadow approximates the chromatic fringing the reference gets from
  * rendering its copy in WebGL.
  */
-export function HeroDisplay({ data }: { data: DisplayText }) {
+export function HeroDisplay({ data, size = "xl" }: { data: DisplayText; size?: "xl" | "lg" }) {
   return (
     <section className="relative overflow-x-clip">
       <div aria-hidden className="space-h-lg" />
@@ -28,7 +28,7 @@ export function HeroDisplay({ data }: { data: DisplayText }) {
             <RevealText
               as="h1"
               variant="hero"
-              className="text-display-xl w-full max-w-[860px] lg:text-[164px] lg:leading-[136px] text-center text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]"
+              className={`text-display-xl w-full text-center ${size === "lg" ? "max-w-[900px] lg:text-[112px] lg:leading-[0.95]" : "max-w-[860px] lg:text-[164px] lg:leading-[136px]"} text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]`}
             >
               {data.title}
               <span className="text-accent-muted [text-shadow:none]">.</span>
