@@ -61,8 +61,8 @@ export const home: { slices: Slice[] } = {
       type: "display_text",
       variant: "hero",
       data: {
-        title: "Build what matters",
-        body: "Mevsync is a placeholder studio helping ambitious teams shape brands, products and stories that move the numbers that count.",
+        title: "Make it matter",
+        body: "Mevsync is a placeholder studio for ambitious teams at moments of growth and change. We combine strategy, design and technology to build brands and digital products that move the numbers that count.",
         cta: { label: "See our impact", href: "/impact" },
         scene: "heroGrid",
       },

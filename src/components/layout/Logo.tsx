@@ -5,7 +5,7 @@ export function Logo({ className }: { className?: string }) {
     <Link
       href="/"
       aria-label="Mevsync home"
-      className={`text-2xl font-bold tracking-tighter ${className ?? ""}`}
+      className={`text-[34px] leading-[44px] font-bold tracking-[-0.04em] ${className ?? ""}`}
     >
       mevsync<span className="text-accent">.</span>
     </Link>

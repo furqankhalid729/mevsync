@@ -15,9 +15,11 @@ export function RollingLink({
   className,
   onClick,
 }: RollingLinkProps) {
-  const classes = cn("group relative inline-flex overflow-hidden", className);
+  // Padding lives on the link; the roll mask is an inner span so the duplicate
+  // label lines up with the original whatever the link's padding is.
+  const classes = cn("group relative inline-flex", className);
   const inner = (
-    <>
+    <span className="relative inline-flex overflow-hidden">
       <span className="block transition-transform duration-(--duration-fast) ease-(--ease-default) group-hover:-translate-y-full group-focus-visible:-translate-y-full motion-reduce:transition-none">
         {children}
       </span>
@@ -27,7 +29,7 @@ export function RollingLink({
       >
         {children}
       </span>
-    </>
+    </span>
   );
 
   if (href.startsWith("/")) {

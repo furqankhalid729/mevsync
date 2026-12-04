@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
 import { prefersReducedMotion } from "@/lib/motion";
@@ -95,26 +96,34 @@ export function Header() {
         data-theme={effectiveTheme}
         className="fixed inset-x-0 top-0 z-50 text-black transition-colors duration-(--duration-default) ease-(--ease-default) data-[theme=dark]:text-white"
       >
-        <div className="mx-auto grid max-w-[1800px] grid-cols-[1fr_auto_1fr] items-center px-5 py-4 md:px-8">
+        <div className="header-container grid grid-cols-[1fr_auto] items-center py-6 md:pt-[60px] md:pb-12 lg:grid-cols-[1fr_auto_1fr]">
           <Logo />
 
-          <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-8 text-sm font-medium uppercase">
+          <nav aria-label="Primary" className="hidden justify-self-center lg:block">
+            <ul className="-mx-2.5 flex items-center">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <RollingLink href={item.href}>{item.label}</RollingLink>
+                  <RollingLink href={item.href} className="text-body-xs px-[21px] py-2.5 uppercase">
+                    {item.label}
+                  </RollingLink>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="col-start-3 flex items-center justify-end gap-6">
-            <RollingLink
+          <div className="flex items-center justify-end gap-6 lg:col-start-3">
+            <Link
               href={navCta.href}
-              className="hidden text-sm font-medium uppercase md:inline-flex"
+              className="group text-label-lg hidden p-2.5 uppercase sm:inline-flex"
             >
-              {navCta.label}
-            </RollingLink>
+              <span className="relative">
+                {navCta.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1 h-(--cta-underline-height) origin-left bg-accent-muted transition-transform duration-(--duration-default) ease-(--ease-default) group-hover:scale-x-0 motion-reduce:transition-none"
+                />
+              </span>
+            </Link>
             <button
               ref={menuButton}
               type="button"

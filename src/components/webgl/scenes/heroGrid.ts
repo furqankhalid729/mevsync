@@ -23,19 +23,29 @@ export interface HeroGridOptions {
 }
 
 /*
- * Light-background hero: a wireframe "room" seen from inside, a grid floor that
- * dips into a funnel under the centerpiece, and a teal lattice beam leaning
- * through the headline. The engine renderer has no depth buffer, so draw order
- * is controlled with renderOrder (room -> floor -> beam fill -> beam lines).
+ * Light-background hero: a large wireframe room seen from inside, a grid floor
+ * that reads as a flat oval band just under the headline and dips into a funnel,
+ * and a teal lattice beam leaning through the headline with its foot in the
+ * funnel. The engine renderer has no depth buffer, so draw order is controlled
+ * with renderOrder (room -> floor -> beam fill -> beam lines).
+ *
+ * Framing (fov 40, camera (0,1.6,11) looking at (0,0.9,0)) is tuned so that in
+ * the hero canvas (copy box + 200px) the beam spans NDC y ~ +0.67..-0.2 around
+ * the headline and the floor band sits at NDC y ~ +0.1..-0.3, matching the
+ * reference proportions.
  *
  * BRANDING NOTE: the leaning beam echoes the reference site's "/" logo motif.
  * Swap the centerpiece for our own brand shape in the rebrand phase.
  */
 
-const FLOOR_Y = -2.5;
-const FLOOR_SIZE = 26;
-const FLOOR_LINES = 48; // lines per direction
-const FLOOR_SEGMENTS = 120; // segments per line (smooth curvature)
+const FLOOR_Y = 0.1;
+const GRID_STEP = 0.34;
+const FLOOR_X = 15; // half-width
+const FLOOR_Z_NEAR = 6;
+const FLOOR_Z_FAR = -26;
+
+const CAM = { x: 0, y: 1.6, z: 11 };
+const LOOK = { x: 0, y: 0.9, z: 0 };
 
 const floorVert = /* glsl */ `
   uniform float uTime;
@@ -47,15 +57,17 @@ const floorVert = /* glsl */ `
     vec3 p = position;
     float r2 = dot(p.xz, p.xz);
     // Funnel under the beam + a slow ripple travelling outwards.
-    float dip = -2.4 * exp(-r2 / 6.0);
-    float ripple = sin(sqrt(r2) * 1.1 - uTime * 0.9) * 0.08 * exp(-r2 / 60.0);
-    // Pointer pushes a soft bump into the floor.
-    float m = exp(-dot(p.xz - uMouse, p.xz - uMouse) / 3.0) * 0.35;
+    float dip = -0.45 * exp(-r2 / 3.0);
+    float ripple = sin(sqrt(r2) * 1.3 - uTime * 0.9) * 0.05 * exp(-r2 / 40.0);
+    // Pointer presses a soft dent into the floor.
+    float m = exp(-dot(p.xz - uMouse, p.xz - uMouse) / 4.0) * 0.18;
     p.y += (dip + ripple - m) * uReveal;
 
-    // Fade out towards the edges so the grid dissolves into the white page.
-    float edge = 1.0 - smoothstep(3.0, ${(FLOOR_SIZE / 2).toFixed(1)}, sqrt(r2));
-    float nearCam = 1.0 - smoothstep(1.5, 6.0, p.z);
+    // Oval fade: wide and deep, centered a little behind the funnel, plus a
+    // hard fade before the floor reaches the strip under the copy.
+    float oval = length(vec2(p.x / 5.2, (p.z + 4.0) / 10.0));
+    float edge = 1.0 - smoothstep(0.35, 1.0, oval);
+    float nearCam = 1.0 - smoothstep(0.8, 3.0, p.z);
     vFade = edge * nearCam * uReveal;
     gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0);
   }
@@ -65,23 +77,40 @@ const floorFrag = /* glsl */ `
   uniform vec3 uColor;
   varying float vFade;
   void main() {
-    gl_FragColor = vec4(uColor, vFade * 0.6);
+    gl_FragColor = vec4(uColor, vFade * 0.42);
   }
 `;
 
-/** Grid of polylines along X and Z, each subdivided so the funnel bends smoothly. */
+/** Room lines fade out as they approach the floor, like they sink into haze. */
+const roomVert = /* glsl */ `
+  uniform float uFloorY;
+  varying float vFade;
+  void main() {
+    vFade = smoothstep(uFloorY + 1.0, uFloorY + 5.0, position.y);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const roomFrag = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uOpacity;
+  varying float vFade;
+  void main() {
+    gl_FragColor = vec4(uColor, vFade * uOpacity);
+  }
+`;
+
+/** Grid of polylines along X and Z, subdivided so the funnel bends smoothly. */
 function buildFloorGeometry(): BufferGeometry {
-  const half = FLOOR_SIZE / 2;
-  const step = FLOOR_SIZE / (FLOOR_LINES - 1);
-  const seg = FLOOR_SIZE / FLOOR_SEGMENTS;
   const verts: number[] = [];
-  for (let i = 0; i < FLOOR_LINES; i++) {
-    const c = -half + i * step;
-    for (let s = 0; s < FLOOR_SEGMENTS; s++) {
-      const a = -half + s * seg;
-      const b = a + seg;
-      verts.push(a, 0, c, b, 0, c); // along X
-      verts.push(c, 0, a, c, 0, b); // along Z
+  for (let z = FLOOR_Z_FAR; z <= FLOOR_Z_NEAR + 1e-6; z += GRID_STEP) {
+    for (let x = -FLOOR_X; x < FLOOR_X - 1e-6; x += GRID_STEP) {
+      verts.push(x, 0, z, x + GRID_STEP, 0, z); // line along X
+    }
+  }
+  for (let x = -FLOOR_X; x <= FLOOR_X + 1e-6; x += GRID_STEP) {
+    for (let z = FLOOR_Z_FAR; z < FLOOR_Z_NEAR - 1e-6; z += GRID_STEP) {
+      verts.push(x, 0, z, x, 0, z + GRID_STEP); // line along Z
     }
   }
   const geo = new BufferGeometry();
@@ -89,34 +118,50 @@ function buildFloorGeometry(): BufferGeometry {
   return geo;
 }
 
-/** Box edges plus an X across each wall and the ceiling, viewed from inside. */
+/**
+ * Large room seen from inside: back wall split into panels by verticals with an
+ * X in each panel, side walls and ceiling crossed by long diagonals.
+ * Long lines are subdivided so the per-vertex height fade is smooth.
+ */
 function buildRoomGeometry(): BufferGeometry {
-  const w = 16;
-  const h = 9;
-  const d = 16;
-  const x0 = -w / 2, x1 = w / 2;
-  const y0 = FLOOR_Y, y1 = FLOOR_Y + h;
-  const z0 = -d, z1 = 6;
-  const v = (x: number, y: number, z: number) => [x, y, z];
-  const c = {
-    a: v(x0, y0, z0), b: v(x1, y0, z0), cc: v(x1, y1, z0), dd: v(x0, y1, z0),
-    e: v(x0, y0, z1), f: v(x1, y0, z1), g: v(x1, y1, z1), hh: v(x0, y1, z1),
+  // Back wall sized so its corners land ~75% out from the canvas center (like
+  // the reference), split into 4 panels; side walls sweep out past the canvas
+  // edges and carry long diagonals; the ceiling is crossed too.
+  const W = 9.6; // back wall half-width
+  const top = FLOOR_Y + 10; // just above the canvas top at the back wall
+  const back = -14;
+  const front = 9;
+  const y0 = FLOOR_Y;
+  const verts: number[] = [];
+  const line = (a: number[], b: number[], seg = 24) => {
+    for (let i = 0; i < seg; i++) {
+      for (const t of [i / seg, (i + 1) / seg]) {
+        verts.push(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t);
+      }
+    }
   };
-  const lines: number[][][] = [
-    // back wall rectangle + X
-    [c.a, c.b], [c.b, c.cc], [c.cc, c.dd], [c.dd, c.a], [c.a, c.cc], [c.b, c.dd],
-    // depth edges
-    [c.a, c.e], [c.b, c.f], [c.cc, c.g], [c.dd, c.hh],
-    // side walls X
-    [c.a, c.hh], [c.dd, c.e], [c.b, c.g], [c.cc, c.f],
-    // ceiling X
-    [c.dd, c.g], [c.cc, c.hh],
-  ];
+
+  // Back wall verticals (corners included) + top edge.
+  for (let x = -W; x <= W + 1e-6; x += W / 2) line([x, y0, back], [x, top, back]);
+  line([-W, top, back], [W, top, back]);
+
+  // Side walls: top edge and an X in each 12-unit bay along the depth.
+  for (const x of [-W, W]) {
+    line([x, top, back], [x, top, front]);
+    for (let z = back; z < front - 1e-6; z += 12) {
+      const z1 = Math.min(z + 12, front);
+      line([x, y0, z], [x, top, z1]);
+      line([x, top, z], [x, y0, z1]);
+    }
+  }
+
+  // Ceiling: X between back and front corners, plus a centre spine.
+  line([-W, top, back], [W, top, front]);
+  line([W, top, back], [-W, top, front]);
+  line([0, top, back], [0, top, front]);
+
   const geo = new BufferGeometry();
-  geo.setAttribute(
-    "position",
-    new BufferAttribute(new Float32Array(lines.flat(2)), 3),
-  );
+  geo.setAttribute("position", new BufferAttribute(new Float32Array(verts), 3));
   return geo;
 }
 
@@ -136,8 +181,9 @@ function buildTrussGeometry(length: number, width: number, bays: number): Buffer
       push(ax, y, az); push(bx, y, bz); // ring
       if (k < bays) {
         push(ax, y, az); push(ax, y + bay, az); // rail
-        push(ax, y, az); push(bx, y + bay, bz); // diagonal
-        push(bx, y, bz); push(ax, y + bay, az); // counter-diagonal
+        // One diagonal per face, alternating direction each bay (Warren truss).
+        if (k % 2 === 0) { push(ax, y, az); push(bx, y + bay, bz); }
+        else { push(bx, y, bz); push(ax, y + bay, az); }
       }
     }
   }
@@ -148,10 +194,10 @@ function buildTrussGeometry(length: number, width: number, bays: number): Buffer
 
 export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
   const scene = new Scene();
-  const camera = new PerspectiveCamera(48, 1, 0.1, 100);
-  const baseCam = { x: 0, y: 0.6, z: 9.5 };
-  camera.position.set(baseCam.x, baseCam.y, baseCam.z);
-  camera.lookAt(0, 0.4, 0);
+  const camera = new PerspectiveCamera(40, 1, 0.1, 120);
+  const baseCam = { ...CAM };
+  camera.position.set(CAM.x, CAM.y, CAM.z);
+  camera.lookAt(LOOK.x, LOOK.y, LOOK.z);
 
   const accent = new Color(opts.color ?? "#00ffc2");
   const reveal = { value: 0 };
@@ -159,14 +205,23 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
     uTime: { value: 0 },
     uReveal: reveal,
     uMouse: { value: new Vector2(999, 999) },
-    uColor: { value: new Color("#c4c9d1") },
+    uColor: { value: new Color("#c3c7cf") },
   };
+  const roomUniforms = {
+    uFloorY: { value: FLOOR_Y },
+    uColor: { value: new Color("#d9d6e4") },
+    uOpacity: { value: 0 },
+  };
+
+  const BEAM_LENGTH = 3.4;
+  const BEAM_WIDTH = 0.5;
+  const BEAM_TILT = -0.4; // ~23 degrees, leaning right at the top
+  const BEAM_Y = 1.86; // foot lands in the funnel, top clears the headline
 
   const beamPivot = new Group(); // leans the beam
   const beamSpin = new Group(); // spins it around its own axis
   beamPivot.add(beamSpin);
 
-  let roomMat: LineBasicMaterial | null = null;
   let beamLineMat: LineBasicMaterial | null = null;
   let beamFillMat: MeshBasicMaterial | null = null;
   let revealTween: gsap.core.Timeline | null = null;
@@ -178,23 +233,24 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
     scene,
     camera,
     clearColor: 0xffffff,
-    // No bloom on white (it washes the lines out); a very light vignette only.
-    post: { vignette: { offset: 0.45, darkness: 0.12 } },
+    // No bloom on white (it washes the lines out).
+    post: {},
 
     init({ tier }: SceneInitContext) {
-      // Room
-      roomMat = new LineBasicMaterial({
-        color: "#cdd1d8",
-        transparent: true,
-        opacity: 0,
-        depthTest: false,
-        depthWrite: false,
-      });
-      const room = new LineSegments(buildRoomGeometry(), roomMat);
+      const room = new LineSegments(
+        buildRoomGeometry(),
+        new ShaderMaterial({
+          uniforms: roomUniforms,
+          vertexShader: roomVert,
+          fragmentShader: roomFrag,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+        }),
+      );
       room.renderOrder = 0;
       scene.add(room);
 
-      // Floor (fewer lines on the low tier)
       const floor = new LineSegments(
         buildFloorGeometry(),
         new ShaderMaterial({
@@ -211,9 +267,6 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
       floor.renderOrder = 1;
       scene.add(floor);
 
-      // Beam: translucent fill + lattice lines
-      const LENGTH = 4.3;
-      const WIDTH = 0.4;
       beamFillMat = new MeshBasicMaterial({
         color: accent,
         transparent: true,
@@ -222,20 +275,20 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
         depthWrite: false,
         blending: tier === "low" ? NormalBlending : AdditiveBlending,
       });
-      const fill = new Mesh(new BoxGeometry(WIDTH, LENGTH, WIDTH), beamFillMat);
+      const fill = new Mesh(new BoxGeometry(BEAM_WIDTH, BEAM_LENGTH, BEAM_WIDTH), beamFillMat);
       fill.renderOrder = 2;
       beamLineMat = new LineBasicMaterial({
-        color: accent.clone().multiplyScalar(0.72),
+        color: accent.clone().multiplyScalar(0.82),
         transparent: true,
         opacity: 0,
         depthTest: false,
         depthWrite: false,
       });
-      const lattice = new LineSegments(buildTrussGeometry(LENGTH, WIDTH, 13), beamLineMat);
+      const lattice = new LineSegments(buildTrussGeometry(BEAM_LENGTH, BEAM_WIDTH, 13), beamLineMat);
       lattice.renderOrder = 3;
       beamSpin.add(fill, lattice);
-      beamPivot.position.set(0.1, 0.55, 0.6);
-      beamPivot.rotation.set(0.12, 0, -0.36); // lean like a forward slash
+      beamPivot.position.set(0, BEAM_Y, 0);
+      beamPivot.rotation.set(0.1, 0, BEAM_TILT);
       beamPivot.scale.set(1, 0.001, 1);
       scene.add(beamPivot);
 
@@ -243,16 +296,16 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
       revealTween = gsap
         .timeline({ delay: 0.15 })
         .to(reveal, { value: 1, duration: 2.2, ease: "power3.out" }, 0)
-        .to(roomMat, { opacity: 0.9, duration: 1.6, ease: "power2.out" }, 0)
+        .to(roomUniforms.uOpacity, { value: 0.6, duration: 1.6, ease: "power2.out" }, 0)
         .to(beamPivot.scale, { y: 1, duration: 1.6, ease: "expo.out" }, 0.45)
         .to(beamLineMat, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.45)
-        .to(beamFillMat, { opacity: 0.2, duration: 1.2, ease: "power2.out" }, 0.6);
+        .to(beamFillMat, { opacity: 0.14, duration: 1.2, ease: "power2.out" }, 0.6);
     },
 
     resize(w, h) {
       // Pull back on portrait screens so the room and beam stay framed.
       const aspect = w / Math.max(h, 1);
-      baseCam.z = aspect < 1 ? 9.5 + (1 - aspect) * 7 : 9.5;
+      baseCam.z = aspect < 1 ? CAM.z + (1 - aspect) * 9 : CAM.z;
     },
 
     update(dt, state: SceneUpdateState) {
@@ -263,27 +316,26 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
       pointer.x += (state.mouse.x - pointer.x) * k;
       pointer.y += (state.mouse.y - pointer.y) * k;
 
-      // Camera parallax + a little drift down as the hero scrolls away.
+      // Camera parallax + a little drift as the hero scrolls away.
       const scroll = Math.min(state.scroll, 1.5);
-      camera.position.x = baseCam.x + pointer.x * 0.7;
-      camera.position.y = baseCam.y + pointer.y * 0.35 - scroll * 0.6;
-      camera.position.z = baseCam.z + scroll * 1.2;
-      camera.lookAt(0, 0.4 - scroll * 0.3, 0);
+      camera.position.x = baseCam.x + pointer.x * 0.5;
+      camera.position.y = baseCam.y + pointer.y * 0.25 - scroll * 0.4;
+      camera.position.z = baseCam.z + scroll * 1.0;
+      camera.lookAt(LOOK.x, LOOK.y - scroll * 0.2, LOOK.z);
 
-      // Beam spins slowly; scroll and pointer add a bit of extra turn.
-      beamSpin.rotation.y += dt * 0.35;
-      beamPivot.rotation.z = -0.36 + pointer.x * 0.06 - scroll * 0.15;
-      beamPivot.position.y = 0.55 + Math.sin(state.time * 0.8) * 0.06;
+      // Beam spins slowly; pointer and scroll add a little lean.
+      beamSpin.rotation.y += dt * 0.2;
+      beamPivot.rotation.z = BEAM_TILT + pointer.x * 0.05 - scroll * 0.12;
+      beamPivot.position.y = BEAM_Y + Math.sin(state.time * 0.8) * 0.04;
 
-      // Pointer -> floor coordinates (rough mapping is enough for a soft bump).
-      floorMouse.x = pointer.x * 6;
-      floorMouse.y = -pointer.y * 4 + 1;
+      // Pointer -> rough floor coordinates for the soft dent.
+      floorMouse.x = pointer.x * 7;
+      floorMouse.y = -pointer.y * 6 - 2;
     },
 
     dispose() {
       revealTween?.kill();
       revealTween = null;
-      roomMat = null;
       beamLineMat = null;
       beamFillMat = null;
     },

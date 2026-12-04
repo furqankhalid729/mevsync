@@ -45,6 +45,100 @@
 :root {
   color-scheme: light;
   --cta-underline-height: 2px;
+
+  /* Type + spacing scale (mobile first; values step up at 768px and 1024px). */
+  --text-size-display-xl: 56px;
+  --leading-display-xl: 48px;
+  --text-size-body-lg: 18px;
+  --leading-body-lg: 26px;
+  --text-size-body-md: 16px;
+  --leading-body-md: 22px;
+  --text-size-body-xs: 14px;
+  --leading-body-xs: 20px;
+  --text-size-label-lg: 16px;
+  --leading-label-lg: 20px;
+  --spacing-xs: 14px;
+  --spacing-lg: 64px;
+  --spacing-safe-area: 24px;
+  --layout-page-width: 1440px;
+  --layout-header-max: 1440px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --text-size-display-xl: 120px;
+    --leading-display-xl: 108px;
+    --spacing-xs: 18px;
+    --spacing-lg: 80px;
+    --spacing-safe-area: 48px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --text-size-display-xl: 200px;
+    --leading-display-xl: 160px;
+    --text-size-body-lg: 20px;
+    --leading-body-lg: 28px;
+    --text-size-body-md: 18px;
+    --leading-body-md: 25px;
+    --spacing-xs: 24px;
+    --spacing-lg: 100px;
+    --spacing-safe-area: 70px;
+  }
+}
+
+@utility text-display-xl {
+  font-size: var(--text-size-display-xl);
+  line-height: var(--leading-display-xl);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+@utility text-body-lg {
+  font-size: var(--text-size-body-lg);
+  line-height: var(--leading-body-lg);
+  letter-spacing: -0.02em;
+}
+@utility text-body-md {
+  font-size: var(--text-size-body-md);
+  line-height: var(--leading-body-md);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@utility text-body-xs {
+  font-size: var(--text-size-body-xs);
+  line-height: var(--leading-body-xs);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+@utility text-label-lg {
+  font-size: var(--text-size-label-lg);
+  line-height: var(--leading-label-lg);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@utility space-h-xs {
+  height: var(--spacing-xs);
+}
+@utility space-h-lg {
+  height: var(--spacing-lg);
+}
+@utility content-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-page-width);
+  padding-inline: var(--spacing-safe-area);
+  margin-inline: auto;
+}
+@utility header-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--layout-header-max);
+  padding-inline: var(--spacing-safe-area);
+  margin-inline: auto;
+  @media (min-width: 1024px) {
+    padding-inline: 64px 62px;
+  }
 }
 
 html {

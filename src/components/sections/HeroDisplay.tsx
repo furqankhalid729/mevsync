@@ -4,36 +4,49 @@ import { CtaLink } from "@/components/motion/CtaLink";
 import type { DisplayText } from "@/types/content";
 
 /**
- * Hero: centered DOM headline over a lazy WebGL backdrop (wireframe room, grid
- * floor and lattice beam). The headline stays real DOM text for SEO and
- * accessibility; a faint red/blue text-shadow approximates the chromatic
- * fringing the reference gets from rendering its copy in WebGL.
+ * Hero, laid out like the reference: a lg spacer, then a content-width box with
+ * 80px vertical padding. The WebGL scene is centered on that box and 200px
+ * taller than it, so the room/floor bleed above and below the copy.
+ *
+ * The headline stays real DOM text for SEO and accessibility; a faint red/blue
+ * text-shadow approximates the chromatic fringing the reference gets from
+ * rendering its copy in WebGL.
  */
 export function HeroDisplay({ data }: { data: DisplayText }) {
   return (
-    <section className="relative isolate flex min-h-svh flex-col items-center justify-center overflow-hidden px-5 pb-16 pt-28 text-center md:px-8">
-      {data.scene ? (
-        <SceneHost scene={data.scene} className="absolute inset-0 -z-10" />
-      ) : null}
-      <RevealText
-        as="h1"
-        variant="hero"
-        className="max-w-[9ch] text-[clamp(3.5rem,10.5vw,11rem)] font-medium leading-[0.92] tracking-[-0.04em] text-gray-900 [text-shadow:-1.5px_0_rgba(255,40,90,0.28),1.5px_0_rgba(30,110,255,0.28)]"
-      >
-        {data.title}
-        <span className="text-accent [text-shadow:none]">.</span>
-      </RevealText>
-      <div className="mt-10 flex max-w-2xl flex-col items-center gap-8 md:mt-14">
-        {data.body ? (
-          <RevealText as="p" className="text-base leading-relaxed text-gray-900 md:text-lg">
-            {data.body}
-          </RevealText>
-        ) : null}
-        {data.cta ? (
-          <CtaLink href={data.cta.href} className="text-base font-semibold">
-            {data.cta.label}
-          </CtaLink>
-        ) : null}
+    <section className="relative">
+      <div aria-hidden className="space-h-lg" />
+      <div className="content-container">
+        <div className="relative w-full py-[80px]">
+          {data.scene ? (
+            <SceneHost
+              scene={data.scene}
+              className="pointer-events-none absolute top-1/2 left-1/2 h-[calc(100%+200px)] w-[calc(100%+2*var(--spacing-safe-area))] max-w-[100vw] -translate-x-1/2 -translate-y-1/2"
+            />
+          ) : null}
+          <div className="relative z-1 flex w-full flex-col items-center">
+            <RevealText
+              as="h1"
+              variant="hero"
+              className="text-display-xl w-full max-w-[980px] text-center text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]"
+            >
+              {data.title}
+              <span className="text-accent-muted [text-shadow:none]">.</span>
+            </RevealText>
+            <div aria-hidden className="space-h-lg" />
+            {data.body ? (
+              <RevealText as="p" variant="hero" delay={0.5} className="text-body-md w-full max-w-[670px] text-center text-black">
+                {data.body}
+              </RevealText>
+            ) : null}
+            <div aria-hidden className="space-h-xs" />
+            {data.cta ? (
+              <CtaLink href={data.cta.href} size="lg" className="text-black">
+                {data.cta.label}
+              </CtaLink>
+            ) : null}
+          </div>
+        </div>
       </div>
     </section>
   );

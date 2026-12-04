@@ -26,7 +26,7 @@ const sceneLoaders: Record<SceneName, () => Promise<SceneFactory>> = {
 
 const FALLBACK_GRADIENT: Record<SceneName, string> = {
   heroGrid:
-    "radial-gradient(ellipse 70% 40% at 50% 85%, rgba(0,0,0,0.05), transparent 70%), #fff",
+    "#fff",
   heroTerrain:
     "radial-gradient(ellipse 80% 55% at 50% 100%, rgba(0,255,194,0.22), transparent 70%), #fff",
   pointSphere:
