@@ -25,6 +25,8 @@ export interface DisplayText {
 
 export interface MarqueeItem {
   label: string;
+  /** Big figure shown above the label (stats variant). */
+  value?: string;
   href?: string;
 }
 

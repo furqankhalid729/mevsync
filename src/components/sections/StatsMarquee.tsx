@@ -1,19 +1,41 @@
 import { Marquee } from "@/components/motion/Marquee";
 import type { MarqueeItem } from "@/types/content";
 
-export function StatsMarquee({ items }: { items: MarqueeItem[] }) {
+/*
+ * Studio stats, same layout as the client logo row: a fixed label on the left
+ * and the figures scrolling past on the right (big light number, small
+ * uppercase caption). Edges fade; hover pauses.
+ */
+export function StatsMarquee({ title, items }: { title?: string; items: MarqueeItem[] }) {
   return (
-    <section aria-label="Studio stats" className="border-y border-gray-200 py-5">
-      <Marquee duration={50} showPauseButton itemClassName="gap-10 pr-10">
-        {items.map((item) => (
-          <span key={item.label} className="flex items-center gap-10 text-xl font-medium uppercase md:text-3xl">
-            {item.label}
-            <span aria-hidden="true" className="text-accent-dark">
-              ●
-            </span>
-          </span>
-        ))}
-      </Marquee>
+    <section aria-label="Studio stats" className="relative z-1 pt-4 pb-16 lg:pt-0 lg:pb-24">
+      <div className="content-container grid items-center gap-10 lg:grid-cols-[300px_1fr] lg:gap-10">
+        {title ? (
+          <p className="text-body-md max-w-[300px] text-black">
+            <span className="text-accent-muted">/ </span>
+            {title}
+          </p>
+        ) : null}
+        <Marquee
+          duration={35}
+          fill={2}
+          className="min-w-0 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+          itemClassName="gap-20 pr-20"
+        >
+          {items.map((item) => (
+            <div key={item.label} className="flex shrink-0 flex-col whitespace-nowrap text-black">
+              {item.value ? (
+                <span className="text-[44px] leading-[1] font-light tracking-[-0.06em] lg:text-[52px]">
+                  {item.value}
+                </span>
+              ) : null}
+              <span className="mt-2 text-[14px] leading-[18px] tracking-[-0.02em] uppercase">
+                {item.label}
+              </span>
+            </div>
+          ))}
+        </Marquee>
+      </div>
     </section>
   );
 }

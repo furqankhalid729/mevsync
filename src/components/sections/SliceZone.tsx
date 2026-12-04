@@ -29,7 +29,7 @@ function renderSlice(slice: Slice) {
         case "logos":
           return <LogoMarquee title={slice.title} items={slice.items} />;
         case "stats":
-          return <StatsMarquee items={slice.items} />;
+          return <StatsMarquee title={slice.title} items={slice.items} />;
         case "awards":
           return <AwardsMarquee items={slice.items} />;
       }

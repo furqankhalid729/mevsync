@@ -86,13 +86,14 @@ export const home: { slices: Slice[] } = {
     {
       type: "marquee",
       variant: "stats",
+      title: "The difference our work makes where it matters.",
       items: [
-        { label: "40% faster delivery" },
-        { label: "35%+ better retention" },
-        { label: "Weeks, not months" },
-        { label: "1,000+ deliverables per year" },
-        { label: "3x longer sessions" },
-        { label: "20+ awards" },
+        { value: "40%", label: "Faster delivery" },
+        { value: "35%+", label: "Better retention" },
+        { value: "Weeks,", label: "Not months" },
+        { value: "1,000+", label: "Deliverables per year" },
+        { value: "3x", label: "Longer user sessions" },
+        { value: "20+", label: "Awards" },
       ],
     },
     {
