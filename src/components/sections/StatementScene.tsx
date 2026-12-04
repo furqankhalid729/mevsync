@@ -8,7 +8,7 @@ export function StatementScene({ data }: { data: DisplayText }) {
   return (
     <section
       data-header-theme="dark"
-      className="relative isolate flex min-h-[85svh] items-center overflow-hidden bg-black py-28 text-white"
+      className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#04100c] py-28 text-white"
     >
       {data.scene ? (
         <SceneHost scene={data.scene} className="absolute inset-0 -z-10" />
@@ -19,13 +19,13 @@ export function StatementScene({ data }: { data: DisplayText }) {
         ) : null}
         <RevealText
           as="h2"
-          className="text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px]"
+          className="text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px] [text-shadow:0_0_40px_rgba(0,255,194,0.25)]"
         >
           {data.title}
           <span className="text-accent">.</span>
         </RevealText>
         {data.body ? (
-          <RevealText as="p" className="text-body-md max-w-[670px] text-gray-300">
+          <RevealText as="p" className="text-body-md max-w-[670px] text-white">
             {data.body}
           </RevealText>
         ) : null}

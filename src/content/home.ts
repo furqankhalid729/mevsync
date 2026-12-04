@@ -104,7 +104,7 @@ export const home: { slices: Slice[] } = {
         title: "Empower brands",
         body: "We pair strategy with craft so that teams can ship work they are proud of, and keep shipping it long after we leave the room.",
         cta: { label: "See our services", href: "/services" },
-        scene: "pointSphere",
+        scene: "aurora",
       },
     },
     {

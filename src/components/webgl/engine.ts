@@ -69,6 +69,8 @@ export interface SceneModule {
   scene: Scene;
   camera: PerspectiveCamera;
   clearColor: ColorRepresentation;
+  /** Solid geometry (e.g. terrain) needs a depth buffer; line/point scenes don't. */
+  depth?: boolean;
   post: PostConfig;
   init(ctx: SceneInitContext): Promise<void> | void;
   resize(w: number, h: number, dpr: number): void;
@@ -225,7 +227,7 @@ async function register(
     // Postprocessing antialiases via SMAA; the low tier renders directly so use MSAA.
     antialias: !usePost,
     alpha: false,
-    depth: false,
+    depth: mod.depth ?? false,
     stencil: false,
     powerPreference: "high-performance",
   });

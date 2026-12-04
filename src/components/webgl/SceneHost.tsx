@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { getQuality, type QualityTier } from "./quality";
 import type { SceneHandle, SceneModule } from "./engine";
 
-export type SceneName = "heroGrid" | "heroTerrain" | "pointSphere";
+export type SceneName = "heroGrid" | "heroTerrain" | "pointSphere" | "aurora";
 
 export interface SceneHostProps {
   scene: SceneName;
@@ -22,6 +22,7 @@ const sceneLoaders: Record<SceneName, () => Promise<SceneFactory>> = {
   heroGrid: () => import("./scenes/heroGrid").then((m) => m.createHeroGrid),
   heroTerrain: () => import("./scenes/heroTerrain").then((m) => m.createHeroTerrain),
   pointSphere: () => import("./scenes/pointSphere").then((m) => m.createPointSphere),
+  aurora: () => import("./scenes/aurora").then((m) => m.createAurora),
 };
 
 const FALLBACK_GRADIENT: Record<SceneName, string> = {
@@ -31,6 +32,8 @@ const FALLBACK_GRADIENT: Record<SceneName, string> = {
     "radial-gradient(ellipse 80% 55% at 50% 100%, rgba(0,255,194,0.22), transparent 70%), #fff",
   pointSphere:
     "radial-gradient(circle at 50% 50%, rgba(0,255,194,0.18), transparent 45%), #000",
+  aurora:
+    "radial-gradient(ellipse 90% 45% at 50% 30%, rgba(31,211,143,0.28), transparent 70%), linear-gradient(#04100c, #020806)",
 };
 
 const subscribeNoop = () => () => {};
