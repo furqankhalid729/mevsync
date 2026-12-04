@@ -5,9 +5,9 @@ import type { DisplayText } from "@/types/content";
 
 /** Black statement block, centered at header width, over an interactive point sphere. */
 export function StatementScene({ data }: { data: DisplayText }) {
-  // The aurora landscape gets a full-screen, dark-green treatment; other
-  // scenes keep the plain black block.
-  const aurora = data.scene === "aurora";
+  // Full-screen scenes (aurora, flow field) get the tall, edge-faded
+  // treatment; other scenes keep the plain black block.
+  const aurora = data.scene === "aurora" || data.scene === "flowField";
   return (
     <section
       data-header-theme="dark"
@@ -18,7 +18,7 @@ export function StatementScene({ data }: { data: DisplayText }) {
           scene={data.scene}
           className={
             aurora
-              ? // Landscape held to the page max width, every edge melting into black.
+              ? // Scene held to the page max width, every edge melting into black.
                 "absolute inset-y-0 left-1/2 -z-10 w-[min(100vw,var(--layout-header-max))] -translate-x-1/2 [mask-composite:intersect] [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_86%,transparent),linear-gradient(to_bottom,transparent,#000_10%,#000_82%,transparent)]"
               : "absolute inset-0 -z-10"
           }

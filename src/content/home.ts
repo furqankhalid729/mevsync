@@ -140,7 +140,7 @@ export const home: { slices: Slice[] } = {
         title: "Align what matters",
         body: "A repeatable method keeps strategy, design and engineering pointed at the same outcome from the first workshop to launch day.",
         cta: { label: "Discover our method", href: "/method" },
-        scene: "aurora",
+        scene: "flowField",
       },
     },
     {
