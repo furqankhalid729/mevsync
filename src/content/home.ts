@@ -73,7 +73,6 @@ export const home: { slices: Slice[] } = {
       title: "The ambitious brands we help move forward.",
       items: caseStudies.map((c) => ({ label: c.client, href: `/work/${c.slug}` })),
     },
-    { type: "vertical_spacing", size: 100 },
     {
       type: "display_text",
       variant: "showreel",
