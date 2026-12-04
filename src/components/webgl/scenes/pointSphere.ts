@@ -34,16 +34,9 @@ export function createPointSphere(opts: PointSphereOptions = {}): SceneModule {
     uColor: { value: new Color(opts.color ?? "#00ffc2") },
     uPixelRatio: { value: 1 },
     uSize: { value: 2.4 },
-    uEnergy: { value: 0 },
   };
 
   const mouse = new Vector2(0, 0);
-  const prevMouse = new Vector2(0, 0);
-  // Spin with inertia: fast pointer moves fling the sphere, then it coasts.
-  const spin = { x: 0, y: 0 };
-  let energy = 0;
-  let halfH = 3.28; // world half-height at z = 0 (camera z 9, fov 40)
-  let aspect = 1;
   let points: Points | null = null;
   let revealTween: gsap.core.Tween | null = null;
 
@@ -98,47 +91,23 @@ export function createPointSphere(opts: PointSphereOptions = {}): SceneModule {
     resize(w, h, dpr) {
       uniforms.uPixelRatio.value = dpr;
       uniforms.uSize.value = Math.min(3.2, Math.max(1.6, (2.4 * h) / 900));
-      aspect = w / h;
+      const aspect = w / h;
       camera.position.z = aspect < 1 ? 9 + (1 - aspect) * 6 : 9;
-      halfH = camera.position.z * Math.tan((camera.fov * Math.PI) / 360);
     },
 
     update(dt, state: SceneUpdateState) {
       uniforms.uTime.value = state.time;
       uniforms.uScroll.value = state.progress;
 
-      const k = 1 - Math.exp(-dt * 8);
+      const k = 1 - Math.exp(-dt * 4);
       mouse.x += (state.mouse.x - mouse.x) * k;
       mouse.y += (state.mouse.y - mouse.y) * k;
-      // Cursor in world units on the z = 0 plane, so the bulge sits under it.
-      uniforms.uMouse.value.set(mouse.x * halfH * aspect, mouse.y * halfH);
-
-      // Pointer speed (NDC units / s) feeds spin and energy.
-      const step = Math.max(dt, 1e-3);
-      const vx = (mouse.x - prevMouse.x) / step;
-      const vy = (mouse.y - prevMouse.y) / step;
-      prevMouse.copy(mouse);
-      spin.y += vx * 0.9 * dt;
-      spin.x -= vy * 0.6 * dt;
-      const drag = Math.exp(-dt * 1.6);
-      spin.y *= drag;
-      spin.x *= drag;
-
-      // Energy: high when the cursor is over the sphere or moving fast.
-      const near = Math.max(0, 1 - Math.hypot(mouse.x * aspect, mouse.y) / 1.1);
-      const target = Math.min(1, near * 0.3 + Math.hypot(vx, vy) * 0.35);
-      energy += (target - energy) * (1 - Math.exp(-dt * (target > energy ? 6 : 1.5)));
-      uniforms.uEnergy.value = energy;
+      // Sphere-local xy space (radius ~2.2) for the shader's pointer pull.
+      uniforms.uMouse.value.set(mouse.x * 3, mouse.y * 2);
 
       if (points) {
-        points.rotation.y += dt * 0.08 + spin.y;
-        points.rotation.x += spin.x;
-        // Lean towards the pointer, relaxing back towards the scroll tilt.
-        const tiltX = -mouse.y * 0.45 + (state.progress - 0.5) * 0.5;
-        points.rotation.x += (tiltX - points.rotation.x) * (1 - Math.exp(-dt * 2));
-        points.rotation.z += (mouse.x * -0.2 - points.rotation.z) * (1 - Math.exp(-dt * 3));
-        points.position.x += (mouse.x * 0.35 - points.position.x) * (1 - Math.exp(-dt * 3));
-        points.position.y += (mouse.y * 0.25 - points.position.y) * (1 - Math.exp(-dt * 3));
+        points.rotation.y += dt * 0.06 + mouse.x * dt * 0.15;
+        points.rotation.x = -mouse.y * 0.15 + (state.progress - 0.5) * 0.5;
       }
     },
 
