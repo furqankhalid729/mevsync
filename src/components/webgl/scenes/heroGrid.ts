@@ -106,7 +106,7 @@ const roomVert = /* glsl */ `
   uniform float uFloorY;
   varying float vFade;
   void main() {
-    vFade = smoothstep(uFloorY + 1.0, uFloorY + 5.0, position.y);
+    vFade = smoothstep(uFloorY - 0.5, uFloorY + 3.5, position.y);
     gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
@@ -139,18 +139,18 @@ function buildFloorGeometry(): BufferGeometry {
 }
 
 /**
- * Trussed hall seen from inside. Back wall: panels with an X each and a mid
- * rail. Side walls: bays of verticals with X bracing. Ceiling: a triangulated
- * space-frame. Long rays from the back corners fan out to the front so the
- * perspective reads deep. Lines are subdivided so the height fade is smooth.
+ * Hall seen from inside, built as a clean Warren truss on every face: each
+ * panel of the back wall, side walls and ceiling carries exactly one diagonal,
+ * alternating direction, so every face reads as a row of proper triangles and
+ * the whole thing reads as one coherent 3D space.
+ * Lines are subdivided so the per-vertex height fade is smooth.
  */
 function buildRoomGeometry(): BufferGeometry {
-  const W = 9.6; // back wall half-width
-  const top = FLOOR_Y + 10;
-  const back = -14;
-  const front = 9;
+  const W = 8.6; // back wall half-width (~87% of the canvas width)
+  const top = FLOOR_Y + 6.3; // top edge sits just above the nav
+  const back = -8;
+  const front = 10;
   const y0 = FLOOR_Y;
-  const mid = y0 + (top - y0) * 0.55;
   const verts: number[] = [];
   const line = (a: number[], b: number[], seg = 24) => {
     for (let i = 0; i < seg; i++) {
@@ -160,49 +160,43 @@ function buildRoomGeometry(): BufferGeometry {
     }
   };
 
-  // Back wall: 4 panels, verticals, top edge, mid rail, an X per panel.
-  const panel = W / 2;
-  for (let x = -W; x <= W + 1e-6; x += panel) line([x, y0, back], [x, top, back]);
+  // Back wall: 4 panels, alternating diagonals -> triangles /\/\.
+  const PANELS = 4;
+  const panel = (2 * W) / PANELS;
+  for (let i = 0; i <= PANELS; i++) line([-W + i * panel, y0, back], [-W + i * panel, top, back]);
   line([-W, top, back], [W, top, back]);
-  for (let x = -W; x < W - 1e-6; x += panel) {
-    line([x, mid, back], [x + panel, top, back], 16);
-    line([x + panel, mid, back], [x, top, back], 16);
-    line([x, y0, back], [x + panel, mid, back], 16);
-    line([x + panel, y0, back], [x, mid, back], 16);
+  for (let i = 0; i < PANELS; i++) {
+    const x = -W + i * panel;
+    if (i % 2 === 0) line([x, y0, back], [x + panel, top, back]);
+    else line([x, top, back], [x + panel, y0, back]);
   }
 
-  // Side walls: bays of 5.75 along the depth, vertical per bay, X bracing.
-  const bay = (front - back) / 4;
-  for (const x of [-W, W]) {
+  // Side walls: bays along the depth, mirrored so the triangles meet the back
+  // wall's pattern at the corners.
+  const BAYS = 3;
+  const bay = (front - back) / BAYS;
+  for (const [side, x] of [[0, -W], [1, W]] as const) {
     line([x, top, back], [x, top, front]);
-    for (let z = back; z < front - 1e-6; z += bay) {
-      const z1 = z + bay;
-      line([x, y0, z1], [x, top, z1]);
-      line([x, mid, z], [x, top, z1], 16);
-      line([x, top, z], [x, mid, z1], 16);
-      line([x, y0, z], [x, mid, z1], 16);
-      line([x, mid, z], [x, y0, z1], 16);
+    for (let i = 0; i < BAYS; i++) {
+      const z = back + i * bay;
+      line([x, y0, z + bay], [x, top, z + bay]);
+      if ((i + side) % 2 === 0) line([x, top, z], [x, y0, z + bay]);
+      else line([x, y0, z], [x, top, z + bay]);
     }
   }
 
-  // Ceiling space-frame: grid of panel x bay cells, one diagonal each,
-  // alternating so it reads as triangles.
-  for (let x = -W; x <= W + 1e-6; x += panel) line([x, top, back], [x, top, front]);
-  for (let z = back + bay; z < front - 1e-6; z += bay) line([-W, top, z], [W, top, z]);
-  let k = 0;
-  for (let x = -W; x < W - 1e-6; x += panel) {
-    for (let z = back; z < front - 1e-6; z += bay, k++) {
-      if (k % 2 === 0) line([x, top, z], [x + panel, top, z + bay], 16);
-      else line([x + panel, top, z], [x, top, z + bay], 16);
+  // Ceiling: grid of panel x bay cells, one diagonal per cell in a
+  // checkerboard so neighbouring triangles share edges.
+  for (let i = 1; i < PANELS; i++) line([-W + i * panel, top, back], [-W + i * panel, top, front]);
+  for (let j = 1; j < BAYS; j++) line([-W, top, back + j * bay], [W, top, back + j * bay]);
+  for (let i = 0; i < PANELS; i++) {
+    for (let j = 0; j < BAYS; j++) {
+      const x = -W + i * panel;
+      const z = back + j * bay;
+      if ((i + j) % 2 === 0) line([x, top, z], [x + panel, top, z + bay]);
+      else line([x + panel, top, z], [x, top, z + bay]);
     }
-    k++;
   }
-
-  // Long rays: back corners to the opposite front corners, through the volume.
-  line([-W, top, back], [W, y0, front], 40);
-  line([W, top, back], [-W, y0, front], 40);
-  line([-W, y0, back], [W * 0.5, top, front], 40);
-  line([W, y0, back], [-W * 0.5, top, front], 40);
 
   const geo = new BufferGeometry();
   geo.setAttribute("position", new BufferAttribute(new Float32Array(verts), 3));
@@ -345,7 +339,7 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
       revealTween = gsap
         .timeline({ delay: 0.15 })
         .to(reveal, { value: 1, duration: 2.2, ease: "power3.out" }, 0)
-        .to(roomUniforms.uOpacity, { value: 0.55, duration: 1.6, ease: "power2.out" }, 0)
+        .to(roomUniforms.uOpacity, { value: 0.7, duration: 1.6, ease: "power2.out" }, 0)
         .to(beamPivot.scale, { y: 1, duration: 1.6, ease: "expo.out" }, 0.45)
         .to(beamLineMat, { opacity: 1, duration: 0.8, ease: "power2.out" }, 0.45)
         .to(beamFillMat, { opacity: 0.14, duration: 1.2, ease: "power2.out" }, 0.6);
