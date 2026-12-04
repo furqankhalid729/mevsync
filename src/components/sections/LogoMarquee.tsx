@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { Marquee } from "@/components/motion/Marquee";
 import type { MarqueeItem } from "@/types/content";
 
 /*
- * Client logo row, laid out like the reference: a short label on the left and
- * a single row of logos spread across the rest of the content width.
+ * Client logos: a short label stays fixed on the left while the logos scroll
+ * past in an endless marquee on the right (edges fade out; hover pauses).
  *
  * PLACEHOLDER: there are no real client logos yet, so each client gets a
  * simple glyph + wordmark. Swap these for real SVG logos (same slots) later.
@@ -63,13 +64,16 @@ export function LogoMarquee({ title, items }: { title?: string; items: MarqueeIt
             {title}
           </p>
         ) : null}
-        <ul className="grid grid-cols-2 items-center gap-x-8 gap-y-10 sm:grid-cols-3 lg:flex lg:justify-between lg:gap-4">
+        <Marquee
+          duration={30}
+          fill={2}
+          className="min-w-0 [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
+          itemClassName="gap-14 pr-14"
+        >
           {items.map((item, i) => (
-            <li key={item.label}>
-              <Logo item={item} i={i} />
-            </li>
+            <Logo key={item.label} item={item} i={i} />
           ))}
-        </ul>
+        </Marquee>
       </div>
     </section>
   );
