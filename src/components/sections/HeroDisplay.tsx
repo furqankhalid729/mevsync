@@ -16,7 +16,7 @@ export function HeroDisplay({ data }: { data: DisplayText }) {
   return (
     <section className="relative">
       <div aria-hidden className="space-h-lg" />
-      <div className="content-container">
+      <div className="content-container max-w-(--layout-header-max)">
         <div className="relative w-full py-[80px]">
           {data.scene ? (
             <SceneHost
@@ -28,14 +28,14 @@ export function HeroDisplay({ data }: { data: DisplayText }) {
             <RevealText
               as="h1"
               variant="hero"
-              className="text-display-xl w-full max-w-[980px] text-center text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]"
+              className="text-display-xl w-full max-w-[860px] lg:text-[164px] lg:leading-[136px] text-center text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]"
             >
               {data.title}
               <span className="text-accent-muted [text-shadow:none]">.</span>
             </RevealText>
             <div aria-hidden className="space-h-lg" />
             {data.body ? (
-              <RevealText as="p" variant="hero" delay={0.5} className="text-body-md w-full max-w-[670px] text-center text-black">
+              <RevealText as="p" variant="hero" delay={0.5} className="text-body-md w-full max-w-[660px] lg:text-[17px] lg:leading-[25px] text-center text-black">
                 {data.body}
               </RevealText>
             ) : null}
