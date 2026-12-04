@@ -9,9 +9,8 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
-// Only services with written content get a page; anything else is a 404.
-export const dynamicParams = false;
-
+// Pages are pre-rendered for services with written content; any other slug
+// hits notFound() below. (dynamicParams isn't allowed with cacheComponents.)
 export function generateStaticParams() {
   return serviceDetails.map((d) => ({ slug: d.id }));
 }
