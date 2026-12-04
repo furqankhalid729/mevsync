@@ -35,11 +35,11 @@ export function StatsMarquee({
           {items.map((item) => (
             <div key={item.label} className={`flex shrink-0 flex-col whitespace-nowrap ${ink}`}>
               {item.value ? (
-                <span className="text-[44px] leading-[1] font-light tracking-[-0.06em] lg:text-[52px]">
+                <span className="text-figure">
                   {item.value}
                 </span>
               ) : null}
-              <span className="mt-2 text-[14px] leading-[18px] tracking-[-0.02em] uppercase">
+              <span className="mt-2 text-caption uppercase">
                 {item.label}
               </span>
             </div>

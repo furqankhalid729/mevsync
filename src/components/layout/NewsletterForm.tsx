@@ -25,7 +25,7 @@ export function NewsletterForm() {
           required
           placeholder="Enter your email"
           autoComplete="email"
-          className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/45 focus:outline-none"
+          className="min-w-0 flex-1 bg-transparent text-body-xs text-white placeholder:text-white/45 focus:outline-none"
         />
         <button
           type="submit"
@@ -37,7 +37,7 @@ export function NewsletterForm() {
           </svg>
         </button>
       </div>
-      <p role="status" className="mt-2 min-h-5 text-xs text-white/50">
+      <p role="status" className="mt-2 min-h-5 text-caption text-white/50">
         {done ? "Thanks! (Demo only, nothing was sent.)" : ""}
       </p>
     </form>

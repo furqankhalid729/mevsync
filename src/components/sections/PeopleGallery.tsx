@@ -99,12 +99,12 @@ function LocationSlider({ location, offset }: { location: Location; offset: numb
       {location.href ? (
         <Link
           href={location.href}
-          className="absolute right-6 bottom-6 rounded-sm bg-white/20 px-3 py-1.5 text-[14px] leading-none font-bold text-white/90 uppercase backdrop-blur-sm transition-colors hover:bg-white/30"
+          className="absolute right-6 bottom-6 rounded-sm bg-white/20 px-3 py-1.5 text-body-xs leading-none font-bold text-white/90 uppercase backdrop-blur-sm transition-colors hover:bg-white/30"
         >
           {location.label} <span aria-hidden>↗</span>
         </Link>
       ) : (
-        <span className="absolute right-6 bottom-6 rounded-sm bg-white/20 px-3 py-1.5 text-[14px] leading-none font-bold text-white/90 uppercase backdrop-blur-sm">
+        <span className="absolute right-6 bottom-6 rounded-sm bg-white/20 px-3 py-1.5 text-body-xs leading-none font-bold text-white/90 uppercase backdrop-blur-sm">
           {location.label}
         </span>
       )}

@@ -30,7 +30,7 @@ export function FaqList({
         <section key={g.id} id={g.id} aria-labelledby={`${base}-${g.id}`} className="scroll-mt-28">
           <h2
             id={`${base}-${g.id}`}
-            className="text-[clamp(2rem,3.4vw,2.9rem)] leading-[1.05] font-normal tracking-[-0.045em] text-balance"
+            className="text-heading-md text-balance"
           >
             {numbered ? (
               <>
@@ -56,7 +56,7 @@ export function FaqList({
                       aria-controls={panel}
                       onClick={() => setOpen(isOpen ? null : key)}
                       className={cn(
-                        "group flex w-full items-center justify-between gap-6 py-5 text-left text-[15px] leading-snug transition-colors duration-(--duration-fast)",
+                        "group flex w-full items-center justify-between gap-6 py-5 text-left text-body-xs leading-snug transition-colors duration-(--duration-fast)",
                         isOpen
                           ? cn("font-bold", dark ? "text-white" : "text-black")
                           : dark
@@ -101,7 +101,7 @@ export function FaqList({
                     )}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <div className={cn("flex max-w-[500px] flex-col gap-3 pb-7 text-[14px] leading-[1.55]", dark ? "text-white" : "text-black")}>
+                      <div className={cn("flex max-w-[500px] flex-col gap-3 pb-7 text-body-xs leading-[1.55]", dark ? "text-white" : "text-black")}>
                         {item.a.map((para) => (
                           <p key={para}>{para}</p>
                         ))}

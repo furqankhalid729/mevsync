@@ -33,7 +33,7 @@ export function WorkGrid({ title, subtitle, cards, cta, intro, columns = 2 }: Wo
             title={title}
             subtitle={subtitle}
             tone="dark"
-            className="text-center font-medium tracking-[-0.04em]"
+            className="text-center"
           />
           {intro ? (
             <p className="text-body-md mx-auto mt-8 max-w-[560px] text-center text-white">{intro}</p>

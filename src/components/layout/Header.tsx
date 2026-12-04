@@ -109,7 +109,7 @@ export function Header() {
             <ul className="-mx-2.5 flex items-center">
               {navItems.map((item) => (
                 <li key={item.href}>
-                  <RollingLink href={item.href} className="px-[18px] py-2.5 text-[13px] leading-[18px] tracking-[-0.02em] uppercase">
+                  <RollingLink href={item.href} className="px-[18px] py-2.5 text-body-xs leading-[18px] tracking-[-0.02em] uppercase">
                     {item.label}
                   </RollingLink>
                 </li>
@@ -137,7 +137,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
-              className="text-sm font-medium uppercase lg:hidden"
+              className="text-body-xs font-medium uppercase lg:hidden"
             >
               Menu
             </button>

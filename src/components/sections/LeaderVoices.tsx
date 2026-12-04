@@ -117,7 +117,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
           <SectionHeading
             title={title}
             subtitle={subtitle}
-            className="mx-auto max-w-[860px] text-center font-medium tracking-[-0.05em]"
+            className="mx-auto max-w-[860px] text-center"
             dotClassName="text-accent"
             subtitleClassName="text-[#d2d2d2]"
           />
@@ -152,7 +152,7 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
           aria-live="polite"
           className="mx-auto mt-8 flex min-h-[132px] max-w-[600px] items-center justify-center text-center md:mt-10"
         >
-          <blockquote className="text-[19px] leading-[1.6] md:text-[21px]">
+          <blockquote className="text-body-lg leading-[1.6]">
             <p>{voice.quote}</p>
           </blockquote>
         </div>
@@ -213,8 +213,8 @@ export function LeaderVoices({ title, subtitle, voices }: LeaderVoicesProps) {
         </div>
 
         <div data-fade className="mt-4 text-center">
-          <p className="text-[22px] leading-tight">{voice.name}</p>
-          <p className="mt-1 text-[16px] text-gray-500">{voice.role}</p>
+          <p className="text-heading-sm leading-tight">{voice.name}</p>
+          <p className="mt-1 text-body-md text-gray-500">{voice.role}</p>
         </div>
       </div>
       <style>{`@keyframes voice-ring { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }`}</style>

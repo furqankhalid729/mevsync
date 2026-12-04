@@ -49,13 +49,13 @@ export function WorkCard({ card, size = "md" }: { card: WorkCardData; size?: "md
         </div>
         {/* Tag chip, bottom-right inside the media. */}
         <span
-          className={`absolute rounded-sm bg-white/15 font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm ${sm ? "right-3 bottom-3 px-2 py-1 text-[11px]" : "right-6 bottom-6 px-3 py-1.5 text-[15px]"}`}
+          className={`absolute rounded-sm bg-white/15 font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm ${sm ? "right-3 bottom-3 px-2 py-1 text-caption" : "right-6 bottom-6 px-3 py-1.5 text-body-xs"}`}
         >
           {card.tag}
         </span>
       </div>
       <div className={`flex flex-col ${sm ? "gap-1.5" : "gap-2"}`}>
-        <h3 className={`leading-tight font-bold uppercase tracking-[-0.02em] ${sm ? "text-[14px]" : "text-[20px]"}`}>
+        <h3 className={`leading-tight font-bold uppercase tracking-[-0.02em] ${sm ? "text-body-xs" : "text-heading-sm"}`}>
           <span
             aria-hidden="true"
             className="mr-0 inline-block w-0 overflow-hidden align-bottom text-accent transition-[width,margin] duration-(--duration-arrow) ease-(--ease-default) group-hover:mr-1.5 group-hover:w-[0.4em] group-focus-visible:mr-1.5 group-focus-visible:w-[0.4em]"
@@ -64,7 +64,7 @@ export function WorkCard({ card, size = "md" }: { card: WorkCardData; size?: "md
           </span>
           {card.client} <span className="font-medium text-gray-500">({card.industry})</span>
         </h3>
-        <p className={sm ? "text-[13px] leading-[1.4] text-white" : "text-body-md text-white"}>{card.summary}</p>
+        <p className={sm ? "text-body-xs leading-[1.4] text-white" : "text-body-md text-white"}>{card.summary}</p>
       </div>
     </article>
   );

@@ -102,16 +102,16 @@ export default function ContactPage() {
           <ul className="mt-16 grid gap-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-4 lg:gap-8">
             {inboxes.map((b) => (
               <li key={b.title} className="flex flex-col">
-                <h3 className="text-[20px] leading-none font-medium tracking-[-0.03em]">
+                <h3 className="text-heading-sm leading-none font-medium tracking-[-0.03em]">
                   <span className="text-accent-muted">/ </span>
                   {b.title}
                   <span className="text-accent-muted">.</span>
                 </h3>
-                <p className="mt-4 text-[13px] font-bold">{b.lead}</p>
-                <p className="mt-1 max-w-[260px] text-[13px] leading-[1.45] text-white/60">{b.body}</p>
+                <p className="mt-4 text-body-xs font-bold">{b.lead}</p>
+                <p className="mt-1 max-w-[260px] text-body-xs leading-[1.45] text-white/60">{b.body}</p>
                 <a
                   href={`mailto:${b.email}`}
-                  className="mt-5 self-start border-b-2 border-accent-muted pb-0.5 text-[15px] font-bold transition-colors hover:border-white"
+                  className="mt-5 self-start border-b-2 border-accent-muted pb-0.5 text-body-xs font-bold transition-colors hover:border-white"
                 >
                   {b.email}
                 </a>

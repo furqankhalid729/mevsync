@@ -26,14 +26,14 @@ export function ImpactStatCards({ stats }: { stats: ImpactStat[] }) {
           className="group relative flex aspect-[4/5] flex-col justify-between overflow-hidden rounded-md bg-[#0b0d0c] p-6 transition-[filter] duration-(--duration-card) hover:brightness-125 sm:aspect-[3/4.4] lg:p-7"
         >
           <div>
-            <p className="text-[clamp(2.25rem,3vw,2.75rem)] leading-none font-light tracking-[-0.05em]">
+            <p className="text-figure">
               {s.value}
             </p>
-            <p className="mt-2 text-[11px] leading-tight tracking-[0.01em] text-white/75 uppercase">
+            <p className="mt-2 text-caption text-white/75 uppercase">
               {s.label}
             </p>
           </div>
-          <p className="max-w-[220px] text-[13px] leading-[1.45] text-white">{s.body}</p>
+          <p className="max-w-[220px] text-body-xs leading-[1.45] text-white">{s.body}</p>
         </li>
       ))}
     </ul>

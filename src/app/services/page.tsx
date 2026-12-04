@@ -52,7 +52,6 @@ export default function ServicesPage() {
             title="Services"
             subtitle="What we make."
             tone="dark"
-            className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
             subtitleClassName="text-[#4a4a4a]"
           />
           <p className="text-body-md mx-auto mt-8 max-w-[780px] text-white">
@@ -97,7 +96,6 @@ export default function ServicesPage() {
             title="Programs"
             subtitle="Start with the challenge."
             tone="dark"
-            className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
             subtitleClassName="text-[#4a4a4a]"
           />
           <p className="text-body-md mx-auto mt-8 max-w-[780px] text-white">

@@ -19,7 +19,7 @@ export function InsightCard({ card }: { card: InsightCardData }) {
             className="aspect-[2/3]"
           />
         </div>
-        <span className="absolute right-5 bottom-5 rounded-sm bg-white/15 px-2.5 py-1.5 text-[14px] font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm">
+        <span className="absolute right-5 bottom-5 rounded-sm bg-white/15 px-2.5 py-1.5 text-body-xs font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm">
           {card.category}
         </span>
       </div>

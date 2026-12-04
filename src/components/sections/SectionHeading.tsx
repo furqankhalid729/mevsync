@@ -32,7 +32,7 @@ export const SectionHeading = memo(function SectionHeading({
     <RevealText
       as={as}
       className={cn(
-        "text-[clamp(2.5rem,7vw,6.5rem)] font-semibold leading-[0.95] tracking-tighter",
+        "text-heading-xl",
         className,
       )}
     >

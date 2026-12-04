@@ -127,7 +127,7 @@ export const home: { slices: Slice[] } = {
     {
       type: "card_grid",
       title: "Work",
-      subtitle: "what we build.",
+      subtitle: "What we build.",
       cards: workCards,
       cta: { label: "See our impact", href: "/impact" },
     },

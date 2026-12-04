@@ -28,7 +28,7 @@ export function InsightsGrid({ title, subtitle, cards, cta }: InsightsGridProps)
             title={title}
             subtitle={subtitle}
             tone="dark"
-            className="text-center font-medium tracking-[-0.04em]"
+            className="text-center"
           />
         </div>
         <ul

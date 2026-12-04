@@ -26,7 +26,7 @@ export function StatementScene({ data }: { data: DisplayText }) {
       ) : null}
       <div className="content-container flex flex-col items-center gap-8 text-center">
         {data.eyebrow ? (
-          <p className="text-sm font-medium uppercase text-accent">{data.eyebrow}</p>
+          <p className="text-body-xs font-medium uppercase text-accent">{data.eyebrow}</p>
         ) : null}
         <RevealText
           as="h2"

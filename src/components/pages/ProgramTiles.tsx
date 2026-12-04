@@ -23,7 +23,7 @@ export function ProgramTiles({ programs }: { programs: Program[] }) {
                 <span className="text-accent">.</span>
               </span>
             </div>
-            <div className="flex flex-col gap-1 text-[13px] leading-tight">
+            <div className="flex flex-col gap-1 text-body-xs leading-tight">
               <h3 className="font-bold tracking-[-0.01em] uppercase">{p.title}</h3>
               <p className="text-white/55">({p.tagline})</p>
             </div>

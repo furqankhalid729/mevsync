@@ -23,7 +23,6 @@ export function PageIntro({ id, title, subtitle, children, tone = "dark", as = "
         title={title}
         subtitle={subtitle}
         tone={tone}
-        className="text-[clamp(2.75rem,6.4vw,6.75rem)]! leading-[0.92]! font-normal! tracking-[-0.05em]"
         subtitleClassName={dark ? "text-[#4a4a4a]" : "text-[#cfcfcf]"}
       />
       {children ? (

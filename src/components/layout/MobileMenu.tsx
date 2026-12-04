@@ -119,7 +119,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
           ref={closeButton}
           type="button"
           onClick={onClose}
-          className="text-sm font-medium uppercase"
+          className="text-body-xs font-medium uppercase"
         >
           Close
         </button>
@@ -133,7 +133,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
                 data-menu-item
                 href={item.href}
                 onClick={onClose}
-                className="block text-5xl font-medium tracking-tight sm:text-6xl"
+                className="block text-heading-xl"
               >
                 {item.label}
               </a>
@@ -146,7 +146,7 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         data-menu-item
         href={navCta.href}
         onClick={onClose}
-        className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 text-sm font-medium uppercase text-black"
+        className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 text-body-xs font-medium uppercase text-black"
       >
         {navCta.label} <span aria-hidden="true">→</span>
       </a>

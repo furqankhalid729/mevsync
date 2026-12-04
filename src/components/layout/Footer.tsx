@@ -45,7 +45,7 @@ function Icon({ name }: { name: SocialIcon }) {
   }
 }
 
-const label = "text-[12px] leading-none tracking-[-0.01em] text-white/45 uppercase";
+const label = "text-caption leading-none tracking-[-0.01em] text-white/45 uppercase";
 
 export function Footer() {
   return (
@@ -54,7 +54,7 @@ export function Footer() {
         {/* Heading + socials | contact details */}
         <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
           <div>
-            <h2 className="text-[clamp(3rem,5.6vw,5.5rem)] leading-[0.95] font-normal tracking-[-0.05em]">
+            <h2 className="text-heading-xl">
               {footerHeading}
               <span className="text-accent">.</span>
             </h2>
@@ -77,7 +77,7 @@ export function Footer() {
             {footerContact.map((c) => (
               <div key={c.label} className="flex flex-col gap-4">
                 <dt className={label}>{c.label}</dt>
-                <dd className="text-[14px] leading-[1.45]">
+                <dd className="text-body-xs leading-[1.45]">
                   {c.href ? (
                     <a href={c.href} className="transition-colors hover:text-accent">
                       {c.lines.join(" ")}
@@ -98,7 +98,7 @@ export function Footer() {
           {footerColumns.map((col) => (
             <nav key={col.title} aria-label={col.title} className="flex flex-col gap-5">
               <h3 className={label}>{col.title}</h3>
-              <ul className="flex flex-col gap-2.5 text-[14px]">
+              <ul className="flex flex-col gap-2.5 text-body-xs">
                 {col.links.map((l) => (
                   <li key={l.label}>
                     <RollingLink href={l.href}>{l.label}</RollingLink>
@@ -109,7 +109,7 @@ export function Footer() {
           ))}
           <div className="col-span-2 flex flex-col gap-5 sm:col-span-1">
             <h3 className={label}>{footerOffer.title}</h3>
-            <p className="max-w-[240px] text-[14px] leading-[1.45]">{footerOffer.body}</p>
+            <p className="max-w-[240px] text-body-xs leading-[1.45]">{footerOffer.body}</p>
           </div>
           <div className="col-span-2 flex flex-col gap-5 sm:col-span-1">
             <h3 className={label}>Subscribe for updates</h3>
@@ -120,7 +120,7 @@ export function Footer() {
         <hr className="border-white/10" />
 
         {/* Legal row */}
-        <div className="flex flex-col gap-4 pt-8 text-[13px] sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-col gap-4 pt-8 text-body-xs sm:flex-row sm:items-center sm:justify-between">
           <Link href={legalLinks[0].href} className="transition-colors hover:text-accent sm:order-1">
             {legalLinks[0].label}
           </Link>

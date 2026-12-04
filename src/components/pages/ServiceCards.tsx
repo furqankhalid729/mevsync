@@ -56,7 +56,7 @@ function ServiceCard({ service, offset, href }: { service: Service; offset: numb
       <div className="mt-6 grid gap-4 sm:grid-cols-2 sm:gap-6">
         <h2
           id={`${service.id}-title`}
-          className="text-[clamp(2rem,3vw,2.75rem)] leading-none font-normal tracking-[-0.04em]"
+          className="text-heading-md"
         >
           {href ? (
             <Link href={href} className="group/title inline-flex items-baseline">
@@ -73,7 +73,7 @@ function ServiceCard({ service, offset, href }: { service: Service; offset: numb
             </>
           )}
         </h2>
-        <p className="max-w-[300px] text-[14px] leading-[1.45] text-white">{service.description}</p>
+        <p className="max-w-[300px] text-body-xs leading-[1.45] text-white">{service.description}</p>
       </div>
     </article>
   );

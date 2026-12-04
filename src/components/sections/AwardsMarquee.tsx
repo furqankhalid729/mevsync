@@ -60,7 +60,7 @@ export function AwardsMarquee({ title, items }: { title?: string; items: Marquee
                 <span className={wordmark[i % wordmark.length]}>{item.label}</span>
               </span>
               {item.value ? (
-                <span className="text-[14px] leading-none text-gray-500 transition-colors duration-(--duration-fast) group-hover:text-accent">
+                <span className="text-body-xs leading-none text-gray-500 transition-colors duration-(--duration-fast) group-hover:text-accent">
                   ({item.value})
                 </span>
               ) : null}

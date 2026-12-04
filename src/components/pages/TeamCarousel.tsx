@@ -30,12 +30,12 @@ export function TeamCarousel({ people }: { people: Person[] }) {
               aria-hidden
               className="absolute inset-0 bg-[radial-gradient(90%_60%_at_80%_0%,rgba(0,255,194,0.25),transparent_70%)]"
             />
-            <span className="absolute right-3 bottom-3 rounded-sm bg-white/15 px-2 py-1 text-[11px] leading-none font-bold text-white/85 uppercase backdrop-blur-sm">
+            <span className="absolute right-3 bottom-3 rounded-sm bg-white/15 px-2 py-1 text-caption leading-none font-bold text-white/85 uppercase backdrop-blur-sm">
               {m.role}
             </span>
           </div>
-          <p className="mt-4 text-[13px] font-bold tracking-[-0.01em] uppercase">{m.name}</p>
-          <p className="mt-1 text-[13px] leading-[1.4] text-white">{m.tagline}</p>
+          <p className="mt-4 text-body-xs font-bold tracking-[-0.01em] uppercase">{m.name}</p>
+          <p className="mt-1 text-body-xs leading-[1.4] text-white">{m.tagline}</p>
         </li>
       ))}
     </ul>

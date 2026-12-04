@@ -105,11 +105,60 @@
   font-weight: 400;
   letter-spacing: -0.02em;
 }
+/* Small body: card copy, captions, form fields, footer links. Weight is left
+   to the element so bold card titles can share the size. */
 @utility text-body-xs {
   font-size: var(--text-size-body-xs);
   line-height: var(--leading-body-xs);
+  letter-spacing: -0.01em;
+}
+/* Uppercase labels, tags, chips, eyebrows. */
+@utility text-caption {
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+/*
+ * Heading scale. Every heading on the site uses one of these, all in the
+ * regular weight with tight tracking:
+ *   xl: section headings ("Title. subtitle"), footer, closing CTAs
+ *   lg: page headlines on inner templates
+ *   md: group / chapter / step titles, quotes
+ *   sm: card titles
+ * text-figure is for big stat numbers.
+ */
+@utility text-heading-xl {
+  font-size: clamp(2.75rem, 6.4vw, 6.75rem);
+  line-height: 0.92;
   font-weight: 400;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
+}
+@utility text-heading-lg {
+  font-size: clamp(2.5rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+@utility text-heading-md {
+  font-size: clamp(1.75rem, 2.8vw, 2.5rem);
+  line-height: 1.08;
+  font-weight: 400;
+  letter-spacing: -0.04em;
+}
+@utility text-heading-sm {
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+@utility text-figure {
+  font-size: 44px;
+  line-height: 1;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  @media (min-width: 1024px) {
+    font-size: 52px;
+  }
 }
 @utility text-label-lg {
   font-size: var(--text-size-label-lg);

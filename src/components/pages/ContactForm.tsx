@@ -6,11 +6,11 @@ import { STARTING_POINTS, initialContactState, type ContactField } from "@/lib/a
 import { cn } from "@/lib/cn";
 
 const fieldClass =
-  "w-full rounded-sm bg-[#f2f2f2] px-4 py-3.5 text-[14px] text-black outline-none transition-[background-color,box-shadow] placeholder:text-gray-500 hover:bg-[#ececec] focus:bg-white focus:shadow-[inset_0_0_0_1px_#000] aria-[invalid=true]:shadow-[inset_0_0_0_1px_var(--color-accent-pink)]";
+  "w-full rounded-sm bg-[#f2f2f2] px-4 py-3.5 text-body-xs text-black outline-none transition-[background-color,box-shadow] placeholder:text-gray-500 hover:bg-[#ececec] focus:bg-white focus:shadow-[inset_0_0_0_1px_#000] aria-[invalid=true]:shadow-[inset_0_0_0_1px_var(--color-accent-pink)]";
 
 function Step({ n, title, id }: { n: number; title: string; id: string }) {
   return (
-    <h2 id={id} className="text-[clamp(1.6rem,2.4vw,2rem)] leading-tight font-normal tracking-[-0.04em]">
+    <h2 id={id} className="text-heading-md">
       <span className="text-accent-muted">/ </span>
       <span className="font-bold">{n}.</span> {title}
       <span className="text-accent-muted">.</span>
@@ -29,7 +29,7 @@ export function ContactForm() {
   if (state.status === "success") {
     return (
       <div role="status" className="mx-auto max-w-[540px] py-16 text-center">
-        <p className="text-[clamp(2rem,4vw,3rem)] leading-tight font-normal tracking-[-0.04em]">
+        <p className="text-heading-lg">
           Message sent<span className="text-accent-muted">.</span>
         </p>
         <p className="text-body-md mt-4 text-black">{state.message}</p>
@@ -41,7 +41,7 @@ export function ContactForm() {
   const errId = (f: ContactField) => (err(f) ? `${f}-error` : undefined);
   const FieldError = ({ f }: { f: ContactField }) =>
     err(f) ? (
-      <p id={`${f}-error`} className="mt-2 text-[13px] text-accent-pink">
+      <p id={`${f}-error`} className="mt-2 text-body-xs text-accent-pink">
         {err(f)}
       </p>
     ) : null;
@@ -57,7 +57,7 @@ export function ContactForm() {
       </div>
 
       {state.status === "error" ? (
-        <p role="alert" className="-mb-8 text-[14px] text-accent-pink">
+        <p role="alert" className="-mb-8 text-body-xs text-accent-pink">
           {state.message}
         </p>
       ) : null}
@@ -70,7 +70,7 @@ export function ContactForm() {
           {STARTING_POINTS.map((sp) => (
             <label
               key={sp}
-              className="group flex cursor-pointer items-center gap-3 rounded-sm bg-[#f2f2f2] px-4 py-3.5 text-[14px] transition-colors hover:bg-[#e9e9e9] has-checked:bg-black has-checked:text-white has-focus-visible:shadow-[inset_0_0_0_1px_#000]"
+              className="group flex cursor-pointer items-center gap-3 rounded-sm bg-[#f2f2f2] px-4 py-3.5 text-body-xs transition-colors hover:bg-[#e9e9e9] has-checked:bg-black has-checked:text-white has-focus-visible:shadow-[inset_0_0_0_1px_#000]"
             >
               <input
                 type="checkbox"
@@ -161,7 +161,7 @@ export function ContactForm() {
       </fieldset>
 
       <div className="flex flex-col items-center gap-10">
-        <label className="flex cursor-pointer items-center gap-2.5 text-[13px]">
+        <label className="flex cursor-pointer items-center gap-2.5 text-body-xs">
           <input
             type="checkbox"
             name="newsletter"

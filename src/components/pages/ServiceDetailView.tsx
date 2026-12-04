@@ -15,7 +15,7 @@ const Dot = () => <span className="text-accent-muted">.</span>;
 /** Tiny "/ line" label above a heading. */
 function Eyebrow({ children }: { children: string }) {
   return (
-    <p className="text-[12px] leading-none tracking-[-0.01em] text-black">
+    <p className="text-caption leading-none tracking-[-0.01em] text-black">
       <span className="text-accent-muted">/ </span>
       {children}
     </p>
@@ -26,11 +26,11 @@ function TextBlock({ eyebrow, title, body }: { eyebrow: string; title: string; b
   return (
     <div>
       <Eyebrow>{eyebrow}</Eyebrow>
-      <h2 className="mt-5 text-[clamp(1.75rem,2.6vw,2.25rem)] leading-[1.1] font-normal tracking-[-0.04em]">
+      <h2 className="mt-5 text-heading-md">
         {title}
         <Dot />
       </h2>
-      <p className="mt-6 text-[15px] leading-[1.55] text-black">{body}</p>
+      <p className="mt-6 text-body-xs leading-[1.55] text-black">{body}</p>
     </div>
   );
 }
@@ -61,18 +61,18 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
       <section className="bg-white pt-36 pb-20 text-black md:pt-44 md:pb-28">
         <div className="content-container">
           <div className="mx-auto grid max-w-[820px] items-end gap-x-8 gap-y-6 lg:grid-cols-[140px_1fr_auto]">
-            <p className="order-2 text-[12px] leading-tight lg:order-none">
+            <p className="order-2 text-caption leading-tight lg:order-none">
               <span className="text-accent-muted">/ </span>
               {detail.kicker}
             </p>
             <RevealText
               as="h1"
-              className="order-1 max-w-[560px] text-[clamp(2.5rem,4.4vw,3.75rem)] leading-[1.02] font-normal tracking-[-0.045em] lg:order-none"
+              className="order-1 max-w-[560px] text-heading-lg lg:order-none"
             >
               {detail.headline}
               <Dot />
             </RevealText>
-            <p className="order-3 text-[12px] leading-tight text-gray-500 uppercase lg:order-none">
+            <p className="order-3 text-caption leading-tight text-gray-500 uppercase lg:order-none">
               ({service.title})
             </p>
           </div>
@@ -100,18 +100,18 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
                 className="border-b border-dotted border-gray-300 py-14 md:py-16"
               >
                 <Eyebrow>{c.eyebrow}</Eyebrow>
-                <h2 className="mt-5 text-[clamp(1.75rem,2.6vw,2.25rem)] leading-none font-normal tracking-[-0.04em]">
+                <h2 className="mt-5 text-heading-md">
                   {c.title}
                   <Dot />
                 </h2>
                 <div className="relative mt-8 aspect-[5/4] overflow-hidden rounded-md bg-[#f4f4f4]">
                   <Image src={c.image.src} alt={c.image.alt} fill sizes="(min-width: 640px) 560px, 92vw" className="object-cover" />
                 </div>
-                <p className="mt-8 text-[15px] leading-[1.55] text-black/80">{c.body}</p>
-                <p className="mt-8 text-[11px] tracking-[0.04em] text-gray-500 uppercase">Capabilities</p>
+                <p className="mt-8 text-body-xs leading-[1.55] text-black/80">{c.body}</p>
+                <p className="mt-8 text-caption tracking-[0.04em] text-gray-500 uppercase">Capabilities</p>
                 <ul className="mt-4 grid grid-cols-1 gap-x-8 gap-y-2 sm:grid-cols-2">
                   {c.capabilities.map((cap) => (
-                    <li key={cap} className="flex items-center gap-3 text-[17px] leading-snug tracking-[-0.02em]">
+                    <li key={cap} className="flex items-center gap-3 text-body-md leading-snug tracking-[-0.02em]">
                       <span aria-hidden className="size-1.5 shrink-0 bg-accent-muted" />
                       {cap}
                     </li>
@@ -125,15 +125,15 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
             </div>
 
             <figure className="mt-16 border-l-2 border-accent-muted pl-6 md:mt-20 md:pl-8">
-              <blockquote className="text-[clamp(1.75rem,2.8vw,2.4rem)] leading-[1.12] font-normal tracking-[-0.04em]">
+              <blockquote className="text-heading-md">
                 &ldquo;{detail.quote.text}&rdquo;
               </blockquote>
-              <figcaption className="mt-8 text-[13px]">
+              <figcaption className="mt-8 text-body-xs">
                 <span className="font-bold">{detail.quote.name}</span>, {detail.quote.role}
               </figcaption>
             </figure>
 
-            <p className="mt-14 text-[15px] leading-[1.55] md:mt-16">{detail.closing}</p>
+            <p className="mt-14 text-body-xs leading-[1.55] md:mt-16">{detail.closing}</p>
             <div className="mt-8 flex justify-center">
               <CtaLink href="#work" arrow="↓">
                 {detail.workCta}
@@ -166,10 +166,10 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
                     sizes="(min-width: 640px) 640px, 92vw"
                     className="object-cover transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
-                  <p className="absolute top-5 left-5 text-[13px] font-bold text-white uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
+                  <p className="absolute top-5 left-5 text-body-xs font-bold text-white uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
                     {c.client} <span className="font-medium text-white/75">({c.industry})</span>
                   </p>
-                  <span className="absolute right-5 bottom-5 rounded-sm bg-white/20 px-2.5 py-1.5 text-[12px] leading-none font-bold text-white/90 uppercase backdrop-blur-sm">
+                  <span className="absolute right-5 bottom-5 rounded-sm bg-white/20 px-2.5 py-1.5 text-caption leading-none font-bold text-white/90 uppercase backdrop-blur-sm">
                     {c.tag}
                   </span>
                 </div>
@@ -177,7 +177,7 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
             ))}
           </ul>
           <div className="content-container mt-14 flex flex-col items-center gap-8 text-center md:mt-20">
-            <p className="max-w-[420px] text-[14px] leading-[1.5]">{detail.workBody}</p>
+            <p className="max-w-[420px] text-body-xs leading-[1.5]">{detail.workBody}</p>
             <CtaLink href="/impact">See our impact</CtaLink>
           </div>
         </div>
@@ -186,16 +186,16 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
       {/* Next challenge + image rows */}
       <section aria-labelledby="service-next-heading" className="overflow-hidden bg-white pt-24 pb-20 text-black md:pt-32 md:pb-28">
         <div className="content-container flex flex-col items-center text-center">
-          <p className="text-[12px]">Your next challenge.</p>
+          <p className="text-caption">Your next challenge.</p>
           <RevealText
             as="h2"
             id="service-next-heading"
-            className="mt-6 max-w-[900px] text-[clamp(2.5rem,5.4vw,5rem)] leading-[0.98] font-normal tracking-[-0.05em] text-balance"
+            className="mt-6 max-w-[900px] text-heading-xl text-balance"
           >
             {detail.next.title}
             <Dot />
           </RevealText>
-          <p className="mt-8 max-w-[540px] text-[14px] leading-[1.55]">{detail.next.body}</p>
+          <p className="mt-8 max-w-[540px] text-body-xs leading-[1.55]">{detail.next.body}</p>
           <CtaLink href="/contact" className="mt-8">
             {detail.next.cta}
           </CtaLink>
@@ -236,7 +236,7 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
                       className="object-cover transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.04] motion-reduce:transition-none"
                     />
                   </div>
-                  <div className="text-[13px] leading-tight">
+                  <div className="text-body-xs leading-tight">
                     <p className="font-bold uppercase">{s.title}</p>
                     <p className="mt-1 text-white/55">({s.tagline})</p>
                   </div>
