@@ -5,10 +5,13 @@ import type { DisplayText } from "@/types/content";
 
 /** Black statement block, centered at header width, over an interactive point sphere. */
 export function StatementScene({ data }: { data: DisplayText }) {
+  // The aurora landscape gets a full-screen, dark-green treatment; other
+  // scenes keep the plain black block.
+  const aurora = data.scene === "aurora";
   return (
     <section
       data-header-theme="dark"
-      className="relative isolate flex min-h-svh items-center overflow-hidden bg-[#04100c] py-28 text-white"
+      className={`relative isolate flex items-center overflow-hidden py-28 text-white ${aurora ? "min-h-svh bg-[#04100c]" : "min-h-[85svh] bg-black"}`}
     >
       {data.scene ? (
         <SceneHost scene={data.scene} className="absolute inset-0 -z-10" />
@@ -19,13 +22,13 @@ export function StatementScene({ data }: { data: DisplayText }) {
         ) : null}
         <RevealText
           as="h2"
-          className="text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px] [text-shadow:0_0_40px_rgba(0,255,194,0.25)]"
+          className={`text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px] ${aurora ? "[text-shadow:0_0_40px_rgba(0,255,194,0.25)]" : ""}`}
         >
           {data.title}
           <span className="text-accent">.</span>
         </RevealText>
         {data.body ? (
-          <RevealText as="p" className="text-body-md max-w-[670px] text-white">
+          <RevealText as="p" className={`text-body-md max-w-[670px] ${aurora ? "text-white" : "text-gray-300"}`}>
             {data.body}
           </RevealText>
         ) : null}

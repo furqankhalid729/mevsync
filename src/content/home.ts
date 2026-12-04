@@ -104,7 +104,7 @@ export const home: { slices: Slice[] } = {
         title: "Empower brands",
         body: "We pair strategy with craft so that teams can ship work they are proud of, and keep shipping it long after we leave the room.",
         cta: { label: "See our services", href: "/services" },
-        scene: "aurora",
+        scene: "pointSphere",
       },
     },
     {
@@ -136,7 +136,7 @@ export const home: { slices: Slice[] } = {
         title: "Align what matters",
         body: "A repeatable method keeps strategy, design and engineering pointed at the same outcome from the first workshop to launch day.",
         cta: { label: "Discover our method", href: "/method" },
-        scene: "pointSphere",
+        scene: "aurora",
       },
     },
     {
