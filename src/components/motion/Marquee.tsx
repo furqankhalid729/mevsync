@@ -16,6 +16,8 @@ interface MarqueeProps {
   className?: string;
   /** Classes for each repeated copy (spacing between loops). */
   itemClassName?: string;
+  /** Scroll left-to-right instead. */
+  reverse?: boolean;
 }
 
 export function Marquee({
@@ -25,6 +27,7 @@ export function Marquee({
   showPauseButton = false,
   className,
   itemClassName = "pr-12",
+  reverse = false,
 }: MarqueeProps) {
   const reduced = usePrefersReducedMotion();
   const root = useRef<HTMLDivElement>(null);
@@ -38,8 +41,8 @@ export function Marquee({
     () => {
       if (reduced || !track.current) return;
 
-      const tween = gsap.to(track.current, {
-        xPercent: -50,
+      const tween = gsap.fromTo(track.current, { xPercent: reverse ? -50 : 0 }, {
+        xPercent: reverse ? 0 : -50,
         repeat: -1,
         ease: "none",
         duration,
@@ -82,7 +85,7 @@ export function Marquee({
         loop.current = null;
       };
     },
-    { scope: root, dependencies: [reduced, duration] },
+    { scope: root, dependencies: [reduced, duration, reverse] },
   );
 
   const togglePause = () => {

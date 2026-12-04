@@ -8,6 +8,7 @@ import { ServiceCards } from "@/components/pages/ServiceCards";
 import { ProgramTiles } from "@/components/pages/ProgramTiles";
 import { CtaLink } from "@/components/motion/CtaLink";
 import { services } from "@/content/pages/services";
+import { serviceDetails } from "@/content/pages/serviceDetails";
 import { programs } from "@/content/pages/programs";
 import { caseStudies } from "@/content/pages/work";
 import type { WorkCard } from "@/types/content";
@@ -62,7 +63,7 @@ export default function ServicesPage() {
         </div>
 
         <div className="mt-20 md:mt-28">
-          <ServiceCards services={services} />
+          <ServiceCards services={services} linked={serviceDetails.map((d) => d.id)} />
         </div>
 
         <div className="mt-20 flex justify-center md:mt-28">

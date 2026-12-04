@@ -13,6 +13,7 @@ interface RevealTextProps {
   /** Seconds, only used by the hero variant. */
   delay?: number;
   className?: string;
+  id?: string;
 }
 
 export function RevealText({
@@ -21,6 +22,7 @@ export function RevealText({
   variant = "default",
   delay = 0.2,
   className,
+  id,
 }: RevealTextProps) {
   const ref = useRef<HTMLElement>(null);
 
@@ -71,6 +73,7 @@ export function RevealText({
 
   return (
     <Tag
+      id={id}
       ref={ref}
       // Hidden only when scripting is enabled, so content stays visible without JS.
       className={cn("[@media(scripting:enabled)]:opacity-0", className)}

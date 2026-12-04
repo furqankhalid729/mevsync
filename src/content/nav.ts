@@ -32,7 +32,7 @@ export const footerColumns: { title: string; links: Link[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Branding", href: "/services#branding" },
+      { label: "Branding", href: "/services/branding" },
       { label: "Digital", href: "/services#digital" },
       { label: "Labs", href: "/services#labs" },
       { label: "Boost", href: "/services#boost" },

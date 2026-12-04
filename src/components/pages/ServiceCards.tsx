@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePrefersReducedMotion } from "@/lib/motion";
 import { cn } from "@/lib/cn";
@@ -12,7 +13,7 @@ const SLIDE_MS = 3600;
  * One service: images crossfade on a timer (paused off screen and under
  * reduced motion), then "/Name" on the left and the description on the right.
  */
-function ServiceCard({ service, offset }: { service: Service; offset: number }) {
+function ServiceCard({ service, offset, href }: { service: Service; offset: number; href?: string }) {
   const reduced = usePrefersReducedMotion();
   const root = useRef<HTMLElement>(null);
   const [index, setIndex] = useState(0);
@@ -57,8 +58,20 @@ function ServiceCard({ service, offset }: { service: Service; offset: number }) 
           id={`${service.id}-title`}
           className="text-[clamp(2rem,3vw,2.75rem)] leading-none font-normal tracking-[-0.04em]"
         >
-          <span className="text-accent">/</span>
-          {service.title}
+          {href ? (
+            <Link href={href} className="group/title inline-flex items-baseline">
+              <span className="text-accent">/</span>
+              {service.title}
+              <span aria-hidden className="ml-2 text-[0.6em] transition-transform duration-(--duration-arrow) group-hover/title:translate-x-1">
+                →
+              </span>
+            </Link>
+          ) : (
+            <>
+              <span className="text-accent">/</span>
+              {service.title}
+            </>
+          )}
         </h2>
         <p className="max-w-[300px] text-[14px] leading-[1.45] text-white">{service.description}</p>
       </div>
@@ -66,11 +79,17 @@ function ServiceCard({ service, offset }: { service: Service; offset: number }) 
   );
 }
 
-export function ServiceCards({ services }: { services: Service[] }) {
+/** `linked`: ids of services that have their own detail page. */
+export function ServiceCards({ services, linked = [] }: { services: Service[]; linked?: string[] }) {
   return (
     <div className="grid gap-x-7 gap-y-16 md:grid-cols-2 md:gap-y-20 md:[&:has(>article:hover)>article:not(:hover)]:opacity-70 md:[&:has(>article:hover)>article:not(:hover)]:blur-[2px]">
       {services.map((s, i) => (
-        <ServiceCard key={s.id} service={s} offset={i * 900} />
+        <ServiceCard
+          key={s.id}
+          service={s}
+          offset={i * 900}
+          href={linked.includes(s.id) ? `/services/${s.id}` : undefined}
+        />
       ))}
     </div>
   );
