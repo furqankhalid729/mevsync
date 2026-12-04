@@ -35,7 +35,7 @@ export function HeroDisplay({ data }: { data: DisplayText }) {
             </RevealText>
             <div aria-hidden className="space-h-lg" />
             {data.body ? (
-              <RevealText as="p" variant="hero" delay={0.5} className="text-body-md w-full max-w-[660px] lg:text-[17px] lg:leading-[25px] text-center text-black">
+              <RevealText as="p" variant="hero" delay={0.5} className="text-body-md w-full max-w-[670px] text-center text-black">
                 {data.body}
               </RevealText>
             ) : null}
