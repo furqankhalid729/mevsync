@@ -12,8 +12,8 @@ import type { DisplayText } from "@/types/content";
  * first word ("Build [video] clarity."), then the body and CTA.
  *
  * A floating media frame starts almost full-screen and, scrubbed by scroll,
- * shrinks and travels until it sits exactly on the slot; the heading copy
- * fades in over the last part. When the pin releases the frame is already on
+ * shrinks to a centered card while the heading block rises from below the
+ * fold underneath it, then docks exactly into the slot. When the pin releases the frame is already on
  * the slot, so the heading just scrolls on with the video inside it.
  *
  * Reduced motion: no pin, no floating frame; the slot shows the media.
@@ -29,6 +29,7 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
   const media = useRef<HTMLDivElement>(null);
   const slot = useRef<HTMLSpanElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+  const copy = useRef<HTMLDivElement>(null);
 
   const [first, ...rest] = data.title.split(" ");
   const after = rest.join(" ");
@@ -38,11 +39,26 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         const st = stage.current!;
-        // Slot rect relative to the stage (both move together while pinned).
+        const wrap = copy.current!;
+        // Slot rect in stage space, from layout offsets so the copy's slide
+        // transform doesn't affect it (this is where the slot ends up).
         const target = () => {
-          const s = st.getBoundingClientRect();
-          const r = slot.current!.getBoundingClientRect();
-          return { left: r.left - s.left, top: r.top - s.top, width: r.width, height: r.height };
+          let el: HTMLElement | null = slot.current!;
+          let left = 0;
+          let top = 0;
+          while (el && el !== st) {
+            left += el.offsetLeft;
+            top += el.offsetTop;
+            el = el.offsetParent as HTMLElement | null;
+          }
+          return { left, top, width: slot.current!.offsetWidth, height: slot.current!.offsetHeight };
+        };
+        // Midway card: centered, ~2.2x the slot, high in the stage so the
+        // rising heading passes underneath it.
+        const mid = () => {
+          const t = target();
+          const w = t.width * 2.2;
+          return { left: (st.clientWidth - w) / 2, top: st.clientHeight * 0.13, width: w, height: t.height * 2.2 };
         };
 
         const tl = gsap.timeline({
@@ -66,21 +82,31 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
             borderRadius: 12,
           },
           {
-            left: () => target().left,
-            top: () => target().top,
-            width: () => target().width,
-            height: () => target().height,
+            left: () => mid().left,
+            top: () => mid().top,
+            width: () => mid().width,
+            height: () => mid().height,
             borderRadius: 8,
-            duration: 1,
-            ease: "power1.inOut",
+            duration: 0.55,
+            ease: "power2.inOut",
           },
           0,
-        ).fromTo(
-          ".showreel-copy",
-          { autoAlpha: 0, y: 40 },
-          { autoAlpha: 1, y: 0, duration: 0.35, ease: "power2.out" },
-          0.6,
-        );
+        )
+          .to(
+            media.current,
+            {
+              left: () => target().left,
+              top: () => target().top,
+              width: () => target().width,
+              height: () => target().height,
+              duration: 0.45,
+              ease: "power2.inOut",
+            },
+            0.55,
+          )
+          // Heading block rises from below the fold and settles as the
+          // frame docks into its slot.
+          .fromTo(wrap, { y: () => st.clientHeight * 0.9 }, { y: 0, duration: 0.85, ease: "power1.out" }, 0.15);
       });
     },
     { scope: section },
@@ -129,9 +155,9 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
           style={{ backgroundImage: LATTICE, backgroundPosition: "center" }}
         />
 
-        <div className="content-container relative flex h-full flex-col items-center justify-center text-center">
+        <div ref={copy} className="content-container relative flex h-full flex-col items-center justify-center text-center">
           <h2 className="text-display-xl lg:text-[164px] lg:leading-[136px] text-black">
-            <span className="showreel-copy inline-block">{first}</span>{" "}
+            <span className="inline-block">{first}</span>{" "}
             <span
               ref={slot}
               className="relative inline-block h-[0.8em] w-[1.45em] overflow-hidden rounded-lg align-[0.02em] motion-safe:opacity-0"
@@ -139,13 +165,13 @@ export function ShowreelScale({ data }: { data: DisplayText }) {
               {mediaInner("320px", false)}
             </span>
             <br />
-            <span className="showreel-copy inline-block">
+            <span className="inline-block">
               {after}
               <span className="text-accent-muted">.</span>
             </span>
           </h2>
           {data.body || data.cta ? (
-            <div className="showreel-copy flex flex-col items-center">
+            <div className="flex flex-col items-center">
               <div aria-hidden className="space-h-lg" />
               {data.body ? <p className="text-body-md max-w-[780px] text-black">{data.body}</p> : null}
               <div aria-hidden className="space-h-xs" />
