@@ -6,8 +6,9 @@ import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import type { WorkCard as WorkCardData } from "@/types/content";
 
 /**
- * M10/M11. Media is parallaxed on scroll (ParallaxImage), scales on hover over
- * --duration-card, and plays an optional video on hover/focus.
+ * M10/M11. Media is parallaxed on scroll, scales slightly on hover and plays an
+ * optional video on hover/focus. Tag chip sits inside the media; the title
+ * reads "CLIENT (INDUSTRY)" and gains an accent slash on hover.
  */
 export function WorkCard({ card }: { card: WorkCardData }) {
   const video = useRef<HTMLVideoElement>(null);
@@ -23,15 +24,15 @@ export function WorkCard({ card }: { card: WorkCardData }) {
       onPointerLeave={stop}
       onFocus={play}
       onBlur={stop}
-      className="group flex flex-col gap-5 text-white"
+      className="group flex flex-col gap-6 text-white"
     >
-      <div className="relative overflow-hidden rounded-2xl bg-gray-900">
-        <div className="transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.04] group-focus-visible:scale-[1.04] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
+      <div className="relative overflow-hidden rounded-md bg-gray-900">
+        <div className="transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           <ParallaxImage
             src={card.image.src}
             alt={card.image.alt}
-            sizes="(min-width: 768px) 45vw, 78vw"
-            className="aspect-[4/5]"
+            sizes="(min-width: 768px) 640px, 78vw"
+            className="aspect-[5/4]"
           />
           {card.videoSrc ? (
             <video
@@ -47,24 +48,22 @@ export function WorkCard({ card }: { card: WorkCardData }) {
             />
           ) : null}
         </div>
+        {/* Tag chip, bottom-right inside the media. */}
+        <span className="absolute right-6 bottom-6 rounded-sm bg-white/15 px-3 py-1.5 text-[15px] font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm">
+          {card.tag}
+        </span>
       </div>
       <div className="flex flex-col gap-2">
-        <div className="flex items-center justify-between gap-4">
-          <span className="rounded-full border border-gray-700 px-3 py-1 text-xs font-medium uppercase text-gray-300">
-            {card.tag}
-          </span>
-          <span className="text-sm text-gray-500">( {card.industry} )</span>
-        </div>
-        <h3 className="flex items-center gap-3 text-3xl font-semibold tracking-tight md:text-4xl">
-          {card.client}
+        <h3 className="text-[20px] leading-tight font-bold uppercase tracking-[-0.02em]">
           <span
             aria-hidden="true"
-            className="text-accent transition-transform duration-(--duration-arrow) ease-(--ease-default) group-hover:translate-x-2 motion-reduce:transition-none"
+            className="mr-0 inline-block w-0 overflow-hidden align-bottom text-accent transition-[width,margin] duration-(--duration-arrow) ease-(--ease-default) group-hover:mr-1.5 group-hover:w-[0.4em] group-focus-visible:mr-1.5 group-focus-visible:w-[0.4em]"
           >
-            →
+            /
           </span>
+          {card.client} <span className="font-medium text-gray-500">({card.industry})</span>
         </h3>
-        <p className="max-w-md text-base text-gray-400">{card.summary}</p>
+        <p className="text-body-md text-white">{card.summary}</p>
       </div>
     </Link>
   );
