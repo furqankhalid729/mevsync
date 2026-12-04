@@ -36,9 +36,9 @@ export const wordmark = [
   "font-extrabold italic tracking-[-0.04em]",
 ];
 
-function Logo({ item, i }: { item: MarqueeItem; i: number }) {
+function Logo({ item, i, dark }: { item: MarqueeItem; i: number; dark?: boolean }) {
   const inner = (
-    <span className="flex items-center gap-2 text-[17px] leading-none whitespace-nowrap text-black">
+    <span className={`flex items-center gap-2 text-[17px] leading-none whitespace-nowrap ${dark ? "text-white" : "text-black"}`}>
       {glyphs[i % glyphs.length]}
       <span className={wordmark[i % wordmark.length]}>{item.label}</span>
     </span>
@@ -54,12 +54,22 @@ function Logo({ item, i }: { item: MarqueeItem; i: number }) {
   );
 }
 
-export function LogoMarquee({ title, items }: { title?: string; items: MarqueeItem[] }) {
+export function LogoMarquee({
+  title,
+  items,
+  tone = "light",
+}: {
+  title?: string;
+  items: MarqueeItem[];
+  /** "dark": white logos and label, for black pages. */
+  tone?: "light" | "dark";
+}) {
+  const dark = tone === "dark";
   return (
     <section aria-label="Clients we have worked with" className="relative z-1 pt-6 pb-6">
       <div className="content-container grid items-center gap-10 lg:grid-cols-[220px_1fr] lg:gap-10">
         {title ? (
-          <p className="text-body-md max-w-[220px] text-black">
+          <p className={`text-body-md max-w-[220px] ${dark ? "text-white" : "text-black"}`}>
             <span className="text-accent-muted">/ </span>
             {title}
           </p>
@@ -71,7 +81,7 @@ export function LogoMarquee({ title, items }: { title?: string; items: MarqueeIt
           itemClassName="gap-14 pr-14"
         >
           {items.map((item, i) => (
-            <Logo key={item.label} item={item} i={i} />
+            <Logo key={item.label} item={item} i={i} dark={dark} />
           ))}
         </Marquee>
       </div>

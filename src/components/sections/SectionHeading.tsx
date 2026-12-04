@@ -10,6 +10,8 @@ interface SectionHeadingProps {
   /** Overrides for the full stop and the subtitle colour. */
   dotClassName?: string;
   subtitleClassName?: string;
+  /** Heading level: h1 when it opens a page. */
+  as?: "h1" | "h2";
 }
 
 /**
@@ -24,10 +26,11 @@ export const SectionHeading = memo(function SectionHeading({
   className,
   dotClassName,
   subtitleClassName,
+  as = "h2",
 }: SectionHeadingProps) {
   return (
     <RevealText
-      as="h2"
+      as={as}
       className={cn(
         "text-[clamp(2.5rem,7vw,6.5rem)] font-semibold leading-[0.95] tracking-tighter",
         className,

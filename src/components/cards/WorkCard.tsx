@@ -10,7 +10,9 @@ import type { WorkCard as WorkCardData } from "@/types/content";
  * optional video on hover/focus. Tag chip sits inside the media; the title
  * reads "CLIENT (INDUSTRY)" and gains an accent slash on hover.
  */
-export function WorkCard({ card }: { card: WorkCardData }) {
+/** size "sm": the denser 4-column grid on inner pages. */
+export function WorkCard({ card, size = "md" }: { card: WorkCardData; size?: "md" | "sm" }) {
+  const sm = size === "sm";
   const video = useRef<HTMLVideoElement>(null);
 
   const play = () => void video.current?.play().catch(() => {});
@@ -24,14 +26,14 @@ export function WorkCard({ card }: { card: WorkCardData }) {
       onPointerLeave={stop}
       onFocus={play}
       onBlur={stop}
-      className="group flex flex-col gap-6 text-white"
+      className={`group flex flex-col text-white ${sm ? "gap-4" : "gap-6"}`}
     >
       <div className="relative overflow-hidden rounded-md bg-gray-900">
         <div className="transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.03] group-focus-visible:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100">
           <ParallaxImage
             src={card.image.src}
             alt={card.image.alt}
-            sizes="(min-width: 768px) 640px, 78vw"
+            sizes={sm ? "(min-width: 768px) 320px, 78vw" : "(min-width: 768px) 640px, 78vw"}
             className="aspect-[5/4]"
           />
           {card.videoSrc ? (
@@ -49,12 +51,14 @@ export function WorkCard({ card }: { card: WorkCardData }) {
           ) : null}
         </div>
         {/* Tag chip, bottom-right inside the media. */}
-        <span className="absolute right-6 bottom-6 rounded-sm bg-white/15 px-3 py-1.5 text-[15px] font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm">
+        <span
+          className={`absolute rounded-sm bg-white/15 font-bold uppercase leading-none tracking-[-0.01em] text-white/80 backdrop-blur-sm ${sm ? "right-3 bottom-3 px-2 py-1 text-[11px]" : "right-6 bottom-6 px-3 py-1.5 text-[15px]"}`}
+        >
           {card.tag}
         </span>
       </div>
-      <div className="flex flex-col gap-2">
-        <h3 className="text-[20px] leading-tight font-bold uppercase tracking-[-0.02em]">
+      <div className={`flex flex-col ${sm ? "gap-1.5" : "gap-2"}`}>
+        <h3 className={`leading-tight font-bold uppercase tracking-[-0.02em] ${sm ? "text-[14px]" : "text-[20px]"}`}>
           <span
             aria-hidden="true"
             className="mr-0 inline-block w-0 overflow-hidden align-bottom text-accent transition-[width,margin] duration-(--duration-arrow) ease-(--ease-default) group-hover:mr-1.5 group-hover:w-[0.4em] group-focus-visible:mr-1.5 group-focus-visible:w-[0.4em]"
@@ -63,7 +67,7 @@ export function WorkCard({ card }: { card: WorkCardData }) {
           </span>
           {card.client} <span className="font-medium text-gray-500">({card.industry})</span>
         </h3>
-        <p className="text-body-md text-white">{card.summary}</p>
+        <p className={sm ? "text-[13px] leading-[1.4] text-white" : "text-body-md text-white"}>{card.summary}</p>
       </div>
     </Link>
   );
