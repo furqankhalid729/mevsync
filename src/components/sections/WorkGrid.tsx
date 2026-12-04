@@ -41,7 +41,7 @@ export function WorkGrid({ title, subtitle, cards, cta, intro, columns = 2 }: Wo
         </div>
         <ul
           aria-label="Selected projects"
-          className={`-mx-(--spacing-safe-area) mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:grid md:gap-x-7 ${four ? "md:mt-16 md:grid-cols-4 md:gap-y-12" : "md:mt-24 md:grid-cols-2 md:gap-y-16"} md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-50 md:[&:has(>li:hover)>li:not(:hover)]:blur-md md:[&:has(>li:focus-within)>li:not(:focus-within)]:opacity-50 md:[&:has(>li:focus-within)>li:not(:focus-within)]:blur-md`}
+          className={`-mx-(--spacing-safe-area) mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:grid md:gap-x-7 ${four ? "md:mt-16 md:grid-cols-4 md:gap-y-12" : "md:mt-24 md:grid-cols-2 md:gap-y-16"} md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-70 md:[&:has(>li:hover)>li:not(:hover)]:blur-[2px] md:[&:has(>li:focus-within)>li:not(:focus-within)]:opacity-70 md:[&:has(>li:focus-within)>li:not(:focus-within)]:blur-[2px]`}
         >
           {cards.map((card) => (
             <li

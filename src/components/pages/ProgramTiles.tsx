@@ -8,7 +8,7 @@ import type { Program } from "@/content/pages/programs";
  */
 export function ProgramTiles({ programs }: { programs: Program[] }) {
   return (
-    <ul className="-mx-(--spacing-safe-area) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-7 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-60 md:[&:has(>li:hover)>li:not(:hover)]:blur-[3px]">
+    <ul className="-mx-(--spacing-safe-area) flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-4 md:gap-7 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-70 md:[&:has(>li:hover)>li:not(:hover)]:blur-[2px]">
       {programs.map((p) => (
         <li
           key={p.id}

@@ -33,7 +33,7 @@ export function InsightsGrid({ title, subtitle, cards, cta }: InsightsGridProps)
         </div>
         <ul
           aria-label="Latest insights"
-          className="-mx-(--spacing-safe-area) mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:mt-24 md:grid md:grid-cols-4 md:gap-7 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-70 md:[&:has(>li:hover)>li:not(:hover)]:blur-[3px] md:[&:has(>li:focus-within)>li:not(:focus-within)]:opacity-70 md:[&:has(>li:focus-within)>li:not(:focus-within)]:blur-[3px]"
+          className="-mx-(--spacing-safe-area) mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-(--spacing-safe-area) pb-6 [scrollbar-width:none] md:mx-0 md:mt-24 md:grid md:grid-cols-4 md:gap-7 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden md:[&:has(>li:hover)>li:not(:hover)]:opacity-70 md:[&:has(>li:hover)>li:not(:hover)]:blur-[2px] md:[&:has(>li:focus-within)>li:not(:focus-within)]:opacity-70 md:[&:has(>li:focus-within)>li:not(:focus-within)]:blur-[2px]"
         >
           {cards.map((card) => (
             <li

@@ -35,7 +35,7 @@ function ServiceCard({ service, offset }: { service: Service; offset: number }) 
   }, [index, reduced, visible, n, offset]);
 
   return (
-    <article ref={root} id={service.id} aria-labelledby={`${service.id}-title`} className="scroll-mt-28">
+    <article ref={root} id={service.id} aria-labelledby={`${service.id}-title`} className="scroll-mt-28 transition-[filter,opacity] duration-(--duration-card) ease-(--ease-default) motion-reduce:transition-none">
       <div className="relative aspect-[5/4] overflow-hidden rounded-md bg-gray-900">
         {service.images.map((img, i) => (
           <Image
@@ -68,7 +68,7 @@ function ServiceCard({ service, offset }: { service: Service; offset: number }) 
 
 export function ServiceCards({ services }: { services: Service[] }) {
   return (
-    <div className="grid gap-x-7 gap-y-16 md:grid-cols-2 md:gap-y-20">
+    <div className="grid gap-x-7 gap-y-16 md:grid-cols-2 md:gap-y-20 md:[&:has(>article:hover)>article:not(:hover)]:opacity-70 md:[&:has(>article:hover)>article:not(:hover)]:blur-[2px]">
       {services.map((s, i) => (
         <ServiceCard key={s.id} service={s} offset={i * 900} />
       ))}
