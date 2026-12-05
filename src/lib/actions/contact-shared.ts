@@ -1,5 +1,10 @@
-/** "I'm interested in" options: MEVSYNC's services, as on mevsync.com. */
-export const STARTING_POINTS = [
+/*
+ * Contact form, matching the form on mevsync.com: the same fields, options
+ * and required rules. Submissions go to the main site's /api/contact.
+ */
+
+/** "I'm interested in" options: MEVSYNC's services. */
+export const INTERESTS = [
   "Web Design & Development",
   "Software & App Development",
   "AI & Automation",
@@ -7,23 +12,21 @@ export const STARTING_POINTS = [
   "Digital Marketing & Growth",
   "Cloud, Security & Infrastructure",
   "eCommerce Development",
-  "Not sure yet, let's figure it out",
 ] as const;
 
-/** Budget ranges in USD, as on mevsync.com. */
-export const BUDGETS = ["<10k", "10k-30k", "30k-80k", "80k+", "Not sure yet"] as const;
+/** Budget ranges in USD. */
+export const BUDGETS = ["<10k", "10k-30k", "30k-80k", "80k+"] as const;
 
-export type ContactField = "starting" | "message" | "investment" | "name" | "surname" | "email" | "company";
+export type ContactField = "name" | "company" | "email" | "phone" | "message";
 
 export interface ContactValues {
-  starting: string[];
-  message: string;
-  investment: string;
   name: string;
-  surname: string;
-  email: string;
   company: string;
-  newsletter: boolean;
+  email: string;
+  phone: string;
+  interests: string[];
+  budget: string;
+  message: string;
 }
 
 export interface ContactState {
@@ -35,14 +38,13 @@ export interface ContactState {
 }
 
 export const emptyValues: ContactValues = {
-  starting: [],
-  message: "",
-  investment: "",
   name: "",
-  surname: "",
-  email: "",
   company: "",
-  newsletter: true,
+  email: "",
+  phone: "",
+  interests: [],
+  budget: "",
+  message: "",
 };
 
 export const initialContactState: ContactState = { status: "idle", errors: {}, values: emptyValues };

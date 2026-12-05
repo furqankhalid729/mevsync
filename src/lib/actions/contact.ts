@@ -1,66 +1,80 @@
 "use server";
 
-import { BUDGETS, STARTING_POINTS, emptyValues, type ContactState } from "./contact-shared";
+import { BUDGETS, INTERESTS, emptyValues, type ContactState } from "./contact-shared";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+/** The main site's enquiry endpoint; mevsync.com's own form posts here too. */
+const ENDPOINT = process.env.CONTACT_ENDPOINT ?? "https://mevsync.com/api/contact";
 
 function text(formData: FormData, key: string): string {
   const v = formData.get(key);
   return typeof v === "string" ? v.trim() : "";
 }
 
+const SUCCESS = "Thank you for filling out the form! We will contact you ASAP.";
+
 export async function submitContact(_prev: ContactState, formData: FormData): Promise<ContactState> {
   // Honeypot: real people never see or fill this field.
   if (text(formData, "website")) {
-    return { status: "success", message: "Thanks! Your message is in.", errors: {}, values: emptyValues };
+    return { status: "success", message: SUCCESS, errors: {}, values: emptyValues };
   }
 
   const values: ContactState["values"] = {
-    starting: formData
-      .getAll("starting")
-      .filter((v): v is string => typeof v === "string")
-      .filter((v) => (STARTING_POINTS as readonly string[]).includes(v)),
-    message: text(formData, "message"),
-    investment: text(formData, "investment"),
     name: text(formData, "name"),
-    surname: text(formData, "surname"),
-    email: text(formData, "email"),
     company: text(formData, "company"),
-    newsletter: formData.get("newsletter") === "on",
+    email: text(formData, "email"),
+    phone: text(formData, "phone"),
+    interests: formData
+      .getAll("interests")
+      .filter((v): v is string => typeof v === "string")
+      .filter((v) => (INTERESTS as readonly string[]).includes(v)),
+    budget: (BUDGETS as readonly string[]).includes(text(formData, "budget")) ? text(formData, "budget") : "",
+    message: text(formData, "message"),
   };
   const errors: ContactState["errors"] = {};
 
-  if (values.starting.length === 0) errors.starting = "Pick at least one service.";
-
-  if (values.message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
-  else if (values.message.length > 3000) errors.message = "Please keep it under 3000 characters.";
-
-  if (values.investment && !(BUDGETS as readonly string[]).includes(values.investment)) {
-    errors.investment = "Please pick a budget range.";
-  }
-
-  if (values.name.length < 2) errors.name = "Please enter your name.";
+  if (!values.name) errors.name = "Please enter your name.";
   else if (values.name.length > 100) errors.name = "Name must be 100 characters or fewer.";
-
-  if (values.surname.length > 100) errors.surname = "Surname must be 100 characters or fewer.";
 
   if (!values.email) errors.email = "Please enter your email.";
   else if (!EMAIL_RE.test(values.email) || values.email.length > 200) errors.email = "Please enter a valid email address.";
 
+  if (!values.phone) errors.phone = "Please enter your phone number.";
+  else if (!/^[+\d][\d\s().-]{5,24}$/.test(values.phone)) errors.phone = "Please enter a valid phone number.";
+
   if (values.company.length > 100) errors.company = "Company must be 100 characters or fewer.";
+  if (values.message.length > 3000) errors.message = "Please keep it under 3000 characters.";
 
   if (Object.keys(errors).length > 0) {
     return { status: "error", message: "Please check the highlighted fields.", errors, values };
   }
 
-  // Placeholder: no email provider wired up yet. Log only what's needed to
-  // see the action fired, not the visitor's personal details.
-  console.log("[contact] new enquiry", { starting: values.starting, newsletter: values.newsletter });
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...values, page: "/contact" }),
+    });
+    const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+    if (!res.ok || !json?.ok) {
+      console.error("[contact] endpoint refused the enquiry", res.status);
+      return {
+        status: "error",
+        message: json?.error ?? "Could not send. Please try again, or email info@mevsync.com.",
+        errors: {},
+        values,
+      };
+    }
+  } catch (err) {
+    console.error("[contact] endpoint unreachable", err);
+    return {
+      status: "error",
+      message: "Could not send. Please try again, or email info@mevsync.com.",
+      errors: {},
+      values,
+    };
+  }
 
-  return {
-    status: "success",
-    message: "Thanks! Your message is in. Someone from our team will reply within two working days.",
-    errors: {},
-    values: emptyValues,
-  };
+  return { status: "success", message: SUCCESS, errors: {}, values: emptyValues };
 }
