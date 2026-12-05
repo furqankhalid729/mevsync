@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { submitContact } from "@/lib/actions/contact";
-import { STARTING_POINTS, initialContactState, type ContactField } from "@/lib/actions/contact-shared";
+import { BUDGETS, STARTING_POINTS, initialContactState, type ContactField } from "@/lib/actions/contact-shared";
 import { cn } from "@/lib/cn";
 
 const fieldClass =
@@ -64,7 +64,7 @@ export function ContactForm() {
 
       <fieldset aria-describedby={errId("starting")}>
         <legend className="contents">
-          <Step n={1} id="step-1" title="Choose a starting point" />
+          <Step n={1} id="step-1" title="What are you interested in?" />
         </legend>
         <div className="mt-8 grid gap-2.5 sm:grid-cols-2">
           {STARTING_POINTS.map((sp) => (
@@ -107,22 +107,30 @@ export function ContactForm() {
         <FieldError f="message" />
       </div>
 
-      <div>
-        <label htmlFor="investment">
-          <Step n={3} id="step-3" title="Define the investment" />
-        </label>
-        <input
-          id="investment"
-          name="investment"
-          type="text"
-          defaultValue={state.values.investment}
-          placeholder={'A number, a range or "not sure yet"'}
-          aria-invalid={err("investment") ? true : undefined}
-          aria-describedby={errId("investment")}
-          className={cn(fieldClass, "mt-8")}
-        />
+      <fieldset aria-describedby={errId("investment")}>
+        <legend className="contents">
+          <Step n={3} id="step-3" title="Budget, USD" />
+        </legend>
+        <div className="mt-8 flex flex-wrap gap-2">
+          {BUDGETS.map((b) => (
+            <label
+              key={b}
+              className="flex cursor-pointer items-center gap-2.5 rounded-sm bg-[#f2f2f2] px-3.5 py-3.5 text-body-xs transition-colors hover:bg-[#e9e9e9] has-checked:bg-black has-checked:text-white has-focus-visible:shadow-[inset_0_0_0_1px_#000]"
+            >
+              <input
+                type="radio"
+                name="investment"
+                value={b}
+                defaultChecked={state.values.investment === b}
+                className="peer sr-only"
+              />
+              <span aria-hidden className="size-2 shrink-0 rounded-full bg-gray-300 transition-colors peer-checked:bg-accent" />
+              {b}
+            </label>
+          ))}
+        </div>
         <FieldError f="investment" />
-      </div>
+      </fieldset>
 
       <fieldset>
         <legend className="contents">
@@ -168,7 +176,7 @@ export function ContactForm() {
             defaultChecked={state.values.newsletter}
             className="size-3.5 accent-[var(--color-accent-dark)]"
           />
-          I&apos;d like to receive the Mevsync newsletter every two weeks
+          Send me new MEVSYNC articles as they are published
         </label>
 
         <button

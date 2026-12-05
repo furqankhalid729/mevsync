@@ -10,7 +10,7 @@ import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { awards, studios, voices } from "@/content/home";
+import { awards, officesBody, studios, voices } from "@/content/home";
 import { impactCards } from "@/content/pages/impact";
 import { team } from "@/content/pages/team";
 import { getCaseStudies } from "@/lib/crm/queries";
@@ -89,13 +89,13 @@ export default async function ImpactPage() {
         </div>
       </section>
 
-      <LeaderVoices title="Voices" subtitle="From ambitious leaders." voices={voices} />
+      <LeaderVoices title="Voices" subtitle="From the clients we build with." voices={voices} />
 
       <PeopleGallery
         title="Inspired by people"
         subtitle="The humans behind the work"
         locations={studios}
-        body="Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy."
+        body={officesBody}
         cta={{ label: "Let's talk", href: "/contact" }}
       />
     </div>

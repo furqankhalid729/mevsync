@@ -165,7 +165,10 @@ export function PeopleGallery({ title, subtitle, locations, body, cta }: PeopleG
         {subtitle ? <span className="sr-only"> {subtitle}</span> : null}
       </h2>
 
-      <div className="content-container mt-6 grid grid-cols-1 gap-7 sm:grid-cols-2 md:mt-8">
+      {/* Three locations sit in one row; two (or four) in pairs. */}
+      <div
+        className={`content-container mt-6 grid grid-cols-1 gap-7 md:mt-8 ${locations.length === 3 ? "md:grid-cols-3" : "sm:grid-cols-2"}`}
+      >
         {locations.map((loc, i) => (
           <LocationSlider key={loc.label} location={loc} offset={i * 1400} />
         ))}

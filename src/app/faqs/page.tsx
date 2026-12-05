@@ -4,28 +4,33 @@ import { FaqList } from "@/components/pages/FaqList";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { StatementScene } from "@/components/sections/StatementScene";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { faqGroups } from "@/content/pages/faqs";
+import { generalFaqs } from "@/content/pages/faqs";
+import { getServices } from "@/lib/crm/queries";
+import { toFaqGroups } from "@/lib/crm/mappers";
 import { team } from "@/content/pages/team";
 
 export const metadata: Metadata = {
   title: "FAQs",
   description:
-    "Answers to common questions about Mevsync's services, programs, process, investment and what happens after launch.",
+    "Answers to common questions about MEVSYNC and each of its services: web design, software, AI, branding, marketing, cloud and eCommerce.",
 };
 
-export default function FaqsPage() {
+export default async function FaqsPage() {
+  // General questions first, then one group per service from the CRM.
+  const groups = [generalFaqs, ...toFaqGroups(await getServices())];
+
   return (
     <>
       {/* Light part: intro + grouped questions */}
       <div className="bg-white pt-40 pb-24 text-black md:pt-52 md:pb-32">
         <div className="content-container">
           <PageIntro as="h1" tone="light" title="FAQs" subtitle="Good to know.">
-            Practical answers to common questions about our services, programs, process, investment
-            and what happens after launch. If you need to know more, we are here to help.
+            Short answers about how MEVSYNC works, then the questions we hear most about each
+            service. If you need to know more, we are here to help.
           </PageIntro>
 
           <div className="mx-auto mt-24 max-w-[620px] md:mt-32">
-            <FaqList groups={faqGroups} />
+            <FaqList groups={groups} />
           </div>
 
           <div className="mt-20 flex justify-center md:mt-28">

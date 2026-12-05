@@ -82,6 +82,10 @@ export const studios = [
   office("Cape Town", ["c1", "c2", "c3", "c4", "c5"]),
 ];
 
+/** Text under the office photos (home, impact, contact). */
+export const officesBody =
+  "One team across Dubai, Islamabad and Cape Town, working with companies in the United States, the UAE, and the United Kingdom. The right partner at the right moment changes everything.";
+
 export const stats: MarqueeItem[] = [
   { value: "100+", label: "Projects shipped" },
   { value: "15", label: "Industries" },
@@ -176,7 +180,7 @@ export function buildHome({ clients, work, insights }: HomeData): Slice[] {
         eyebrow: "/ How we work",
         title: "Align what matters",
         body: "Strategy, design, and engineering stay with one MEVSYNC team, so the site, the product, and the brand are planned together and built around the business goal.",
-        cta: { label: "How we work", href: "/faqs#method" },
+        cta: { label: "How we work", href: "/faqs#about" },
         scene: "flowField",
       },
     },
@@ -197,7 +201,7 @@ export function buildHome({ clients, work, insights }: HomeData): Slice[] {
       title: "Inspired by people",
       subtitle: "The team behind the work",
       locations: studios,
-      body: "One team across Dubai, Islamabad and Cape Town, working with companies in the United States, the UAE, and the United Kingdom. The right partner at the right moment changes everything.",
+      body: officesBody,
       cta: { label: "Let's talk", href: "/contact" },
     },
   ];

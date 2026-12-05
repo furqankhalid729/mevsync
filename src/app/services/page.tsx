@@ -8,6 +8,7 @@ import { ServiceCards } from "@/components/pages/ServiceCards";
 import { ProgramTiles } from "@/components/pages/ProgramTiles";
 import { CtaLink } from "@/components/motion/CtaLink";
 import { programs } from "@/content/pages/programs";
+import { stats } from "@/content/home";
 import { getCaseStudies, getServices } from "@/lib/crm/queries";
 import { toClients, toService, toWorkCards } from "@/lib/crm/mappers";
 
@@ -17,14 +18,6 @@ export const metadata: Metadata = {
     "Web design, software, AI and automation, branding, marketing, cloud and eCommerce: one MEVSYNC team for every digital challenge.",
 };
 
-const stats = [
-  { value: "40%", label: "Faster delivery" },
-  { value: "35%+", label: "Better retention" },
-  { value: "Weeks,", label: "Not months" },
-  { value: "1,000+", label: "Deliverables per year" },
-  { value: "3x", label: "Longer user sessions" },
-  { value: "20+", label: "Awards" },
-];
 
 // Same four programs, in the order the reference grid shows them.
 const featuredPrograms = ["foundation", "digital-reset", "global-launch", "investor-readiness"]
@@ -82,7 +75,7 @@ export default async function ServicesPage() {
         />
       ) : null}
 
-      <StatsMarquee tone="dark" title="The difference our work makes where it matters." items={stats} />
+      <StatsMarquee tone="dark" title="100+ projects across 15 industries, with 30+ specialists and 5 years of delivery." items={stats} />
 
       {/* Programs */}
       <section aria-labelledby="programs-heading" className="content-container py-24 md:py-32">
@@ -108,7 +101,7 @@ export default async function ServicesPage() {
           eyebrow: "/ How we work",
           title: "Align what matters",
           body: "We bring business, creativity and technology together around one shared goal, working closely with your team so every decision stays focused on it.",
-          cta: { label: "How we work", href: "/faqs#method" },
+          cta: { label: "How we work", href: "/faqs#about" },
           scene: "flowField",
         }}
       />

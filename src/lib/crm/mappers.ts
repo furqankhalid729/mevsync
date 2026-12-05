@@ -1,6 +1,7 @@
 import type { Img, InsightCard, MarqueeItem, WorkCard } from "@/types/content";
 import type { Service } from "@/content/pages/services";
 import type { ServiceDetail } from "@/content/pages/serviceDetails";
+import type { FaqGroup } from "@/content/pages/faqs";
 import { testimonials } from "@/content/home";
 import { mediaUrl } from "./client";
 import type { CrmBlock, CrmBlog, CrmCaseStudy, CrmMedia, CrmService } from "./types";
@@ -143,3 +144,13 @@ export function toServiceDetail(s: CrmService, index: number, fallbackGallery: I
     faqs: (s.faqs ?? []).map((f) => ({ q: f.question, a: readBlocks(f.answer).map((b) => b.text) })),
   };
 }
+
+/** One FAQ group per service, for the FAQ page. */
+export const toFaqGroups = (services: CrmService[]): FaqGroup[] =>
+  services
+    .filter((s) => s.faqs?.length)
+    .map((s) => ({
+      id: s.slug,
+      title: s.title,
+      items: (s.faqs ?? []).map((f) => ({ q: f.question, a: readBlocks(f.answer).map((b) => b.text) })),
+    }));

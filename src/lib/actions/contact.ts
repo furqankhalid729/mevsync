@@ -1,6 +1,6 @@
 "use server";
 
-import { STARTING_POINTS, emptyValues, type ContactState } from "./contact-shared";
+import { BUDGETS, STARTING_POINTS, emptyValues, type ContactState } from "./contact-shared";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -30,12 +30,14 @@ export async function submitContact(_prev: ContactState, formData: FormData): Pr
   };
   const errors: ContactState["errors"] = {};
 
-  if (values.starting.length === 0) errors.starting = "Pick at least one starting point.";
+  if (values.starting.length === 0) errors.starting = "Pick at least one service.";
 
   if (values.message.length < 10) errors.message = "Tell us a little more (at least 10 characters).";
   else if (values.message.length > 3000) errors.message = "Please keep it under 3000 characters.";
 
-  if (values.investment.length > 200) errors.investment = "Please keep it under 200 characters.";
+  if (values.investment && !(BUDGETS as readonly string[]).includes(values.investment)) {
+    errors.investment = "Please pick a budget range.";
+  }
 
   if (values.name.length < 2) errors.name = "Please enter your name.";
   else if (values.name.length > 100) errors.name = "Name must be 100 characters or fewer.";

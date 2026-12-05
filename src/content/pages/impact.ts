@@ -1,4 +1,4 @@
-/** Impact page stat cards. Placeholder figures. */
+/** Impact page stat cards: MEVSYNC's figures, from mevsync.com. */
 export interface ImpactStat {
   value: string;
   label: string;
@@ -6,12 +6,12 @@ export interface ImpactStat {
 }
 
 export const impactCards: ImpactStat[] = [
-  { value: "$1M", label: "Processed per month", body: "Digital products that handle real volume, every day." },
-  { value: "40%", label: "Faster delivery", body: "Shorter delivery cycles through AI-assisted workflows." },
-  { value: "3x", label: "Longer user sessions", body: "Experiences people choose to stay in and explore." },
-  { value: "1,000+", label: "Deliverables per year", body: "Steady output that keeps pace with changing priorities." },
-  { value: "10+", label: "Stakeholder groups", body: "Business, design and technology aligned around one goal." },
-  { value: "$500M+", label: "Raised by our clients", body: "Partners who went on to raise significant funding." },
-  { value: "Weeks,", label: "Not months", body: "Fast delivery without losing strategy or attention to detail." },
-  { value: "20+", label: "Awards", body: "Industry recognition for design, branding and strategy." },
+  { value: "100+", label: "Projects shipped", body: "Websites, platforms, apps and stores, delivered and supported." },
+  { value: "15", label: "Industries", body: "From pharmacies and workwear to call centres and fashion labels." },
+  { value: "30+", label: "Specialists", body: "Strategy, design, engineering and marketing in one team." },
+  { value: "5", label: "Years of delivery", body: "Five years of building, launching and improving what we ship." },
+  { value: "500+", label: "Websites designed", body: "Sites that blend aesthetics with strategy to win the next enquiry." },
+  { value: "98%", label: "Client satisfaction", body: "Nearly every client walks away with more than they expected." },
+  { value: "90%", label: "Clients return", body: "Most clients come back for new projects and ongoing work." },
+  { value: "70%", label: "More engagement", body: "Designs that lift visitor interaction and retention." },
 ];

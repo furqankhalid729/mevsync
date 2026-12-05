@@ -1,13 +1,17 @@
+/** "I'm interested in" options: MEVSYNC's services, as on mevsync.com. */
 export const STARTING_POINTS = [
-  "Launch something new",
-  "Automation & AI",
-  "Evolve an existing brand",
-  "Improve an existing experience",
-  "Redesign a website",
-  "Looking for a strategic partner",
-  "Build a digital product",
+  "Web Design & Development",
+  "Software & App Development",
+  "AI & Automation",
+  "Branding & Creative Design",
+  "Digital Marketing & Growth",
+  "Cloud, Security & Infrastructure",
+  "eCommerce Development",
   "Not sure yet, let's figure it out",
 ] as const;
+
+/** Budget ranges in USD, as on mevsync.com. */
+export const BUDGETS = ["<10k", "10k-30k", "30k-80k", "80k+", "Not sure yet"] as const;
 
 export type ContactField = "starting" | "message" | "investment" | "name" | "surname" | "email" | "company";
 
