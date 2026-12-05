@@ -66,7 +66,7 @@ export function Footer() {
         {/* Heading + socials | contact details */}
         <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-10">
           <div>
-            <h2 className="text-heading-xl">
+            <h2 className="max-w-[640px] text-heading-lg text-balance">
               {footerHeading}
               <span className="text-accent">.</span>
             </h2>

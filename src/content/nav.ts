@@ -10,7 +10,7 @@ export const navItems: Link[] = [
 
 export const navCta: Link = { label: "Let's chat", href: "/contact" };
 
-export const footerHeading = "The right partner at the right moment changes everything";
+export const footerHeading = "Start your journey with us";
 
 export const footerContact: { label: string; lines: string[]; href?: string }[] = [
   {
