@@ -7,25 +7,15 @@ import { StatementScene } from "@/components/sections/StatementScene";
 import { ServiceCards } from "@/components/pages/ServiceCards";
 import { ProgramTiles } from "@/components/pages/ProgramTiles";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { services } from "@/content/pages/services";
-import { serviceDetails } from "@/content/pages/serviceDetails";
 import { programs } from "@/content/pages/programs";
-import { caseStudies } from "@/content/pages/work";
-import type { WorkCard } from "@/types/content";
+import { getCaseStudies, getServices } from "@/lib/crm/queries";
+import { toClients, toService, toWorkCards } from "@/lib/crm/mappers";
 
 export const metadata: Metadata = {
   title: "Services",
-  description: "Branding, Digital, Labs and Boost: how Mevsync builds brands, digital experiences and content.",
+  description:
+    "Web design, software, AI and automation, branding, marketing, cloud and eCommerce: one MEVSYNC team for every digital challenge.",
 };
-
-const workCards: WorkCard[] = caseStudies.slice(0, 8).map((c) => ({
-  slug: c.slug,
-  tag: c.tag,
-  client: c.client,
-  industry: c.industry,
-  summary: c.oneLiner,
-  image: c.cover,
-}));
 
 const stats = [
   { value: "40%", label: "Faster delivery" },
@@ -41,7 +31,12 @@ const featuredPrograms = ["foundation", "digital-reset", "global-launch", "inves
   .map((id) => programs.find((p) => p.id === id))
   .filter((p) => p !== undefined);
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const [crmServices, caseStudies] = await Promise.all([getServices(), getCaseStudies()]);
+  const services = crmServices.map(toService);
+  const workCards = toWorkCards(caseStudies, 8);
+  const clients = toClients(caseStudies);
+
   return (
     <div data-header-theme="dark" className="bg-black text-white">
       {/* Intro + the four services */}
@@ -55,14 +50,14 @@ export default function ServicesPage() {
             subtitleClassName="text-[#4a4a4a]"
           />
           <p className="text-body-md mx-auto mt-8 max-w-[780px] text-white">
-            We build brands, digital experiences and content, then keep improving them with you.
-            Each service brings strategy, design and technology together around a clear need, from a
-            focused project to a long-term partnership.
+            One partner for every challenge. One roof for every digital possibility. Websites,
+            software, AI, brands, marketing, cloud and stores, planned and built by one team around
+            your business goals.
           </p>
         </div>
 
         <div className="mt-20 md:mt-28">
-          <ServiceCards services={services} linked={serviceDetails.map((d) => d.id)} />
+          <ServiceCards services={services} linked={services.map((s) => s.id)} />
         </div>
 
         <div className="mt-20 flex justify-center md:mt-28">
@@ -72,20 +67,20 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <LogoMarquee
-        tone="dark"
-        title="The ambitious brands we help move forward."
-        items={caseStudies.map((c) => ({ label: c.client }))}
-      />
+      {clients.length ? (
+        <LogoMarquee tone="dark" title="The ambitious brands we help move forward." items={clients} />
+      ) : null}
 
-      <WorkGrid
-        title="Work"
-        subtitle="What we build."
-        intro="Brands, digital experiences and content made to solve different business challenges."
-        cards={workCards}
-        cta={{ label: "See our impact", href: "/impact" }}
-        columns={4}
-      />
+      {workCards.length ? (
+        <WorkGrid
+          title="Work"
+          subtitle="What we build."
+          intro="Websites, stores, platforms and brands made to solve different business challenges."
+          cards={workCards}
+          cta={{ label: "See our impact", href: "/impact" }}
+          columns={4}
+        />
+      ) : null}
 
       <StatsMarquee tone="dark" title="The difference our work makes where it matters." items={stats} />
 

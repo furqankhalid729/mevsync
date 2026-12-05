@@ -1,21 +1,25 @@
 import type { Link } from "@/types/content";
 
+/* Menu and footer: MEVSYNC's own details (from mevsync.com), hard-coded. */
+
 export const navItems: Link[] = [
   { label: "Impact", href: "/impact" },
   { label: "Services", href: "/services" },
   { label: "FAQs", href: "/faqs" },
 ];
 
-export const navCta: Link = { label: "Let's talk", href: "/contact" };
+export const navCta: Link = { label: "Let's chat", href: "/contact" };
 
-export const footerHeading = "Start your journey with us";
+export const footerHeading = "The right partner at the right moment changes everything";
 
-/** Placeholder studio details: swap before launch. */
 export const footerContact: { label: string; lines: string[]; href?: string }[] = [
-  { label: "Locations", lines: ["00 Placeholder Street,", "Studio City 00000"] },
-  { label: "Call us", lines: ["+00 000 000 0000"], href: "tel:+000000000000" },
-  { label: "Contact us", lines: ["hello@example.com"], href: "mailto:hello@example.com" },
-  { label: "Open time", lines: ["09.00am - 06.00pm"] },
+  {
+    label: "Offices",
+    lines: ["Dubai, UAE", "Islamabad, Pakistan", "Cape Town, South Africa"],
+  },
+  { label: "WhatsApp", lines: ["+971 52 266 5920"], href: "https://wa.me/971522665920" },
+  { label: "Email", lines: ["info@mevsync.com"], href: "mailto:info@mevsync.com" },
+  { label: "Working with", lines: ["United States", "UAE · United Kingdom"] },
 ];
 
 export const footerColumns: { title: string; links: Link[] }[] = [
@@ -32,26 +36,30 @@ export const footerColumns: { title: string; links: Link[] }[] = [
   {
     title: "Services",
     links: [
-      { label: "Branding", href: "/services/branding" },
-      { label: "Digital", href: "/services#digital" },
-      { label: "Labs", href: "/services#labs" },
-      { label: "Boost", href: "/services#boost" },
+      { label: "Web Design & Development", href: "/services/website-design" },
+      { label: "Software & App Development", href: "/services/software-app-development" },
+      { label: "AI & Automation", href: "/services/ai-automation" },
+      { label: "Branding & Creative Design", href: "/services/branding" },
+      { label: "Digital Marketing & Growth", href: "/services/digital-marketing" },
+      { label: "Cloud, Security & Infrastructure", href: "/services/cloud-security" },
+      { label: "eCommerce Development", href: "/services/ecommerce" },
     ],
   },
 ];
 
 export const footerOffer = {
-  title: "Your first project",
-  body: "Start with a free discovery workshop on your first project. Placeholder offer.",
+  title: "Book a free call",
+  body: "Tell us about your next stage. We reply with a plan, a timeline and who from the team you will work with.",
 };
 
-export type SocialIcon = "youtube" | "x" | "instagram" | "linkedin";
+export type SocialIcon = "youtube" | "x" | "instagram" | "linkedin" | "facebook" | "tiktok";
 
 export const socials: (Link & { icon: SocialIcon })[] = [
-  { label: "YouTube", href: "#", icon: "youtube" },
-  { label: "X", href: "#", icon: "x" },
-  { label: "Instagram", href: "#", icon: "instagram" },
-  { label: "LinkedIn", href: "#", icon: "linkedin" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/company/mevsync", icon: "linkedin" },
+  { label: "Instagram", href: "https://www.instagram.com/mevsync", icon: "instagram" },
+  { label: "TikTok", href: "https://www.tiktok.com/@mevsync", icon: "tiktok" },
+  { label: "Facebook", href: "https://www.facebook.com/mevsync", icon: "facebook" },
+  { label: "YouTube", href: "https://youtube.com/@mevsync", icon: "youtube" },
 ];
 
 export const legalLinks: Link[] = [
@@ -59,4 +67,4 @@ export const legalLinks: Link[] = [
   { label: "Privacy Policy", href: "#" },
 ];
 
-export const legalLine = "© Copyright 2026 Mevsync. All rights reserved.";
+export const legalLine = "© MEVSYNC 2026. All rights reserved.";

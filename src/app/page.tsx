@@ -1,13 +1,21 @@
 import type { Metadata } from "next";
-import { home } from "@/content/home";
+import { buildHome } from "@/content/home";
 import { SliceZone } from "@/components/sections/SliceZone";
+import { getBlogs, getCaseStudies } from "@/lib/crm/queries";
+import { toClients, toInsightCards, toWorkCards } from "@/lib/crm/mappers";
 
 export const metadata: Metadata = {
-  title: { absolute: "Mevsync | Build what matters" },
+  title: { absolute: "MEVSYNC | Web Design and Software for the US, UAE, and UK" },
   description:
-    "Mevsync is a placeholder studio for brands, products and stories that move the numbers that count.",
+    "MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.",
 };
 
-export default function Home() {
-  return <SliceZone slices={home.slices} />;
+export default async function Home() {
+  const [caseStudies, blogs] = await Promise.all([getCaseStudies(), getBlogs(4)]);
+  const slices = buildHome({
+    clients: toClients(caseStudies),
+    work: toWorkCards(caseStudies, 6),
+    insights: toInsightCards(blogs),
+  });
+  return <SliceZone slices={slices} />;
 }

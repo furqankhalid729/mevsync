@@ -6,9 +6,10 @@ import { Marquee } from "@/components/motion/Marquee";
 import { CtaLink } from "@/components/motion/CtaLink";
 import { RevealText } from "@/components/motion/RevealText";
 import { PageIntro } from "@/components/pages/PageIntro";
+import { FaqList } from "@/components/pages/FaqList";
 import type { ServiceDetail } from "@/content/pages/serviceDetails";
 import type { Service } from "@/content/pages/services";
-import type { CaseStudy } from "@/content/pages/work";
+import type { WorkCard } from "@/types/content";
 
 const Dot = () => <span className="text-accent-muted">.</span>;
 
@@ -41,15 +42,15 @@ const LATTICE =
 interface ServiceDetailViewProps {
   service: Service;
   detail: ServiceDetail;
-  work: CaseStudy[];
+  work: WorkCard[];
   /** The other services, for the closing cards. */
   others: { service: Service; href: string }[];
 }
 
 /**
  * Service detail page: editorial white column (hero, approach, chapters with
- * capabilities, summary, quote), a sliding-title project grid, a closing
- * call to action over two image rows, then cards for the other services.
+ * capabilities, summary, quote), a sliding-title project grid, FAQs, a
+ * closing call to action over two image rows, then the other services.
  */
 export function ServiceDetailView({ service, detail, work, others }: ServiceDetailViewProps) {
   const half = Math.ceil(detail.gallery.length / 2);
@@ -124,26 +125,32 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
               <TextBlock {...detail.summary} />
             </div>
 
-            <figure className="mt-16 border-l-2 border-accent-muted pl-6 md:mt-20 md:pl-8">
-              <blockquote className="text-heading-md">
-                &ldquo;{detail.quote.text}&rdquo;
-              </blockquote>
-              <figcaption className="mt-8 text-body-xs">
-                <span className="font-bold">{detail.quote.name}</span>, {detail.quote.role}
-              </figcaption>
-            </figure>
+            {detail.quote ? (
+              <figure className="mt-16 border-l-2 border-accent-muted pl-6 md:mt-20 md:pl-8">
+                <blockquote className="text-heading-md">
+                  &ldquo;{detail.quote.text}&rdquo;
+                </blockquote>
+                <figcaption className="mt-8 text-body-xs">
+                  <span className="font-bold">{detail.quote.name}</span>
+                  {detail.quote.role ? `, ${detail.quote.role}` : null}
+                </figcaption>
+              </figure>
+            ) : null}
 
             <p className="mt-14 text-body-xs leading-[1.55] md:mt-16">{detail.closing}</p>
-            <div className="mt-8 flex justify-center">
-              <CtaLink href="#work" arrow="↓">
-                {detail.workCta}
-              </CtaLink>
-            </div>
+            {work.length ? (
+              <div className="mt-8 flex justify-center">
+                <CtaLink href="#work" arrow="↓">
+                  {detail.workCta}
+                </CtaLink>
+              </div>
+            ) : null}
           </div>
         </div>
       </article>
 
       {/* Work */}
+      {work.length ? (
       <section
         id="work"
         aria-labelledby="service-work-heading"
@@ -160,14 +167,14 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
               <li key={c.slug} className="transition-[filter,opacity] duration-(--duration-card)">
                 <div className="group relative aspect-[5/4] overflow-hidden rounded-md bg-gray-200">
                   <Image
-                    src={c.cover.src}
-                    alt={c.cover.alt}
+                    src={c.image.src}
+                    alt={c.image.alt}
                     fill
                     sizes="(min-width: 640px) 640px, 92vw"
                     className="object-cover transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.03] motion-reduce:transition-none"
                   />
                   <p className="absolute top-5 left-5 text-body-xs font-bold text-white uppercase [text-shadow:0_1px_8px_rgba(0,0,0,0.35)]">
-                    {c.client} <span className="font-medium text-white/75">({c.industry})</span>
+                    {c.client} {c.industry ? <span className="font-medium text-white/75">({c.industry})</span> : null}
                   </p>
                   <span className="absolute right-5 bottom-5 rounded-sm bg-white/20 px-2.5 py-1.5 text-caption leading-none font-bold text-white/90 uppercase backdrop-blur-sm">
                     {c.tag}
@@ -182,6 +189,16 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
           </div>
         </div>
       </section>
+      ) : null}
+
+      {/* FAQs */}
+      {detail.faqs.length ? (
+        <section aria-label="Frequently asked questions" className="bg-white py-24 text-black md:py-32">
+          <div className="content-container mx-auto max-w-[820px]">
+            <FaqList groups={[{ id: "service-faqs", title: "Frequently asked questions", items: detail.faqs }]} numbered={false} />
+          </div>
+        </section>
+      ) : null}
 
       {/* Next challenge + image rows */}
       <section aria-labelledby="service-next-heading" className="overflow-hidden bg-white pt-24 pb-20 text-black md:pt-32 md:pb-28">
@@ -200,6 +217,7 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
             {detail.next.cta}
           </CtaLink>
         </div>
+        {detail.gallery.length ? (
         <div aria-hidden className="mt-16 flex flex-col gap-3 md:mt-20">
           {rows.map((row, r) => (
             <Marquee key={r} duration={60} fill={2} reverse={r === 1} itemClassName="gap-3 pr-3">
@@ -211,6 +229,7 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
             </Marquee>
           ))}
         </div>
+        ) : null}
       </section>
 
       {/* More services */}
@@ -228,13 +247,15 @@ export function ServiceDetailView({ service, detail, work, others }: ServiceDeta
               <li key={s.id} className="transition-[filter,opacity] duration-(--duration-card)">
                 <Link href={href} className="group flex flex-col gap-4">
                   <div className="relative aspect-[2/3] overflow-hidden rounded-md bg-gray-900">
-                    <Image
-                      src={s.images[0].src}
-                      alt={s.images[0].alt}
-                      fill
-                      sizes="(min-width: 640px) 260px, 92vw"
-                      className="object-cover transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.04] motion-reduce:transition-none"
-                    />
+                    {s.images[0] ? (
+                      <Image
+                        src={s.images[0].src}
+                        alt={s.images[0].alt}
+                        fill
+                        sizes="(min-width: 640px) 260px, 92vw"
+                        className="object-cover transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-[1.04] motion-reduce:transition-none"
+                      />
+                    ) : null}
                   </div>
                   <div className="text-body-xs leading-tight">
                     <p className="font-bold uppercase">{s.title}</p>

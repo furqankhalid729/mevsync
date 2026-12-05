@@ -1,0 +1,70 @@
+[
+  {
+    "name": "UX/UI",
+    "slug": "ux-ui"
+  },
+  {
+    "name": "Shopify",
+    "slug": "shopify"
+  },
+  {
+    "name": "CRM",
+    "slug": "crm"
+  },
+  {
+    "name": "Mobile",
+    "slug": "mobile"
+  },
+  {
+    "name": "Fintech",
+    "slug": "fintech"
+  },
+  {
+    "name": "Security",
+    "slug": "security"
+  },
+  {
+    "name": "Headless",
+    "slug": "headless"
+  },
+  {
+    "name": "Web Design",
+    "slug": "web-design"
+  },
+  {
+    "name": "Software",
+    "slug": "software"
+  },
+  {
+    "name": "AI",
+    "slug": "ai"
+  },
+  {
+    "name": "Branding",
+    "slug": "branding"
+  },
+  {
+    "name": "Marketing",
+    "slug": "marketing"
+  },
+  {
+    "name": "Cloud",
+    "slug": "cloud"
+  },
+  {
+    "name": "eCommerce",
+    "slug": "ecommerce"
+  },
+  {
+    "name": "Startups",
+    "slug": "startups"
+  },
+  {
+    "name": "Apps",
+    "slug": "apps"
+  },
+  {
+    "name": "Ownership",
+    "slug": "ownership"
+  }
+]

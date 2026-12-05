@@ -36,6 +36,18 @@ function Icon({ name }: { name: SocialIcon }) {
           <circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" />
         </svg>
       );
+    case "facebook":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3Z" />
+        </svg>
+      );
+    case "tiktok":
+      return (
+        <svg {...common} fill="currentColor">
+          <path d="M16.6 3c.3 2.3 1.7 3.8 4 4v3a7 7 0 0 1-4-1.3v6.2A5.9 5.9 0 1 1 10.7 9v3.1a2.8 2.8 0 1 0 2.8 2.8V3h3.1Z" />
+        </svg>
+      );
     case "linkedin":
       return (
         <svg {...common} fill="currentColor">

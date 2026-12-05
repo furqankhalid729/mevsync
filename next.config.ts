@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "picsum.photos", pathname: "/**" },
+      // CRM uploads (Strapi media library).
+      { protocol: "https", hostname: "crm.mevsync.com", pathname: "/uploads/**" },
     ],
   },
   turbopack: {

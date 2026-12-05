@@ -13,8 +13,8 @@ const dmSans = DM_Sans({
 });
 
 export const metadata: Metadata = {
-  title: { default: "Mevsync", template: "%s | Mevsync" },
-  description: "Mevsync: placeholder studio site built with Next.js, GSAP and Lenis.",
+  title: { default: "MEVSYNC", template: "%s | MEVSYNC" },
+  description: "MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

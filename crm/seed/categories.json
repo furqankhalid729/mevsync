@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Web Design",
+    "slug": "web-design"
+  },
+  {
+    "name": "Software",
+    "slug": "software"
+  },
+  {
+    "name": "AI & Automation",
+    "slug": "ai-and-automation"
+  },
+  {
+    "name": "Cloud",
+    "slug": "cloud"
+  },
+  {
+    "name": "Branding",
+    "slug": "branding"
+  },
+  {
+    "name": "Marketing",
+    "slug": "marketing"
+  },
+  {
+    "name": "eCommerce",
+    "slug": "ecommerce"
+  },
+  {
+    "name": "Startups",
+    "slug": "startups"
+  }
+]

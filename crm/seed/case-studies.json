@@ -1,0 +1,403 @@
+[
+  {
+    "title": "Ladurée",
+    "slug": "laduree",
+    "subtitle": "E-commerce store, South Africa",
+    "excerpt": "An e-commerce store built on Shopify for Ladurée South Africa. The shop uses a custom design, with a tailored store layout, a custom product details screen, and a box builder for composing a macaron set.",
+    "clientName": "Ladurée",
+    "clientWebsite": "https://ladureesa.co.za",
+    "clientIndustry": "E-commerce",
+    "clientLocation": "South Africa",
+    "projectYear": 2026,
+    "projectUrl": "https://ladureesa.co.za",
+    "challenge": "## A Shopify store for Ladurée in South Africa\n\nLadurée South Africa sells macarons, Eugénie, biscuits, chocolates, and gift boxes online at ladureesa.co.za. The shop is built on Shopify and uses a custom design, so the storefront follows the maison instead of a generic theme.\n\nOrders are for customers in South Africa, with nationwide delivery. The custom work is the part a stock theme does not cover: how the shop is laid out, how a gift box is presented, and how a customer builds a box of their own.",
+    "solution": "## Custom store layout for the South African shop\n\nThe shop is not a default Shopify theme. Navigation, the cream page, and the category grid are composed for Ladurée: accessories, biscuits, chocolates and confiseries, and the wider collection. A shopper in South Africa lands on a store that reads as the maison, then moves into a category without a generic catalog page.\n\n## Custom product details, priced in rand\n\nGift sets such as the drawer box of 32 macarons and 18 Eugénie get their own product screen. The box photograph, flavor counts, description, and the price in South African rand sit on one page, with add to cart on that same screen. It replaces the standard Shopify product template.\n\n## Custom box making on Shopify\n\nThe customisable macaron box lets a shopper choose a set and add flavors — pistachio, vanilla, chocolate, caramel, and the rest of the range — until the box is full. Box making is a custom function on the Shopify store, so an order is a composed gift, not only a fixed assortment.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/Laduree%201.png",
+      "alt": "Laptop on dark stone showing the Ladurée homepage, The Art of Gourmet Delights."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/Laduree2.png",
+        "alt": "Ladurée South Africa shop page, Discover the World of Ladurée, with category tiles for accessories, biscuits, and chocolates."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/Laduree3.png",
+        "alt": "Ladurée product page for a drawer box of 32 macarons and 18 Eugénie, priced in South African rand."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/Laduree4.png",
+        "alt": "Customisable macaron box on the Ladurée South Africa Shopify store, with flavor pickers."
+      }
+    ],
+    "testimonial": null,
+    "featured": true,
+    "categories": [
+      "web-design",
+      "ecommerce"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Ladurée | MEVSYNC",
+      "metaDescription": "Custom Shopify store for Ladurée South Africa at ladureesa.co.za. Nationwide delivery, a custom shop layout, product pages in rand, and a macaron box builder."
+    }
+  },
+  {
+    "title": "PAS Mouille Point",
+    "slug": "pas-mouille-point",
+    "subtitle": "Online pharmacy, Cape Town",
+    "excerpt": "The online pharmacy for Pharmacy at SPAR Mouille Point in Cape Town. Shop health products, upload a prescription, and book screenings, with delivery or collection from the store.",
+    "clientName": "PAS Mouille Point",
+    "clientWebsite": "https://pasmouillepoint.co.za",
+    "clientIndustry": "E-commerce",
+    "clientLocation": "Cape Town",
+    "projectYear": 2026,
+    "projectUrl": "https://pasmouillepoint.co.za",
+    "challenge": "## An online pharmacy in Mouille Point, Cape Town\n\nPAS Mouille Point is Health on Point (Pty) Ltd, trading as Pharmacy at SPAR Mouille Point. The store is at Shop 3, Two Oceans Beach, 5 Surrey Place, Mouille Point, Cape Town. pasmouillepoint.co.za is the shop, the prescription desk, and the booking page for that pharmacy.\n\nCustomers in Cape Town, and further across South Africa, can order by health category, send a script for a pharmacist to check, or book a screening. Delivery On Point covers the doorstep option. Collection stays at the Mouille Point store. The site also carries a POPI manual, which is the South African privacy notice for the patient details the forms collect.",
+    "solution": "## Shop by health need\n\nThe homepage is the shop. Categories run from colds and flu, first aid, and vitamins through eye care, dental care, and a luxury range of Montale Paris and Mancera Paris. Prices are in rand, with search, a wishlist, and a cart on every page.\n\n## Prescription upload and delivery\n\nA patient with a script uploads it. A licensed pharmacist reviews the order. The medicine is then delivered or collected from the store. Someone without a script can book an online video consultation. The form asks for medical aid, a South African phone number, and a Cape Town-style address: street, suburb, city, and postal code.\n\n## Healthcare services in store and online\n\nServices can be booked from the site: diabetic sugar screening, a multi-drug test, a PCDT pharmacist consultation, an HIV test, blood pressure screening, vitamin shots, and a health check. Each one shows a duration and a price in rand.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/pas1.png",
+      "alt": "Pharmacy at SPAR Mouille Point homepage, with a family banner and Shop by Health Needs."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/pas2.png",
+        "alt": "Prescriptions page with upload, online consultation, pharmacist review, and delivery."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/pas3.png",
+        "alt": "Healthcare services at Pharmacy at SPAR Mouille Point, including diabetic screening and pharmacist consultation."
+      }
+    ],
+    "testimonial": {
+      "quote": "People were phoning for repeats, advice, and whether we deliver. The store MevSync built lets them shop by what they need, send a script, and choose delivery or collection at Mouille Point. It feels like the pharmacy, just online.",
+      "authorName": "Pharmacy at SPAR Mouille Point",
+      "authorTitle": "eCommerce",
+      "authorCompany": "Pharmacy at SPAR Mouille Point"
+    },
+    "featured": true,
+    "categories": [
+      "web-design",
+      "ecommerce"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "PAS Mouille Point | MEVSYNC",
+      "metaDescription": "Online pharmacy for Pharmacy at SPAR Mouille Point, Cape Town. Shop health products, upload a prescription, and book screenings at pasmouillepoint.co.za."
+    }
+  },
+  {
+    "title": "ICONAF",
+    "slug": "iconaf",
+    "subtitle": "Call center platform",
+    "excerpt": "A call center website custom built on React and Next.js. The public site presents ICONAF's services, floor, and client stories, and a custom CRM captures and manages the leads that come in.",
+    "clientName": "ICONAF",
+    "clientWebsite": "https://iconaf.com",
+    "clientIndustry": "Other",
+    "clientLocation": "",
+    "projectYear": 2026,
+    "projectUrl": "https://iconaf.com",
+    "challenge": "## A React and Next.js site with a custom CRM\n\nICONAF is a call center company. The public site at iconaf.com explains the work — customer communication, lead generation, live chat, order processing, and the rest of the floor — and it is custom built on React and Next.js.\n\nThe site is also the front door of a custom CRM. A lead that starts on the website is captured, followed up, and managed in that system, so sales does not retype enquiries out of a contact form.",
+    "solution": "## Custom CRM for lead capture\n\nThe CRM is built for how ICONAF handles a lead, not bolted on as a generic inbox. Capture starts on the site. Follow-up and assignment stay with the team. The pipeline lives in one place.\n\n## Call center services on one site\n\nThe services page is the public offer: lead generation, email support, complaint follow-up, order processing, live chat, call handling, cold calling, and upselling. Each service is named on the page so a company can see the scope before it becomes a lead in the CRM.\n\n## The floor behind the calls\n\nA results band sits over the operations floor. The page shows the people taking the work, not only a list of services, which is what a prospect sees before a lead is captured.\n\n## Client stories from the brands on the site\n\nThe testimonial band pairs the team at work with notes from brands shown on the site, including Bidvest, iwyze, and King Price. Those stories sit next to the service list so the CRM is fed by a page that already explains who ICONAF works with.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/iconaf1.png",
+      "alt": "Laptop mockup of the ICONAF homepage, Your Trusted Partner In Customer Communication."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/iconaf2.png",
+        "alt": "ICONAF services page, Comprehensive Call Center Services, with eight service cards."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/icona3.png",
+        "alt": "ICONAF results section, Proven Results Real Impact, over a photo of the call center floor."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/iconaf1.png",
+        "alt": "ICONAF testimonials, Trusted By Leading Brands, with client logos and a photo strip of agents."
+      }
+    ],
+    "testimonial": {
+      "quote": "The old site talked about a call centre and still left people unsure who to contact. MevSync rebuilt it in React and Next.js, and enquiries now land in the CRM instead of a shared inbox. That changed how the floor starts the day.",
+      "authorName": "ICONAF",
+      "authorTitle": "Web design & development",
+      "authorCompany": "ICONAF"
+    },
+    "featured": true,
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "UX/UI"
+    ],
+    "services": [
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "ICONAF | MEVSYNC",
+      "metaDescription": "Custom React and Next.js website for ICONAF at iconaf.com. Call center services on the public site, and a CRM that captures, assigns, and manages leads."
+    }
+  },
+  {
+    "title": "OmniGig",
+    "slug": "omnigig",
+    "subtitle": "Workforce platform, South Africa",
+    "excerpt": "A workforce platform for South Africa: a Flutter app, a Next.js site, and a dashboard. FastAPI runs the API behind training, matching, and live production.",
+    "clientName": "OmniGig",
+    "clientWebsite": "https://omnigig.co.za",
+    "clientIndustry": "Other",
+    "clientLocation": "South Africa",
+    "projectYear": 2026,
+    "projectUrl": "https://omnigig.co.za",
+    "challenge": "## A workforce platform built for South Africa\n\nOmniGig helps people in South Africa discover their abilities, train for work, and earn through remote jobs. Organizations use the same system to field a distributed team and watch production as it happens. The public home for that product is omnigig.co.za.\n\nThe build is three parts on one API. Agents use a Flutter app. The marketing site and the operations dashboard are Next.js. FastAPI carries training, matching, and the live production data both sides read.",
+    "solution": "## Flutter app, Next.js dashboard, FastAPI\n\nThe phone is the agent's side of the work: assessment, training, and the tasks they are matched to. The dashboard is the organization's side: who is working, where in South Africa, and what production looks like right now. FastAPI is the shared backend, so those two screens are not two separate products.\n\n## Next.js site for South Africa\n\nThe public site is Next.js. It introduces OmniGig as a workforce system for South Africa: discover ability, train, prepare, get matched to remote work, earn, and grow. Live production figures sit on the homepage so the platform is visible before someone joins.\n\n## Dashboard for live production\n\nOrganizations watch the work in a Next.js dashboard: sales, regions across South Africa, channels, and recent tasks. The same API that feeds the Flutter app feeds this view, so the floor and the dashboard stay on one set of numbers.\n\n## Organizations across South African industries\n\nThe organization pages are for companies hiring the workforce: telecoms, BPO and contact centers, insurance, retail, healthcare, and government. They show live workforce metrics and a path to book the platform, backed by the same FastAPI services as the agent app.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/omnigig/platform.jpg",
+      "alt": "OmniGig platform page with the app on a phone and the dashboard on a laptop."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/omnigig/hero.png",
+        "alt": "OmniGig homepage, Work. Train. Grow. Earn. AI-powered workforce, with live production numbers."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/omnigig/people.jpg",
+        "alt": "OmniGig section with a live production dashboard between photos of agents at work."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/omnigig/enterprise.jpg",
+        "alt": "OmniGig organizations page with workforce live metrics beside two people reviewing a tablet."
+      }
+    ],
+    "testimonial": {
+      "quote": "We did not need another brochure. Agents needed an app and organisations needed a dashboard that both talk to the same system. MevSync shipped the Flutter app, the Next.js dashboard, and the FastAPI side that keeps training, matching, and live work together.",
+      "authorName": "OmniGig",
+      "authorTitle": "Software & app development",
+      "authorCompany": "OmniGig"
+    },
+    "featured": true,
+    "categories": [
+      "web-design"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "OmniGig | MEVSYNC",
+      "metaDescription": "OmniGig is a workforce platform in South Africa. Flutter app for agents, Next.js site and dashboard for organizations, and FastAPI for training, matching, and live production."
+    }
+  },
+  {
+    "title": "P3 People",
+    "slug": "p3-people",
+    "subtitle": "Call center website",
+    "excerpt": "A website for P3 People, the call center at p3people.com. The site presents the services, the team, and a way to get in touch.",
+    "clientName": "P3 People",
+    "clientWebsite": "https://p3people.com",
+    "clientIndustry": "Other",
+    "clientLocation": "",
+    "projectYear": 2026,
+    "projectUrl": "https://p3people.com",
+    "challenge": "## A call center site, from the services to the phone\n\nThe public site is p3people.com. The header runs Home, About, Services, Career, and Compliance, with a contact button.\n\nThe services page covers the call center offer, including customer focus, business efficiency, and telemarketing. The phone layout keeps the same pages: about, sourcing, customer lifecycle, and branding.",
+    "solution": "## The team behind the calls\n\n\n\n## Why the company is not pitched as a vendor\n\nA values band sits under “Why P3 People feels less like a vendor,” with professionalism, purposefulness, passion, and integrity. The phone screen carries the vision statement beside it.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/p31.png",
+      "alt": "P3 People website on a laptop and phone, with the call center services page."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/p32.png",
+        "alt": "P3 People about page on a laptop, and the about screen on a phone."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/p33.png",
+        "alt": "P3 People values section and the vision page on a phone."
+      }
+    ],
+    "testimonial": null,
+    "featured": true,
+    "categories": [
+      "web-design"
+    ],
+    "tags": [],
+    "services": [
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "P3 People | MEVSYNC",
+      "metaDescription": "Website for P3 People, the call center at p3people.com, covering services, the team, and contact."
+    }
+  },
+  {
+    "title": "Beyond the Farm Gates",
+    "slug": "beyond-the-farm-gates",
+    "subtitle": "Workwear store, Australia",
+    "excerpt": "A store for the Australian workwear brand. Tees, hats, and accessories, with collections and a product page at beyondthefarmgates.com.au.",
+    "clientName": "Beyond the Farm Gates",
+    "clientWebsite": "https://beyondthefarmgates.com.au",
+    "clientIndustry": "E-commerce",
+    "clientLocation": "Australia",
+    "projectYear": 2026,
+    "projectUrl": "https://beyondthefarmgates.com.au",
+    "challenge": "## A shop for gear made in Western Australia\n\nThe homepage opens on “Real gear. No bull.” The navigation covers mens, womens, accessories, and the brand story. The line under the headline says the tees, hats, and accessories are born in WA and made to go the distance.\n\nFurther down, the page states the brand is for people who work hard and still make time for a good time, then moves into the collections.",
+    "solution": "## The range, from the classic tee to the truck cap\n\n\n\n## Collections, then a product you can size and buy\n\nOur Collections groups accessories, the full range, hats, and the homepage. The Classic unisex tee has its own page: price, size chart, colour, fit, add to cart, and the fabric notes.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/bfg1.png",
+      "alt": "Beyond the Farm Gates homepage, Real gear. No bull., with mens, womens, and accessories."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/bfg2.png",
+        "alt": "Beyond the Farm Gates product grid and the Country made. Country worn. banner."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/bfg3.png",
+        "alt": "Beyond the Farm Gates collections page and the Classic unisex product page."
+      }
+    ],
+    "testimonial": null,
+    "featured": true,
+    "categories": [
+      "web-design",
+      "ecommerce"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Beyond the Farm Gates | MEVSYNC",
+      "metaDescription": "Online store for Beyond the Farm Gates, the Western Australian workwear brand, at beyondthefarmgates.com.au."
+    }
+  },
+  {
+    "title": "Duralux",
+    "slug": "duralux",
+    "subtitle": "Product site for sellers",
+    "excerpt": "A product site for the Duralux zebra shade. It is written for sellers: see the shade, compare it, and partner with the brand at duraluxshades.com.",
+    "clientName": "Duralux",
+    "clientWebsite": "https://duraluxshades.com",
+    "clientIndustry": "Other",
+    "clientLocation": "",
+    "projectYear": 2026,
+    "projectUrl": "https://duraluxshades.com",
+    "challenge": "## A shade, explained for the people who sell it\n\nThe homepage at duraluxshades.com leads with the zebra shade and two paths: see it in action, or partner. Navigation covers the product story, an infographic, a comparison, a demo, and partner with us.\n\nBelow the hero, the page breaks the shade into parts: fabric-wrapped cassette and bottom bar, adjustable back fabric, a built-in stopper, reverse roll, a rail with no tape, reinforced side caps, and a minimum gap between fabrics. A comparison sets that against a traditional zebra shade, and the close is for sellers: the brand supplies the product, the branding, and the support.",
+    "solution": "",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/duralux.png",
+      "alt": "Duralux homepage, The Zebra shade with the most advanced technology, with product features and a comparison."
+    },
+    "gallery": [],
+    "testimonial": {
+      "quote": "The shop would crawl every time we added a range. MevSync moved the site onto hosting we can scale, and locked the admin side down properly. Updates go out without us worrying the store will fall over on a busy weekend.",
+      "authorName": "Duralux Shades",
+      "authorTitle": "Cloud & infrastructure",
+      "authorCompany": "Duralux Shades"
+    },
+    "featured": true,
+    "categories": [
+      "web-design"
+    ],
+    "tags": [],
+    "services": [
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Duralux | MEVSYNC",
+      "metaDescription": "Product site for the Duralux zebra shade at duraluxshades.com, built for sellers, with features, a comparison, and a partner path."
+    }
+  },
+  {
+    "title": "Never Liked",
+    "slug": "never-liked",
+    "subtitle": "Clothing store",
+    "excerpt": "A storefront for the Never Liked clothing label. The shop, the drop, and the product page live at shopneverliked.com.",
+    "clientName": "Never Liked",
+    "clientWebsite": "https://shopneverliked.com",
+    "clientIndustry": "E-commerce",
+    "clientLocation": "",
+    "projectYear": 2026,
+    "projectUrl": "https://shopneverliked.com",
+    "challenge": "## A shop with the mark on the homepage\n\nUnder that, Drop 001, the Outsiders Club, starts the product grid. The shop and contact links stay in the header.",
+    "solution": "## The drop, and a product you can add to the bag\n\n“Why Never Liked?” sits beside the signature tee. The grid under Drop 001 shows the pieces in the club. The signature rib tank has its own page, with size, colour, price, and add to cart.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/nl1.png",
+      "alt": "Never Liked homepage on a laptop and phone, with the character mark and Drop 001."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/nl2.png",
+        "alt": "Never Liked drop page and the signature rib tank product page."
+      }
+    ],
+    "testimonial": null,
+    "featured": true,
+    "categories": [
+      "web-design",
+      "ecommerce"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Never Liked | MEVSYNC",
+      "metaDescription": "Storefront for the Never Liked clothing label at shopneverliked.com, including Drop 001 and the product page."
+    }
+  },
+  {
+    "title": "Prison of Memories",
+    "slug": "prison-of-memories",
+    "subtitle": "Clothing store",
+    "excerpt": "A store for the Prison of Memories label. Lookbook, archive, and shop, with pre-order on the product page, at prisonofmemories.com.",
+    "clientName": "Prison of Memories",
+    "clientWebsite": "https://prisonofmemories.com",
+    "clientIndustry": "E-commerce",
+    "clientLocation": "",
+    "projectYear": 2026,
+    "projectUrl": "https://prisonofmemories.com",
+    "challenge": "## A lookbook that opens into the shop\n\nThe site is prisonofmemories.com. The first screen is the lookbook: a full-bleed tee, with the lookbook, archive, and about in the header, and a currency switch for Canada and CAD.\n\nFrom there the shop lists the pieces, and a product page takes a pre-order.",
+    "solution": "## The shop on a laptop and a phone\n\nThe desktop shop shows the pieces in a row, including the outlaw shades and the Beyond Sight tee, with prices in CAD. The phone layout keeps the shop, lookbook, archive, and about, and opens on the signature pieces.\n\n## The catalog, and a tee you can pre-order\n\nThe catalog groups accessories, the full line, and a final edit: beanies, shades, tees, pants, and caps. The Stallion waffle tee has its own page, with size, a pre-order button, and the price in Canadian dollars.",
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/work/Websites/pom1.png",
+      "alt": "Prison of Memories lookbook on a laptop, with the eye graphic tee."
+    },
+    "gallery": [
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/pof2.png",
+        "alt": "Prison of Memories shop on a laptop and the signature pieces on a phone."
+      },
+      {
+        "url": "https://mevsync.com/sites/mevsync/work/Websites/pom3.png",
+        "alt": "Prison of Memories catalog and the Stallion waffle tee product page."
+      }
+    ],
+    "testimonial": null,
+    "featured": true,
+    "categories": [
+      "web-design",
+      "ecommerce"
+    ],
+    "tags": [],
+    "services": [
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Prison of Memories | MEVSYNC",
+      "metaDescription": "Store for the Prison of Memories label at prisonofmemories.com, with a lookbook, archive, shop, and pre-order."
+    }
+  }
+]

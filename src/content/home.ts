@@ -1,6 +1,10 @@
-import type { Img, Slice, Voice, WorkCard, InsightCard } from "@/types/content";
-import { caseStudies } from "@/content/pages/work";
-import { articles } from "@/content/pages/insights";
+import type { Img, InsightCard, MarqueeItem, Slice, Voice, WorkCard } from "@/types/content";
+
+/*
+ * Home page. Copy is MEVSYNC's own (from mevsync.com) and is hard-coded here;
+ * clients, projects and articles come from the CRM and are passed into
+ * buildHome() by app/page.tsx.
+ */
 
 const pic = (seed: string, w: number, h: number, alt: string): Img => ({
   src: `https://picsum.photos/seed/${seed}/${w}/${h}`,
@@ -9,79 +13,127 @@ const pic = (seed: string, w: number, h: number, alt: string): Img => ({
   height: h,
 });
 
-// Homepage cards are derived from the canonical collections used by the
-// detail pages, so every card links to a route that actually exists.
-const workCards: WorkCard[] = caseStudies.slice(0, 6).map((c) => ({
-  slug: c.slug,
-  tag: c.tag,
-  client: c.client,
-  industry: c.industry,
-  summary: c.oneLiner,
-  image: c.cover,
-}));
-
-const insightCards: InsightCard[] = articles.slice(0, 4).map((a) => ({
-  slug: a.slug,
-  title: a.title,
-  category: a.category,
-  readTime: a.readTime,
-  image: a.cover,
-}));
-
-const voiceSeeds: [string, string, string, string][] = [
-  ["Amelia Hart", "CEO, Northwind", "They turned a messy pile of ideas into a story our whole team could repeat. Placeholder quote.", "amelia"],
-  ["Jonas Weber", "CTO, Aurora Labs", "The prototype changed how we thought about the product. Placeholder quote.", "jonas"],
-  ["Priya Nair", "Founder, Fieldnote", "Working together felt like adding a senior team overnight. Placeholder quote.", "priya"],
-  ["Mateo Silva", "COO, Kestrel Energy", "Calm, direct and fast. We shipped more in a quarter than in the year before. Placeholder quote.", "mateo"],
-  ["Hana Kobayashi", "CMO, Juniper", "The launch landed in four markets without a single off-brand moment. Placeholder quote.", "hana"],
-  ["Samuel Okoye", "Head of Product, Meridian", "They asked the uncomfortable questions early, and it saved us months. Placeholder quote.", "samuel"],
-  ["Clara Jensen", "VP Growth, Orbit", "Our conversion rate moved the week the new site went live. Placeholder quote.", "clara"],
-  ["Rafael Costa", "Managing Director, Lumen", "A partner that cares about the outcome more than the deliverable. Placeholder quote.", "rafael"],
+/** Client testimonials from mevsync.com. `service` is the CRM service slug they speak to. */
+export const testimonials: { company: string; label: string; service: string; quote: string }[] = [
+  {
+    company: "ICONAF",
+    label: "Web design & development",
+    service: "website-design",
+    quote: "The old site talked about a call centre and still left people unsure who to contact. MevSync rebuilt it in React and Next.js, and enquiries now land in the CRM instead of a shared inbox. That changed how the floor starts the day.",
+  },
+  {
+    company: "OmniGig",
+    label: "Software & app development",
+    service: "software-app-development",
+    quote: "We did not need another brochure. Agents needed an app and organisations needed a dashboard that both talk to the same system. MevSync shipped the Flutter app, the Next.js dashboard, and the FastAPI side that keeps training, matching, and live work together.",
+  },
+  {
+    company: "Pharmacy at SPAR Mouille Point",
+    label: "eCommerce",
+    service: "ecommerce",
+    quote: "People were phoning for repeats, advice, and whether we deliver. The store MevSync built lets them shop by what they need, send a script, and choose delivery or collection at Mouille Point. It feels like the pharmacy, just online.",
+  },
+  {
+    company: "Voodoo Baby Clothing",
+    label: "Branding & creative",
+    service: "branding",
+    quote: "We had a clothing label and a logo that did not survive past Instagram. MevSync built a visual system we can use on the site, the lookbook, and the labels. It finally looks like one brand.",
+  },
+  {
+    company: "INVNT GROUP",
+    label: "Digital marketing",
+    service: "digital-marketing",
+    quote: "Our work is events, and the site was not bringing the next brief in. MevSync cleaned up the story and the pages we send to clients, so the campaigns point at something that looks as considered as the work.",
+  },
+  {
+    company: "Duralux Shades",
+    label: "Cloud & infrastructure",
+    service: "cloud-security",
+    quote: "The shop would crawl every time we added a range. MevSync moved the site onto hosting we can scale, and locked the admin side down properly. Updates go out without us worrying the store will fall over on a busy weekend.",
+  },
+  {
+    company: "Young Engineers",
+    label: "AI & automation",
+    service: "ai-automation",
+    quote: "Parents ask the same few questions before they book a programme. MevSync set the site up so those answers happen automatically, and the team only picks up the ones that need a person. We spend the time in the classroom, not in the inbox.",
+  },
 ];
 
-export const voices: Voice[] = voiceSeeds.map(([name, role, quote, seed]) => ({
-  name,
-  role,
-  quote,
-  avatar: pic(`voice-${seed}`, 160, 160, `Portrait of ${name}`),
+// LeaderVoices shows the company from the part of `role` after the last comma.
+// PLACEHOLDER avatars: swap for client logos or photos.
+export const voices: Voice[] = testimonials.map((t, i) => ({
+  name: t.company,
+  role: `${t.label}, ${t.company}`,
+  quote: t.quote,
+  avatar: pic(`mevsync-voice-${i + 1}`, 160, 160, ""),
 }));
 
-const studio = (city: string, seeds: string[]): { label: string; images: Img[] } => ({
+const office = (city: string, seeds: string[]): { label: string; images: Img[] } => ({
   label: city,
   images: seeds.map((seed, i) =>
-    pic(`studio-${seed}`, 1200, 1000, `Placeholder photo ${i + 1} of the ${city} studio`),
+    pic(`office-${seed}`, 1200, 1000, `Placeholder photo ${i + 1} of the ${city} office`),
   ),
 });
 
+/** MEVSYNC offices (placeholder photos). */
 export const studios = [
-  studio("Studio North", ["n1", "n2", "n3", "n4", "n5"]),
-  studio("Studio South", ["s1", "s2", "s3", "s4", "s5"]),
+  office("Dubai", ["d1", "d2", "d3", "d4", "d5"]),
+  office("Islamabad", ["i1", "i2", "i3", "i4", "i5"]),
+  office("Cape Town", ["c1", "c2", "c3", "c4", "c5"]),
 ];
 
-export const home: { slices: Slice[] } = {
-  slices: [
+export const stats: MarqueeItem[] = [
+  { value: "100+", label: "Projects shipped" },
+  { value: "15", label: "Industries" },
+  { value: "30+", label: "Specialists" },
+  { value: "5", label: "Years of delivery" },
+  { value: "98%", label: "Client satisfaction" },
+  { value: "90%", label: "Clients return" },
+];
+
+// PLACEHOLDER: not MEVSYNC data. Replace with real recognition or remove the row.
+export const awards: MarqueeItem[] = [
+  { label: "Design Awards", value: "12" },
+  { label: "Web Honors", value: "8" },
+  { label: "Brand Prize", value: "21" },
+  { label: "Craft Guild", value: "5" },
+  { label: "Digital Medal", value: "14" },
+  { label: "Studio of the Year", value: "3" },
+];
+
+interface HomeData {
+  /** Client names, from the CRM case studies. */
+  clients: MarqueeItem[];
+  /** Project cards, from the CRM case studies. */
+  work: WorkCard[];
+  /** Article cards, from the CRM blogs. */
+  insights: InsightCard[];
+}
+
+export function buildHome({ clients, work, insights }: HomeData): Slice[] {
+  const slices: (Slice | false)[] = [
     {
       type: "display_text",
       variant: "hero",
       data: {
-        title: "Make it matter",
-        body: "Mevsync is a placeholder studio for ambitious teams at moments of growth and change. We combine strategy, design and technology to build brands and digital products that move the numbers that count.",
-        cta: { label: "See our impact", href: "/impact" },
+        title: "Drive what's next",
+        body: "We help ambitious businesses turn bold ideas into digital experiences. MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.",
+        cta: { label: "Book a free call", href: "/contact" },
         scene: "heroGrid",
       },
     },
-    {
+    clients.length > 0 && {
       type: "marquee",
       variant: "logos",
-      title: "The ambitious brands we help move forward.",
-      items: caseStudies.map((c) => ({ label: c.client })),
+      title: "Our clients. The ambitious businesses we help move forward.",
+      items: clients,
     },
     {
       type: "display_text",
       variant: "showreel",
       data: {
-        title: "Build clarity",
-        body: "Growth raises hard questions. We turn tangled problems into clear priorities, aligned decisions and products people can actually understand and use.",
+        title: "Evolve with it",
+        body: "Your business is evolving. Your digital foundation should evolve with it. MevSync is a strategic technology and creative partner for businesses ready to build, transform, and grow.",
         cta: { label: "See the outcomes", href: "/impact" },
         image: pic("showreel-poster", 1920, 1080, "Placeholder still from the studio reel"),
       },
@@ -89,23 +141,16 @@ export const home: { slices: Slice[] } = {
     {
       type: "marquee",
       variant: "stats",
-      title: "The difference our work makes where it matters.",
-      items: [
-        { value: "40%", label: "Faster delivery" },
-        { value: "35%+", label: "Better retention" },
-        { value: "Weeks,", label: "Not months" },
-        { value: "1,000+", label: "Deliverables per year" },
-        { value: "3x", label: "Longer user sessions" },
-        { value: "20+", label: "Awards" },
-      ],
+      title: "100+ projects across 15 industries, with 30+ specialists and 5 years of delivery.",
+      items: stats,
     },
     {
       type: "display_text",
       variant: "statement",
       data: {
-        eyebrow: "/ What we believe",
+        eyebrow: "/ Who we work with",
         title: "Empower brands",
-        body: "We pair strategy with craft so that teams can ship work they are proud of, and keep shipping it long after we leave the room.",
+        body: "We work with ambitious B2B startups, scaling tech companies, and established businesses whose vision for growth is ahead of their current digital capabilities.",
         cta: { label: "See our services", href: "/services" },
         scene: "pointSphere",
       },
@@ -114,22 +159,15 @@ export const home: { slices: Slice[] } = {
       type: "marquee",
       variant: "awards",
       title: "Recognised by the industry. 60+ awards and counting.",
-      items: [
-        { label: "Design Awards", value: "12" },
-        { label: "Web Honors", value: "8" },
-        { label: "Brand Prize", value: "21" },
-        { label: "Craft Guild", value: "5" },
-        { label: "Digital Medal", value: "14" },
-        { label: "Studio of the Year", value: "3" },
-      ],
+      items: awards,
     },
     { type: "scroll_anchor", id: "work" },
-    {
+    work.length > 0 && {
       type: "card_grid",
       title: "Work",
       subtitle: "What we build.",
-      cards: workCards,
-      cta: { label: "See our impact", href: "/impact" },
+      cards: work,
+      cta: { label: "All projects", href: "/impact" },
     },
     {
       type: "display_text",
@@ -137,30 +175,31 @@ export const home: { slices: Slice[] } = {
       data: {
         eyebrow: "/ How we work",
         title: "Align what matters",
-        body: "A repeatable method keeps strategy, design and engineering pointed at the same outcome from the first workshop to launch day.",
+        body: "Strategy, design, and engineering stay with one MEVSYNC team, so the site, the product, and the brand are planned together and built around the business goal.",
         cta: { label: "How we work", href: "/faqs#method" },
         scene: "flowField",
       },
     },
-    {
+    insights.length > 0 && {
       type: "card_grid_small",
       title: "Insights",
-      subtitle: "Ideas, stories and perspectives.",
-      cards: insightCards,
+      subtitle: "Ideas from the work.",
+      cards: insights,
     },
     {
       type: "leader_voices",
       title: "Voices",
-      subtitle: "From ambitious leaders.",
+      subtitle: "From the clients we build with.",
       voices,
     },
     {
       type: "inspired_by_people",
       title: "Inspired by people",
-      subtitle: "The humans behind the work",
+      subtitle: "The team behind the work",
       locations: studios,
-      body: "Over the years, the people we have met and the projects we have shared have shaped our studio. We keep learning, swapping ideas and finding new ways to work. Placeholder copy.",
+      body: "One team across Dubai, Islamabad and Cape Town, working with companies in the United States, the UAE, and the United Kingdom. The right partner at the right moment changes everything.",
       cta: { label: "Let's talk", href: "/contact" },
     },
-  ],
-};
+  ];
+  return slices.filter((s): s is Slice => s !== false);
+}

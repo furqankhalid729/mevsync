@@ -1,0 +1,1220 @@
+[
+  {
+    "title": "Web Design & Development",
+    "slug": "website-design",
+    "order": 1,
+    "shortDescription": "Get a high-performing website that captivates and converts. Our web design blends creativity and strategy for seamless digital experiences.",
+    "overview": "## Web Design That Inspires and Converts\n\n## Your Website Is More Than Just a Digital Presence\n\nYour website is your digital storefront, and often the first impression your audience has of your brand. A well-designed site goes beyond mere aesthetics—it builds trust, captures attention, and turns casual visitors into loyal customers.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/web-design/presence.jpg",
+      "alt": "Laptop showing a gift-set website, balanced on a gray semicircle"
+    },
+    "features": [
+      {
+        "title": "Custom Website Design",
+        "description": "Original, brand-led websites designed around your audience and goals."
+      },
+      {
+        "title": "Website Development",
+        "description": "Responsive, high-performance websites built to launch and scale."
+      },
+      {
+        "title": "WordPress Development",
+        "description": "Flexible WordPress sites that are easy for your team to update."
+      },
+      {
+        "title": "Webflow Development",
+        "description": "Pixel-perfect Webflow builds with clean structure and fast publishing."
+      },
+      {
+        "title": "eCommerce Development",
+        "description": "Online stores designed to present products clearly and convert."
+      },
+      {
+        "title": "Shopify Development",
+        "description": "Custom Shopify storefronts, themes, and apps built for growth."
+      },
+      {
+        "title": "Landing Page Design",
+        "description": "Focused pages that turn campaigns and traffic into action."
+      },
+      {
+        "title": "UI/UX Design",
+        "description": "Interfaces and flows that feel clear, intuitive, and easy to use."
+      },
+      {
+        "title": "Website Redesign",
+        "description": "A sharper site that replaces an outdated look without losing what works."
+      },
+      {
+        "title": "SEO Optimization",
+        "description": "Structure, content, and technical fixes that help you rank and get found."
+      },
+      {
+        "title": "Website Maintenance",
+        "description": "Ongoing updates, fixes, and care so the site stays reliable."
+      },
+      {
+        "title": "Website Speed Optimization",
+        "description": "Faster load times through lighter pages, assets, and cleaner code."
+      },
+      {
+        "title": "Conversion Rate Optimization",
+        "description": "Layout and messaging changes that turn more visitors into customers."
+      },
+      {
+        "title": "Custom CMS Development",
+        "description": "A content system shaped around how your team actually publishes."
+      },
+      {
+        "title": "AI Chatbot Integration",
+        "description": "A chatbot on your site that answers questions and guides visitors."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Discovery & Strategy"
+      },
+      {
+        "step": 2,
+        "title": "Wireframing & UX Design"
+      },
+      {
+        "step": 3,
+        "title": "Web Design & Style Guide"
+      },
+      {
+        "step": 4,
+        "title": "Handover & Support"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Custom Website Design"
+      },
+      {
+        "text": "Website Development"
+      },
+      {
+        "text": "WordPress Development"
+      },
+      {
+        "text": "Webflow Development"
+      },
+      {
+        "text": "eCommerce Development"
+      },
+      {
+        "text": "Shopify Development"
+      },
+      {
+        "text": "Landing Page Design"
+      },
+      {
+        "text": "UI/UX Design"
+      },
+      {
+        "text": "Website Redesign"
+      },
+      {
+        "text": "SEO Optimization"
+      },
+      {
+        "text": "Website Maintenance"
+      },
+      {
+        "text": "Website Speed Optimization"
+      },
+      {
+        "text": "Conversion Rate Optimization"
+      },
+      {
+        "text": "Custom CMS Development"
+      },
+      {
+        "text": "AI Chatbot Integration"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long does a MevSync website take?",
+        "answer": "Most marketing sites take four to six weeks from the first workshop to launch. A store, a custom CMS, or a product with accounts takes longer, and we set that date before design starts."
+      },
+      {
+        "question": "Can you match a brand we already have?",
+        "answer": "Yes. We design inside your existing identity, or we rebuild the parts that no longer fit how the business sells. The site and the brand should read as one system."
+      },
+      {
+        "question": "Do you design and build, or only design?",
+        "answer": "Both. MevSync designs the interface and ships it in React, Next.js, WordPress, Webflow, or Shopify, so you are not handing a file to a second team."
+      },
+      {
+        "question": "Will the site be easy for our team to update?",
+        "answer": "Yes. Content your team changes often goes into a CMS or Shopify. Layout, speed, and the parts that should stay consistent stay with us."
+      },
+      {
+        "question": "What do you need from us to start?",
+        "answer": "The goal of the site, who it is for, and any pages, copy, or references you already trust. We run the structure, design, and build from there."
+      },
+      {
+        "question": "Do you stay after launch?",
+        "answer": "Yes. We handle speed, SEO fixes, new pages, and the small changes that show up once real visitors are on the site."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "Tell us what the website needs to do for the business. We will design it, build it, and leave your team able to run it.",
+    "seo": {
+      "metaTitle": "Web Design & Development | MEVSYNC",
+      "metaDescription": "Web development for companies in the United States, the UAE, and the United Kingdom. Sites that stay fast and ready for the next enquiry."
+    }
+  },
+  {
+    "title": "Software & App Development",
+    "slug": "software-app-development",
+    "order": 2,
+    "shortDescription": "Custom software, web platforms, and mobile apps for businesses whose tools have fallen behind the work.",
+    "overview": "## Software and Apps Built to Ship\n\n## The Product Should Keep Up with the Business\n\nSpreadsheets, inboxes, and off-the-shelf tools start to crack once the operation gets real. MevSync designs and builds the software your team and your customers actually use, from the first screen to the API behind it.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/software/product.jpg",
+      "alt": "Laptop showing a product dashboard with a chart and a task list"
+    },
+    "features": [
+      {
+        "title": "Custom Software",
+        "description": "Systems shaped around how your team works, not a generic package."
+      },
+      {
+        "title": "Web Applications",
+        "description": "Secure platforms for customers, staff, and the work between them."
+      },
+      {
+        "title": "iOS Development",
+        "description": "Native iPhone and iPad apps built in Swift for performance and polish."
+      },
+      {
+        "title": "Android Development",
+        "description": "Kotlin apps that feel at home on the devices your users already have."
+      },
+      {
+        "title": "Flutter Apps",
+        "description": "One codebase for iOS and Android when speed to both stores matters."
+      },
+      {
+        "title": "React Native",
+        "description": "Mobile apps that share a design system with your web product."
+      },
+      {
+        "title": "API Development",
+        "description": "The services that let the app, the site, and your other tools talk."
+      },
+      {
+        "title": "Dashboards",
+        "description": "The screen your operators, managers, or clients use every day."
+      },
+      {
+        "title": "SaaS Products",
+        "description": "Accounts, billing, and the product loop a subscription business needs."
+      },
+      {
+        "title": "System Integrations",
+        "description": "Connect the new product to the CRM, ERP, or store you already run."
+      },
+      {
+        "title": "Product UX",
+        "description": "Flows tested against the real job, before a line of interface is wasted."
+      },
+      {
+        "title": "MVP Builds",
+        "description": "A first version that is small enough to launch and solid enough to grow."
+      },
+      {
+        "title": "Legacy Replacement",
+        "description": "Retire the tool that everyone works around, without stopping the business."
+      },
+      {
+        "title": "Ongoing Product Care",
+        "description": "Releases, fixes, and the next feature after the first launch."
+      },
+      {
+        "title": "AI Inside the Product",
+        "description": "Models and automation added where they remove real work, not as a demo."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Discovery"
+      },
+      {
+        "step": 2,
+        "title": "Product Design"
+      },
+      {
+        "step": 3,
+        "title": "Build"
+      },
+      {
+        "step": 4,
+        "title": "Launch & Care"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Custom Software"
+      },
+      {
+        "text": "Web Applications"
+      },
+      {
+        "text": "iOS Development"
+      },
+      {
+        "text": "Android Development"
+      },
+      {
+        "text": "Flutter Apps"
+      },
+      {
+        "text": "React Native"
+      },
+      {
+        "text": "API Development"
+      },
+      {
+        "text": "Dashboards"
+      },
+      {
+        "text": "SaaS Products"
+      },
+      {
+        "text": "System Integrations"
+      },
+      {
+        "text": "Product UX"
+      },
+      {
+        "text": "MVP Builds"
+      },
+      {
+        "text": "Legacy Replacement"
+      },
+      {
+        "text": "Ongoing Product Care"
+      },
+      {
+        "text": "AI Inside the Product"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you build web software, mobile apps, or both?",
+        "answer": "Both. A lot of products need a customer app and a web dashboard on the same backend. OmniGig is one example: a Flutter app, a Next.js dashboard, and FastAPI between them."
+      },
+      {
+        "question": "Can you work with a system we already have?",
+        "answer": "Yes. We connect new software to the CRM, store, or database you already run, and we replace a tool only when it is the thing slowing the business down."
+      },
+      {
+        "question": "How do you choose native or cross-platform?",
+        "answer": "Native Swift or Kotlin when the app depends on device performance or platform features. Flutter or React Native when one team needs both stores without two codebases."
+      },
+      {
+        "question": "Who owns the code?",
+        "answer": "You do. The repository, the accounts, and the release process are set up in your name, and we document how to run a release."
+      },
+      {
+        "question": "What does a first version include?",
+        "answer": "The smallest product that a real user can complete the main job with. Extra modules wait until that path is live."
+      },
+      {
+        "question": "Do you stay on after launch?",
+        "answer": "Yes. We ship fixes, store updates, and the next feature with the same team that built the first release."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "Bring the workflow that no off-the-shelf tool quite fits. We will turn it into software your team can run.",
+    "seo": {
+      "metaTitle": "Software & App Development | MEVSYNC",
+      "metaDescription": "Custom software, web platforms, and mobile apps for businesses whose tools have fallen behind the work."
+    }
+  },
+  {
+    "title": "AI & Automation",
+    "slug": "ai-automation",
+    "order": 3,
+    "shortDescription": "Practical automation for the questions, documents, and follow-ups your team handles by hand.",
+    "overview": "## AI and Automation That Removes Work\n\n## Use AI Where the Work Actually Repeats\n\nMost teams do not need a demo. They need the same email, form, or document handled before it reaches a person. MevSync designs automations that sit inside the tools you already use and hand the real cases back to your team.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/ai/automation.jpg",
+      "alt": "Laptop showing an email, a form, and a document moving through an automation"
+    },
+    "features": [
+      {
+        "title": "Workflow Automation",
+        "description": "The steps your team repeats get a path that runs without them."
+      },
+      {
+        "title": "Lead Capture",
+        "description": "Enquiries from the site land in the CRM, sorted and ready to work."
+      },
+      {
+        "title": "Inbox Automation",
+        "description": "Common emails are drafted or answered, and the rest are queued."
+      },
+      {
+        "title": "Document AI",
+        "description": "Invoices, forms, and uploads are read, labelled, and filed."
+      },
+      {
+        "title": "Site Assistants",
+        "description": "A chatbot on your site that answers the questions you already publish."
+      },
+      {
+        "title": "Internal Assistants",
+        "description": "A tool for staff that searches your own docs instead of the open web."
+      },
+      {
+        "title": "Support Triage",
+        "description": "Tickets are classified so the right person sees them first."
+      },
+      {
+        "title": "Data Extraction",
+        "description": "Pull the fields you need out of PDFs, emails, and spreadsheets."
+      },
+      {
+        "title": "Review and Approval",
+        "description": "A person still signs off before anything customer-facing goes out."
+      },
+      {
+        "title": "CRM Write-back",
+        "description": "The result is saved where your team already works."
+      },
+      {
+        "title": "Model Integration",
+        "description": "Open models or your own, wired into the product rather than a side tab."
+      },
+      {
+        "title": "Shadow Mode",
+        "description": "The automation suggests actions beside the team before it is allowed to act."
+      },
+      {
+        "title": "Reporting",
+        "description": "See what was handled automatically and what still needed a person."
+      },
+      {
+        "title": "Guardrails",
+        "description": "Limits on what the system can say, send, or change."
+      },
+      {
+        "title": "Care and Tuning",
+        "description": "We adjust the flows once real volume shows where they miss."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Find the Repeat"
+      },
+      {
+        "step": 2,
+        "title": "Design the Handoff"
+      },
+      {
+        "step": 3,
+        "title": "Build into the Stack"
+      },
+      {
+        "step": 4,
+        "title": "Tune on Real Work"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Workflow Automation"
+      },
+      {
+        "text": "Lead Capture"
+      },
+      {
+        "text": "Inbox Automation"
+      },
+      {
+        "text": "Document AI"
+      },
+      {
+        "text": "Site Assistants"
+      },
+      {
+        "text": "Internal Assistants"
+      },
+      {
+        "text": "Support Triage"
+      },
+      {
+        "text": "Data Extraction"
+      },
+      {
+        "text": "Review and Approval"
+      },
+      {
+        "text": "CRM Write-back"
+      },
+      {
+        "text": "Model Integration"
+      },
+      {
+        "text": "Shadow Mode"
+      },
+      {
+        "text": "Reporting"
+      },
+      {
+        "text": "Guardrails"
+      },
+      {
+        "text": "Care and Tuning"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Will this replace our team?",
+        "answer": "No. It takes the repetitive questions, files, and follow-ups. Anything uncertain, sensitive, or high value still goes to a person, with the context already attached."
+      },
+      {
+        "question": "Do we need our own model?",
+        "answer": "Usually not. We start with a proven model and your own documents or forms. A private model is only worth it when the data or the volume demands it."
+      },
+      {
+        "question": "Where does the automation live?",
+        "answer": "Inside the website, the CRM, or the product your team already opens. It should not be another login."
+      },
+      {
+        "question": "How do you keep it from sending the wrong thing?",
+        "answer": "Customer-facing actions can require approval. We also limit what the system is allowed to change, and we log what it did."
+      },
+      {
+        "question": "Can you add this to a site MevSync did not build?",
+        "answer": "Yes, if we can reach the form, inbox, or API. If the current site cannot support it, we say so before the build."
+      },
+      {
+        "question": "How do we know it is working?",
+        "answer": "You get a simple view of what was handled automatically and what was handed back. We tune from that, not from a feeling."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "Show us the task your team does fifty times a week. We will automate the repeat and leave the judgment with you.",
+    "seo": {
+      "metaTitle": "AI & Automation | MEVSYNC",
+      "metaDescription": "Practical automation for the questions, documents, and follow-ups your team handles by hand."
+    }
+  },
+  {
+    "title": "Branding & Creative Design",
+    "slug": "branding",
+    "order": 4,
+    "shortDescription": "Identity, art direction, and the digital system a business uses every time it shows up.",
+    "overview": "## Branding That Holds Up Past the Logo\n\n## A Brand Is How the Business Is Recognised\n\nA logo on its own does not survive a website, a lookbook, a label, and an ad. MevSync builds the visual system around the product you sell, so every surface looks like the same company.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/branding/identity.jpg",
+      "alt": "Laptop showing a monogram and a brand color palette"
+    },
+    "features": [
+      {
+        "title": "Brand Strategy",
+        "description": "Who you are for, what you stand next to, and what the brand has to do."
+      },
+      {
+        "title": "Naming",
+        "description": "A name that can live on a store, a product, and a domain."
+      },
+      {
+        "title": "Logo & Mark",
+        "description": "A mark that still reads small, on a label, a favicon, and a billboard."
+      },
+      {
+        "title": "Visual Identity",
+        "description": "Colour, type, and layout rules the whole team can follow."
+      },
+      {
+        "title": "Brand Guidelines",
+        "description": "A short guide people will actually open, not a 90-page PDF."
+      },
+      {
+        "title": "Art Direction",
+        "description": "Photography, illustration, and the tone of the pictures you use."
+      },
+      {
+        "title": "Packaging",
+        "description": "Labels and packs that match the site and the product in hand."
+      },
+      {
+        "title": "Website Identity",
+        "description": "The brand applied to the pages customers actually see."
+      },
+      {
+        "title": "Campaign Creative",
+        "description": "The look for a launch, a season, or a single offer."
+      },
+      {
+        "title": "Social System",
+        "description": "Templates your team can fill without breaking the brand."
+      },
+      {
+        "title": "Pitch & Sales Decks",
+        "description": "A deck that looks like the company, not a default theme."
+      },
+      {
+        "title": "Rebrand",
+        "description": "A new system when the current one no longer fits the business."
+      },
+      {
+        "title": "Brand Audit",
+        "description": "What to keep, what to drop, and what is confusing customers."
+      },
+      {
+        "title": "Design System",
+        "description": "Components for product and marketing so new pages stay consistent."
+      },
+      {
+        "title": "Launch Support",
+        "description": "We stay while the new identity goes onto the site and the first assets."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Position"
+      },
+      {
+        "step": 2,
+        "title": "Identity"
+      },
+      {
+        "step": 3,
+        "title": "System"
+      },
+      {
+        "step": 4,
+        "title": "Apply"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Brand Strategy"
+      },
+      {
+        "text": "Naming"
+      },
+      {
+        "text": "Logo & Mark"
+      },
+      {
+        "text": "Visual Identity"
+      },
+      {
+        "text": "Brand Guidelines"
+      },
+      {
+        "text": "Art Direction"
+      },
+      {
+        "text": "Packaging"
+      },
+      {
+        "text": "Website Identity"
+      },
+      {
+        "text": "Campaign Creative"
+      },
+      {
+        "text": "Social System"
+      },
+      {
+        "text": "Pitch & Sales Decks"
+      },
+      {
+        "text": "Rebrand"
+      },
+      {
+        "text": "Brand Audit"
+      },
+      {
+        "text": "Design System"
+      },
+      {
+        "text": "Launch Support"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is this only a logo?",
+        "answer": "No. A logo is the start. The work includes the rules, the site, and the templates so the brand still looks right when someone else makes the next page."
+      },
+      {
+        "question": "Can you rebrand without throwing away what customers know?",
+        "answer": "Yes. We keep the parts people already recognise and replace the parts that make the business look smaller than it is."
+      },
+      {
+        "question": "Do you also build the website?",
+        "answer": "Yes. The identity is designed to be used on the site, and the same team can design and develop it."
+      },
+      {
+        "question": "What do you need from us?",
+        "answer": "Who you sell to, what you refuse to look like, and any work you are proud of. References help. A finished brief is not required."
+      },
+      {
+        "question": "Will our team be able to use it?",
+        "answer": "That is the point of the guidelines and templates. If only the agency can produce an on-brand page, the system is not finished."
+      },
+      {
+        "question": "How many directions do we see?",
+        "answer": "One recommended direction, developed properly, with room to adjust it. We do not present a menu of unrelated logos."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "If the business has outgrown its look, we will build a system that holds up on the site and everywhere else you show up.",
+    "seo": {
+      "metaTitle": "Branding & Creative Design | MEVSYNC",
+      "metaDescription": "Identity, art direction, and the digital system a business uses every time it shows up."
+    }
+  },
+  {
+    "title": "Digital Marketing & Growth",
+    "slug": "digital-marketing",
+    "order": 5,
+    "shortDescription": "Campaigns, content, and landing pages planned around the offer, not a pile of disconnected posts.",
+    "overview": "## Marketing That Sends People to a Page That Converts\n\n## Traffic Only Helps If the Page Can Close\n\nAds and posts fail when they land on a site that does not explain the offer. MevSync connects the campaign, the page, and the follow-up so the work you pay to promote has somewhere solid to arrive.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/marketing/campaign.jpg",
+      "alt": "Laptop showing a campaign chart"
+    },
+    "features": [
+      {
+        "title": "Campaign Strategy",
+        "description": "What you are promoting, who it is for, and how you will know it worked."
+      },
+      {
+        "title": "Landing Pages",
+        "description": "A page for one offer, with one next step."
+      },
+      {
+        "title": "SEO",
+        "description": "Structure, content, and technical fixes so the right searches find you."
+      },
+      {
+        "title": "Content",
+        "description": "Pages and articles that answer the questions buyers already ask."
+      },
+      {
+        "title": "Paid Media Creative",
+        "description": "Ads that match the page they click through to."
+      },
+      {
+        "title": "Email & Lifecycle",
+        "description": "The messages after someone signs up, buys, or goes quiet."
+      },
+      {
+        "title": "Conversion Work",
+        "description": "Changes to the page that turn more of the traffic you already have."
+      },
+      {
+        "title": "Analytics Setup",
+        "description": "A clear view of visits, enquiries, and sales, without a vanity dashboard."
+      },
+      {
+        "title": "Social Content",
+        "description": "A repeatable set of posts your team can keep going."
+      },
+      {
+        "title": "Offer Positioning",
+        "description": "The line that makes the product make sense in one reading."
+      },
+      {
+        "title": "Launch Campaigns",
+        "description": "The site, the page, and the announcement released together."
+      },
+      {
+        "title": "Local Presence",
+        "description": "Pages and listings for businesses people search for by place."
+      },
+      {
+        "title": "Reporting",
+        "description": "What to keep spending on, and what to stop."
+      },
+      {
+        "title": "Funnel Fixes",
+        "description": "The step where people drop off, found and rebuilt."
+      },
+      {
+        "title": "Ongoing Growth",
+        "description": "A monthly rhythm of pages, tests, and campaigns."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Offer"
+      },
+      {
+        "step": 2,
+        "title": "Page"
+      },
+      {
+        "step": 3,
+        "title": "Campaign"
+      },
+      {
+        "step": 4,
+        "title": "Learn"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Campaign Strategy"
+      },
+      {
+        "text": "Landing Pages"
+      },
+      {
+        "text": "SEO"
+      },
+      {
+        "text": "Content"
+      },
+      {
+        "text": "Paid Media Creative"
+      },
+      {
+        "text": "Email & Lifecycle"
+      },
+      {
+        "text": "Conversion Work"
+      },
+      {
+        "text": "Analytics Setup"
+      },
+      {
+        "text": "Social Content"
+      },
+      {
+        "text": "Offer Positioning"
+      },
+      {
+        "text": "Launch Campaigns"
+      },
+      {
+        "text": "Local Presence"
+      },
+      {
+        "text": "Reporting"
+      },
+      {
+        "text": "Funnel Fixes"
+      },
+      {
+        "text": "Ongoing Growth"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you run ads, or only the website?",
+        "answer": "Both can sit with us. The useful part is that the page and the campaign are planned together, so you are not paying for clicks that land on a confused site."
+      },
+      {
+        "question": "Can you improve a site that already has traffic?",
+        "answer": "Yes. We start with the page people already reach and the step where they leave, then change that before adding more spend."
+      },
+      {
+        "question": "How do you measure it?",
+        "answer": "Enquiries, bookings, or sales, plus the page they came from. We do not treat followers as the result."
+      },
+      {
+        "question": "Do you write the content?",
+        "answer": "Yes. We draft the pages and the campaign lines from how you actually sell, then you correct the facts."
+      },
+      {
+        "question": "What if we only need SEO?",
+        "answer": "We can start there: structure, titles, speed, and the pages that should exist. Campaigns can follow once those pages are worth ranking."
+      },
+      {
+        "question": "Will this work for a local business?",
+        "answer": "Yes. Local search, a clear service page, and a way to enquire or book matter more than a national campaign."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "Tell us the offer you want more people to take. We will build the page and the campaign around that one step.",
+    "seo": {
+      "metaTitle": "Digital Marketing & Growth | MEVSYNC",
+      "metaDescription": "Campaigns, content, and landing pages planned around the offer, not a pile of disconnected posts."
+    }
+  },
+  {
+    "title": "Cloud, Security & Infrastructure",
+    "slug": "cloud-security",
+    "order": 6,
+    "shortDescription": "Hosting, infrastructure, and the controls that keep a product online and locked down.",
+    "overview": "## Cloud and Security You Can Operate\n\n## The Product Is Only as Calm as the Platform Under It\n\nA site that falls over on a busy weekend, or an admin panel anyone can reach, becomes the business problem. MevSync puts the product on infrastructure you can scale, monitor, and hand to the next engineer.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/cloud/platform.jpg",
+      "alt": "Laptop showing a security checklist"
+    },
+    "features": [
+      {
+        "title": "Cloud Architecture",
+        "description": "The shape of the platform before the first server is created."
+      },
+      {
+        "title": "AWS",
+        "description": "Accounts, networking, and services set up so a team can operate them."
+      },
+      {
+        "title": "Azure",
+        "description": "Microsoft cloud for teams already living in that ecosystem."
+      },
+      {
+        "title": "Google Cloud",
+        "description": "GCP for data-heavy products and teams that prefer it."
+      },
+      {
+        "title": "Docker & Kubernetes",
+        "description": "Containers and orchestration when one box is no longer enough."
+      },
+      {
+        "title": "Terraform",
+        "description": "Infrastructure as code, reviewed like the rest of the product."
+      },
+      {
+        "title": "CI/CD",
+        "description": "Pipelines that test and release without a manual checklist."
+      },
+      {
+        "title": "Monitoring",
+        "description": "You hear about a failure before your customers do."
+      },
+      {
+        "title": "Access Control",
+        "description": "Who can reach production, and how that access is removed."
+      },
+      {
+        "title": "Backups",
+        "description": "A restore you have actually tried, not a setting you hope works."
+      },
+      {
+        "title": "Environment Setup",
+        "description": "Separate development, staging, and production, with the same shape."
+      },
+      {
+        "title": "Migration",
+        "description": "Move off the host that cannot scale, without a long outage."
+      },
+      {
+        "title": "Security Review",
+        "description": "The obvious holes closed: open admin, secrets in the repo, public buckets."
+      },
+      {
+        "title": "Cost Control",
+        "description": "The bill explained, and the waste removed."
+      },
+      {
+        "title": "Handover",
+        "description": "Runbooks so your team is not dependent on one person."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "Assess"
+      },
+      {
+        "step": 2,
+        "title": "Design"
+      },
+      {
+        "step": 3,
+        "title": "Build"
+      },
+      {
+        "step": 4,
+        "title": "Hand over"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Cloud Architecture"
+      },
+      {
+        "text": "AWS"
+      },
+      {
+        "text": "Azure"
+      },
+      {
+        "text": "Google Cloud"
+      },
+      {
+        "text": "Docker & Kubernetes"
+      },
+      {
+        "text": "Terraform"
+      },
+      {
+        "text": "CI/CD"
+      },
+      {
+        "text": "Monitoring"
+      },
+      {
+        "text": "Access Control"
+      },
+      {
+        "text": "Backups"
+      },
+      {
+        "text": "Environment Setup"
+      },
+      {
+        "text": "Migration"
+      },
+      {
+        "text": "Security Review"
+      },
+      {
+        "text": "Cost Control"
+      },
+      {
+        "text": "Handover"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you only work on AWS?",
+        "answer": "No. We use AWS, Azure, or Google Cloud depending on what you already pay for and what the product needs. We do not move you for the sake of a preference."
+      },
+      {
+        "question": "Can you take over hosting we already have?",
+        "answer": "Yes. We start from the current setup, close the obvious risks, and only migrate when the current host cannot do the job."
+      },
+      {
+        "question": "Will our team be locked out?",
+        "answer": "No. Access stays in your accounts. We add the people who need production, and we write down how to remove them."
+      },
+      {
+        "question": "What does security mean here?",
+        "answer": "Practical controls: private admin, secrets out of the codebase, limited permissions, backups you can restore, and a way to see failures. It is not a PDF of policies."
+      },
+      {
+        "question": "Can this sit alongside a product MevSync is building?",
+        "answer": "Yes. The app, the pipeline, and the hosting are easier when one team owns all three."
+      },
+      {
+        "question": "How do you handle the cloud bill?",
+        "answer": "We look at what you are paying for and remove what is idle. The architecture should match the traffic you have, not the traffic you hope for."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "If the product is ready and the platform under it is not, we will make the hosting something your team can trust.",
+    "seo": {
+      "metaTitle": "Cloud, Security & Infrastructure | MEVSYNC",
+      "metaDescription": "Hosting, infrastructure, and the controls that keep a product online and locked down."
+    }
+  },
+  {
+    "title": "eCommerce Development",
+    "slug": "ecommerce",
+    "order": 7,
+    "shortDescription": "Shopify and custom stores, from the catalogue and the product page to delivery, collection, and the extras a template cannot do.",
+    "overview": "## eCommerce Built Around How You Sell\n\n## A Store Should Feel Like the Business Behind It\n\nA theme with your logo on it is not a store. MevSync builds the shop around the way you actually sell: the categories, the product page, the custom options, and whether the order is delivered or collected.",
+    "heroImage": {
+      "url": "https://mevsync.com/sites/mevsync/services/commerce/store.jpg",
+      "alt": "Laptop showing a product grid for an online store"
+    },
+    "features": [
+      {
+        "title": "Shopify Stores",
+        "description": "A custom Shopify theme, not a skin on a default template."
+      },
+      {
+        "title": "Custom Storefronts",
+        "description": "A store built in Next.js when Shopify is not the right core."
+      },
+      {
+        "title": "Product Pages",
+        "description": "The detail, the options, and the proof a buyer needs on one screen."
+      },
+      {
+        "title": "Catalogue Design",
+        "description": "Categories and filters that match how people shop, not how the warehouse is labelled."
+      },
+      {
+        "title": "Custom Product Options",
+        "description": "Build-a-box, engravings, bundles, and the options a theme cannot do."
+      },
+      {
+        "title": "Checkout",
+        "description": "A path to payment that does not abandon people at the last step."
+      },
+      {
+        "title": "Delivery & Collection",
+        "description": "The choice between shipping and picking up, written into the order."
+      },
+      {
+        "title": "Subscriptions",
+        "description": "Repeat orders for the products people buy on a cycle."
+      },
+      {
+        "title": "Payments",
+        "description": "The methods your customers already use, in the currency you sell in."
+      },
+      {
+        "title": "Inventory",
+        "description": "Stock that matches what the site is allowed to sell."
+      },
+      {
+        "title": "Apps & Integrations",
+        "description": "The Shopify apps and custom tools your operation depends on."
+      },
+      {
+        "title": "Migration",
+        "description": "Move a catalogue onto Shopify or a new theme without losing the orders history you need."
+      },
+      {
+        "title": "Performance",
+        "description": "A shop that stays fast when the catalogue and the campaign both grow."
+      },
+      {
+        "title": "Merchandising",
+        "description": "Homepage, collections, and promotions your team can change."
+      },
+      {
+        "title": "Store Care",
+        "description": "Theme updates, new product types, and the fixes after launch."
+      }
+    ],
+    "process": [
+      {
+        "step": 1,
+        "title": "How You Sell"
+      },
+      {
+        "step": 2,
+        "title": "Shop Design"
+      },
+      {
+        "step": 3,
+        "title": "Build"
+      },
+      {
+        "step": 4,
+        "title": "Handover"
+      }
+    ],
+    "deliverables": [
+      {
+        "text": "Shopify Stores"
+      },
+      {
+        "text": "Custom Storefronts"
+      },
+      {
+        "text": "Product Pages"
+      },
+      {
+        "text": "Catalogue Design"
+      },
+      {
+        "text": "Custom Product Options"
+      },
+      {
+        "text": "Checkout"
+      },
+      {
+        "text": "Delivery & Collection"
+      },
+      {
+        "text": "Subscriptions"
+      },
+      {
+        "text": "Payments"
+      },
+      {
+        "text": "Inventory"
+      },
+      {
+        "text": "Apps & Integrations"
+      },
+      {
+        "text": "Migration"
+      },
+      {
+        "text": "Performance"
+      },
+      {
+        "text": "Merchandising"
+      },
+      {
+        "text": "Store Care"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Do you only build on Shopify?",
+        "answer": "Shopify is the default when it fits the catalogue and the checkout. Ladurée’s South African store is a Shopify build with a custom layout and a box builder. If the selling model does not fit Shopify, we build the storefront in Next.js."
+      },
+      {
+        "question": "Can you add something a theme cannot do?",
+        "answer": "Yes. Custom product options, a box builder, a different collection layout, or a prescription-style flow are the reason to hire us instead of installing a theme."
+      },
+      {
+        "question": "Will our team be able to add products?",
+        "answer": "Yes. Products, prices, and everyday content stay in Shopify or the CMS. We keep the custom behaviour in code so an edit does not break it."
+      },
+      {
+        "question": "Can you migrate an existing shop?",
+        "answer": "Yes. We move the catalogue and the pages that matter, and we check orders and payments before the old shop is switched off."
+      },
+      {
+        "question": "Do you handle delivery rules?",
+        "answer": "Yes. Delivery, collection, and the areas you serve are part of the store, not an afterthought on the checkout page."
+      },
+      {
+        "question": "What happens after launch?",
+        "answer": "We stay for theme updates, new product types, and the first promotions. The store should not need us for a normal product edit."
+      }
+    ],
+    "cta": {
+      "label": "Schedule a call",
+      "url": "/contact",
+      "style": "primary"
+    },
+    "pricingNote": "Show us the shop you have, or the one you want to open. We will build the store around how you sell.",
+    "seo": {
+      "metaTitle": "eCommerce Development | MEVSYNC",
+      "metaDescription": "Shopify and custom stores, from the catalogue and the product page to delivery, collection, and the extras a template cannot do."
+    }
+  }
+]

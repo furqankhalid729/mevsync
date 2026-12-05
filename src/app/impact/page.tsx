@@ -10,31 +10,21 @@ import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { home, studios, voices } from "@/content/home";
+import { awards, studios, voices } from "@/content/home";
 import { impactCards } from "@/content/pages/impact";
 import { team } from "@/content/pages/team";
-import { caseStudies } from "@/content/pages/work";
-import type { MarqueeItem, WorkCard } from "@/types/content";
+import { getCaseStudies } from "@/lib/crm/queries";
+import { toClients, toWorkCards } from "@/lib/crm/mappers";
 
 export const metadata: Metadata = {
   title: "Impact",
   description: "The results Mevsync delivers with ambitious brands: projects, outcomes and the people behind them.",
 };
 
-const workCards: WorkCard[] = caseStudies.slice(0, 8).map((c) => ({
-  slug: c.slug,
-  tag: c.tag,
-  client: c.client,
-  industry: c.industry,
-  summary: c.oneLiner,
-  image: c.cover,
-}));
+export default async function ImpactPage() {
+  const caseStudies = await getCaseStudies();
+  const workCards = toWorkCards(caseStudies, 8);
 
-// Reuse the homepage award list so both pages stay in step.
-const awards: MarqueeItem[] =
-  home.slices.flatMap((s) => (s.type === "marquee" && s.variant === "awards" ? s.items : []));
-
-export default function ImpactPage() {
   return (
     <div className="bg-black text-white">
       <ImpactHero />
@@ -43,7 +33,7 @@ export default function ImpactPage() {
         <LogoMarquee
           tone="dark"
           title="The ambitious brands we help move forward."
-          items={caseStudies.map((c) => ({ label: c.client }))}
+          items={toClients(caseStudies)}
         />
       </div>
 
