@@ -55,7 +55,7 @@ export default async function ServicesPage() {
 
         <div className="mt-20 flex justify-center md:mt-28">
           <CtaLink href="/contact" size="lg" className="text-white">
-            Have something in mind? Let&apos;s talk
+            Something in mind? Let&apos;s talk
           </CtaLink>
         </div>
       </section>

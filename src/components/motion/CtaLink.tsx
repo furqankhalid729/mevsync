@@ -22,7 +22,7 @@ export function CtaLink({ href, children, className, size = "sm", arrow = "→" 
       href={href}
       className={cn(
         "group inline-flex items-center gap-2 uppercase",
-        size === "lg" ? "text-body-lg p-[10px] font-bold" : "text-body-xs font-medium",
+        size === "lg" ? "text-body-md sm:text-body-lg p-[10px] font-bold" : "text-body-xs font-medium",
         className,
       )}
     >

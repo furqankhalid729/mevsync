@@ -35,7 +35,7 @@ export default async function FaqsPage() {
 
           <div className="mt-20 flex justify-center md:mt-28">
             <CtaLink href="/contact" size="lg">
-              Still have questions? Let&apos;s talk
+              Questions? Let&apos;s talk
             </CtaLink>
           </div>
         </div>
