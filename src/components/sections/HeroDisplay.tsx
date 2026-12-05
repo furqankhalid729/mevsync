@@ -28,7 +28,7 @@ export function HeroDisplay({ data, size = "xl" }: { data: DisplayText; size?: "
             <RevealText
               as="h1"
               variant="hero"
-              className={`text-display-xl w-full text-center ${size === "lg" ? "max-w-[900px] lg:text-[112px] lg:leading-[0.95]" : "max-w-[860px] lg:text-[164px] lg:leading-[136px]"} text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]`}
+              className={`text-display-xl w-full text-center ${size === "lg" ? "max-w-[900px] lg:text-[112px] lg:leading-[0.95]" : "max-w-[1120px] lg:text-[164px] lg:leading-[136px]"} text-balance text-black [text-shadow:-2px_0_rgba(255,40,90,0.32),2px_0_rgba(30,110,255,0.32)]`}
             >
               {data.title}
               <span className="text-accent-muted [text-shadow:none]">.</span>
