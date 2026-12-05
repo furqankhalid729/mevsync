@@ -92,15 +92,19 @@ export function toService(s: CrmService, i: number): Service {
   };
 }
 
-/** Everything the /services/[slug] template renders, built from one CRM service. */
-export function toServiceDetail(s: CrmService): ServiceDetail {
+/**
+ * Everything the /services/[slug] template renders, built from one CRM
+ * service. `fallbackGallery` fills the image rows when the service has no
+ * linked case studies yet.
+ */
+export function toServiceDetail(s: CrmService, index: number, fallbackGallery: Img[] = []): ServiceDetail {
   const related = s.relatedCaseStudies ?? [];
   const overview = readBlocks(s.overview);
   const headings = overview.filter((b) => b.heading).map((b) => b.text);
   const paragraphs = overview.filter((b) => !b.heading).map((b) => b.text);
   const covers = imgs(related.map((c) => c.coverImage), s.title);
-  const gallery = unique([...covers, ...imgs(related.flatMap((c) => c.gallery ?? []), s.title)]);
-  const hero = unique([...imgs([s.heroImage], s.title), ...covers]);
+  const relatedGallery = unique([...covers, ...imgs(related.flatMap((c) => c.gallery ?? []), s.title)]);
+  const hero = unique([...imgs([s.heroImage], s.title), ...covers]).slice(0, 4);
 
   const quote =
     related.find((c) => c.testimonial)?.testimonial ??
@@ -109,55 +113,33 @@ export function toServiceDetail(s: CrmService): ServiceDetail {
       return t ? { quote: t.quote, authorName: t.company, authorTitle: t.label, authorCompany: null } : null;
     })();
 
-  const steps = s.process ?? [];
+  // "Web Design & Development" -> "web design"; used in a few generated lines.
+  const short = s.title.split(/ &|,/)[0].toLowerCase();
+
   return {
     id: s.slug,
+    number: pad(s.order ?? index + 1),
     headline: (headings[0] ?? s.title).replace(/\.$/, ""),
-    kicker: s.title,
-    heroImages: hero.length ? hero : gallery.slice(0, 1),
-    approach: {
-      eyebrow: `Why ${s.title.split(/ &|,/)[0].toLowerCase()} matters`,
+    intro: s.shortDescription ?? "",
+    heroImages: hero.length ? hero : fallbackGallery.slice(0, 1),
+    overview: {
+      eyebrow: `Why ${short} matters`,
       title: (headings[1] ?? s.title).replace(/\.$/, ""),
-      body: paragraphs.join(" ") || (s.shortDescription ?? ""),
+      body: paragraphs.length ? paragraphs : [s.shortDescription ?? ""],
     },
-    chapters: [
-      {
-        eyebrow: "What we deliver",
-        title: "Services",
-        body: s.shortDescription ?? "",
-        image: hero[0] ?? gallery[0],
-        capabilities: (s.features ?? []).map((f) => f.title),
-      },
-      ...(steps.length
-        ? [
-            {
-              eyebrow: "How we work",
-              title: "Our process",
-              body: `Every ${s.title.split(/ &|,/)[0].toLowerCase()} project runs in ${steps.length} steps, with one team from the first workshop to handover.`,
-              image: gallery[1] ?? hero[0] ?? gallery[0],
-              capabilities: steps.map((p) => `${pad(p.step)} ${p.title}`),
-            },
-          ]
-        : []),
-    ].filter((c) => c.image),
-    summary: {
-      eyebrow: "Next step",
-      title: "Let's work together",
-      body: s.pricingNote ?? s.seo?.metaDescription ?? "",
-    },
+    features: (s.features ?? []).map((f) => ({ title: f.title, description: f.description ?? "" })),
+    process: (s.process ?? []).map((p) => ({ step: p.step, title: p.title, description: p.description ?? "" })),
     quote: quote
       ? { text: quote.quote, name: quote.authorName, role: quote.authorTitle ?? quote.authorCompany ?? "" }
       : null,
-    closing: s.seo?.metaDescription ?? s.shortDescription ?? "",
-    workCta: "See the work",
     workTitle: s.title,
-    workBody: `Selected ${s.title.toLowerCase()} projects from MEVSYNC.`,
+    workBody: `Selected ${short} projects, from the first workshop to launch.`,
     next: {
-      title: "The right partner at the right moment changes everything",
-      body: s.pricingNote ?? "Tell us about your next stage.",
-      cta: s.cta?.label ?? "Schedule a call",
+      title: "Let's work together",
+      body: s.pricingNote ?? s.seo?.metaDescription ?? "Tell us about your next stage.",
+      cta: { label: s.cta?.label ?? "Schedule a call", href: s.cta?.url ?? "/contact" },
     },
-    gallery,
+    gallery: relatedGallery.length >= 6 ? relatedGallery : unique([...relatedGallery, ...fallbackGallery]),
     faqs: (s.faqs ?? []).map((f) => ({ q: f.question, a: readBlocks(f.answer).map((b) => b.text) })),
   };
 }

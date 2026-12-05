@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ServiceDetailView } from "@/components/pages/ServiceDetailView";
-import { getService, getServices } from "@/lib/crm/queries";
-import { toService, toServiceDetail, toWorkCards } from "@/lib/crm/mappers";
+import { getCaseStudies, getService, getServices } from "@/lib/crm/queries";
+import { toImg, toService, toServiceDetail, toWorkCards } from "@/lib/crm/mappers";
+import type { Img } from "@/types/content";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ServiceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const all = await getServices();
+  const [all, caseStudies] = await Promise.all([getServices(), getCaseStudies()]);
   const index = all.findIndex((s) => s.slug === slug);
   if (index < 0) notFound();
 
@@ -37,10 +38,16 @@ export default async function ServiceDetailPage({ params }: Props) {
     .filter((s) => s.id !== slug)
     .map((s) => ({ service: s, href: `/services/${s.id}` }));
 
+  // Project images for the scrolling rows when this service has few linked projects.
+  const gallery = caseStudies
+    .flatMap((c) => [c.coverImage, ...(c.gallery ?? [])])
+    .map((m) => toImg(m))
+    .filter((i): i is Img => i !== null);
+
   return (
     <ServiceDetailView
       service={toService(crm, index)}
-      detail={toServiceDetail(crm)}
+      detail={toServiceDetail(crm, index, gallery)}
       work={toWorkCards(crm.relatedCaseStudies ?? [], 4)}
       others={others}
     />
