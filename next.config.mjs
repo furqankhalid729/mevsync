@@ -1,9 +1,14 @@
-import type { NextConfig } from "next";
+// Plain JavaScript on purpose: a .ts config has to be compiled by Next's
+// native SWC binary before the build can start, and hosts with an old glibc
+// (Hostinger shared Node hosting) can't load that binary.
 
-const nextConfig: NextConfig = {
-  /* config options here */
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // Self-contained server in .next/standalone: run it with `node server.js`,
+  // no build tools or compiler needed on the host.
+  output: "standalone",
   images: {
     remotePatterns: [
       { protocol: "https", hostname: "picsum.photos", pathname: "/**" },

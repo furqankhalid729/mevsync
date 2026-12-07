@@ -1,0 +1,45 @@
+# Builds the site on Ubuntu (modern glibc, so Next's native compiler and
+# Turbopack load) and publishes a ready-to-run zip for Hostinger, whose build
+# servers have a glibc too old for them. Download the zip from the run's
+# "Artifacts", upload its contents to the Node.js app, start with `node server.js`.
+#
+# Repository secrets needed (Settings → Secrets and variables → Actions):
+#   NEXT_PUBLIC_STRAPI_URL   e.g. https://crm.mevsync.com/
+#   STRAPI_API_TOKEN         the CRM's read-only token (pages read the CRM while building)
+
+name: Build for Hostinger
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build:standalone
+        env:
+          NEXT_PUBLIC_STRAPI_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_URL }}
+          STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}
+          NEXT_PUBLIC_SITE_NAME: MEVSYNC
+          NEXT_TELEMETRY_DISABLED: 1
+
+      - name: Zip the standalone app
+        run: cd .next/standalone && zip -qr ../../mevsync-web.zip .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mevsync-web
+          path: mevsync-web.zip
+          retention-days: 14
