@@ -28,7 +28,7 @@ jobs:
       - run: npm ci
 
       - name: Build
-        run: npm run build:standalone
+        run: npm run build
         env:
           NEXT_PUBLIC_STRAPI_URL: ${{ secrets.NEXT_PUBLIC_STRAPI_URL }}
           STRAPI_API_TOKEN: ${{ secrets.STRAPI_API_TOKEN }}

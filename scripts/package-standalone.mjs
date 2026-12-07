@@ -4,7 +4,7 @@
  * Next leaves public/ and .next/static out of the standalone folder, so they
  * are copied in here. Upload the folder's contents and run `node server.js`.
  *
- *   npm run build && node scripts/package-standalone.mjs
+ *   npm run build   (runs this script after `next build --webpack`)
  */
 import fs from "node:fs/promises";
 import path from "node:path";

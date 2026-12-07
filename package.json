@@ -4,11 +4,9 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start", 
-    "lint": "eslint",
-    "build:standalone": "next build && node scripts/package-standalone.mjs",
-    "start:standalone": "node .next/standalone/server.js"
+    "build": "next build --webpack && node scripts/package-standalone.mjs",
+    "start": "node .next/standalone/server.js",
+    "lint": "eslint"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
@@ -25,7 +23,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^20",
     "@types/qs": "^6.15.1",
     "@types/react": "^19",

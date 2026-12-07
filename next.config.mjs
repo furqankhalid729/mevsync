@@ -1,6 +1,8 @@
 // Plain JavaScript on purpose: a .ts config has to be compiled by Next's
 // native SWC binary before the build can start, and hosts with an old glibc
-// (Hostinger shared Node hosting) can't load that binary.
+// (Hostinger shared Node hosting) can't load that binary. For the same reason
+// `npm run build` uses Webpack: Turbopack has no WebAssembly fallback.
+// Tailwind runs through postcss.config.mjs.
 
 /** @type {import("next").NextConfig} */
 const nextConfig = {
@@ -15,14 +17,6 @@ const nextConfig = {
       // CRM uploads (Strapi media library).
       { protocol: "https", hostname: "crm.mevsync.com", pathname: "/uploads/**" },
     ],
-  },
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
   },
 };
 
