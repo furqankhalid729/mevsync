@@ -20,7 +20,10 @@ interface ListResponse<T> {
  * error, so a CRM outage hides a section instead of failing the page.
  */
 export async function crmList<T>(collection: string, query: Query = {}): Promise<T[]> {
-  if (!CRM_URL) return [];
+  if (!CRM_URL) {
+    console.warn(`[crm] ${collection}: NEXT_PUBLIC_STRAPI_URL is not set, so no CRM content is loaded.`);
+    return [];
+  }
   const qs = new URLSearchParams(Object.entries(query).map(([k, v]) => [k, String(v)]));
   const url = `${CRM_URL}/api/${collection}?${qs}`;
   try {

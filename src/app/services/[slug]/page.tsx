@@ -9,10 +9,28 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+// The seven MEVSYNC services, used only when the CRM can't be reached at
+// build time (Cache Components refuses an empty list and fails the build).
+const FALLBACK_SLUGS = [
+  "website-design",
+  "software-app-development",
+  "ai-automation",
+  "branding",
+  "digital-marketing",
+  "cloud-security",
+  "ecommerce",
+];
+
 // One page per service in the CRM; any other slug hits notFound() below.
 // (dynamicParams isn't allowed with cacheComponents.)
 export async function generateStaticParams() {
   const services = await getServices();
+  if (services.length === 0) {
+    console.warn(
+      "[services] CRM returned no services at build time: check NEXT_PUBLIC_STRAPI_URL and STRAPI_API_TOKEN. Using the default service list.",
+    );
+    return FALLBACK_SLUGS.map((slug) => ({ slug }));
+  }
   return services.map((s) => ({ slug: s.slug }));
 }
 
