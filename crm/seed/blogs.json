@@ -1,0 +1,1732 @@
+[
+  {
+    "title": "Headless Shopify: when the theme is no longer the store",
+    "slug": "headless-shopify-when-the-theme-stops",
+    "excerpt": "A theme is the right store until the selling model, the markets, or the page no longer fit inside it.",
+    "body": "## Stay on a theme while it still tells the truth\n\nIf the catalogue is a list of products, the checkout is the usual one, and the apps you trust cover shipping and email, a theme is the faster store. Rebuilding that from nothing spends the budget on problems Shopify has already solved.\n\nThe design can still be specific. A theme is a starting point. The product page, the filters, and the way an option changes the price should feel like the business.\n\n## Leave the theme when the sale is the exception\n\nA box builder, a price that depends on a combination, a question that has to be answered before checkout, or a layout that has to change by market: these are the reasons the storefront moves into code.\n\nThe customer gets that flow. The team does not lose the admin. Custom behaviour stays in the repository so a Tuesday price change does not require a developer.\n\nThe split\n\n2\n\nplaces, not two stores: Shopify for the catalogue and orders, code for the behaviour a theme cannot survive.\n\nSource : MEVSYNC, from delivery notes\n\nHeadless fails when it also takes everyday edits away from the merchandiser.\n\n## Do not launch the new front until an order has passed\n\nMigrate the catalogue and the pages that already sell. Point the new front at the same products. Then place a real order and watch it land in the tool that fulfils it.\n\nLooking finished is not the cutover. The old theme stays available until that order, the payment, and the tax line are boring.\n\n## Key ideas\n\nKeep products, prices, and orders where the team already edits them.\n\nMove the storefront when the selling model does not fit a theme.\n\nThe customer should still see one shop.\n\nA normal product edit should not need a release.\n\n## Wondering if the theme is the limit?\n\nBring the one flow a theme cannot do. We will say whether the storefront should leave the theme, and what should stay in Shopify admin.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-10-20T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-shop.jpg",
+      "alt": "Headless Shopify: when the theme is no longer the store"
+    },
+    "coverImageAlt": "Headless Shopify: when the theme is no longer the store",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "website-design",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "Headless Shopify: when the theme is no longer the store | MEVSYNC",
+      "metaDescription": "A theme is the right store until the selling model, the markets, or the page no longer fit inside it."
+    }
+  },
+  {
+    "title": "What a headless Shopify migration should move",
+    "slug": "what-a-headless-migration-moves",
+    "excerpt": "Move the catalogue, the pages that sell, and the way an order leaves. Leave the rest until those three work.",
+    "body": "## The catalogue, not the archaeology\n\nProducts people buy, the variants that change the price, and the collections the navigation uses are the catalogue. Draft products, empty collections, and a decade of unused tags are not.\n\nDecide who edits a price the week after launch. If the answer is a developer, the migration was shaped around the build instead of the shop.\n\n## The pages that already earn their place\n\nKeep the URLs that search and ads already send people to, or redirect them on purpose. A new front that orphans the pages that rank will spend the next quarter recovering traffic you already had.\n\nRewrite a page when the offer changed. Do not rewrite it only because the template changed.\n\nIn the first release\n\n3\n\nthings that have to work: the catalogue, the pages that sell, and an order that reaches the team.\n\nSource : MEVSYNC, from delivery notes\n\nEverything else can follow the first real week of trade.\n\n## The order has to leave\n\nDelivery, collection, tax, and the system that fulfils the order are part of the migration plan. A beautiful product page that emails a shared inbox nobody owns is not finished.\n\nPlace one order with a real payment method in a test that matches production. Read the tax line. Then switch the old shop off.\n\n## Key ideas\n\nMove products, the pages that sell, and the order path first.\n\nRedirect the URLs people already find.\n\nCheck a payment before the old shop is switched off.\n\nLeave blogs, unused apps, and edge collections for a later pass.\n\n## Planning a move off the current theme?\n\nBring the catalogue and the awkward part of checkout. We will mark what moves in the first release and what can wait.\n\nContact us →",
+    "readingTime": 9,
+    "publishedDate": "2026-10-11T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "What a headless Shopify migration should move"
+    },
+    "coverImageAlt": "What a headless Shopify migration should move",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "What a headless Shopify migration should move | MEVSYNC",
+      "metaDescription": "Move the catalogue, the pages that sell, and the way an order leaves. Leave the rest until those three work."
+    }
+  },
+  {
+    "title": "Shopify Plus when one shop is no longer the business",
+    "slug": "shopify-plus-when-one-shop-is-not-enough",
+    "excerpt": "Plus earns its place when you have more than one market, more than one brand, or a checkout you have to change.",
+    "body": "## More than one market\n\nA second country brings currency, tax, language, and stock. Doing that with a converted price on the same checkout hides the real differences until a customer or a customs form finds them.\n\nPlus is useful when those markets should still be operated by one team, with permissions that do not give everyone the keys to every shop.\n\n## A checkout you have to change\n\nSome businesses need a step in checkout that a standard shop will not allow: a field, a rule, a wholesale path. That is a concrete reason. A wish for a different button colour is not.\n\nIf the change is really a different selling model, a custom storefront in front of Shopify may still be the smaller risk. Plus is not the only door out of a theme.\n\nA reason to move\n\n1\n\nconstraint you can name: another market, another brand, or a checkout rule a standard shop cannot hold.\n\nSource : MEVSYNC, from delivery notes\n\nWithout that constraint, the same catalogue on a better theme is the smaller project.\n\n## The team has to keep up\n\nA larger shop fails in ordinary ways: a script nobody owns, a staff account that can refund anything, a launch that only one person can run.\n\nThe upgrade should include who can publish, who can refund, and how a theme or app change is tried before it meets a customer.\n\n## Key ideas\n\nPlus fits multiple markets, brands, or a checkout you must change.\n\nIt does not fix a product page that fails to explain the product.\n\nStaff still need one place to edit a normal product.\n\nLaunch scripts and permissions matter more as the shop gets larger.\n\n## Deciding whether Plus is the next step?\n\nTell us how many shops, currencies, and checkouts you are already holding together. We will say whether Plus is the fix, or whether the selling model needs a custom front.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-10-02T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "Shopify Plus when one shop is no longer the business"
+    },
+    "coverImageAlt": "Shopify Plus when one shop is no longer the business",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "digital-marketing",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Shopify Plus when one shop is no longer the business | MEVSYNC",
+      "metaDescription": "Plus earns its place when you have more than one market, more than one brand, or a checkout you have to change."
+    }
+  },
+  {
+    "title": "The Shopify app you write because a public app cannot",
+    "slug": "the-shopify-app-you-have-to-write",
+    "excerpt": "A public app is right until it fights the way the order is built. That fight is the brief for a custom app.",
+    "body": "## Buy the common job\n\nReviews, basic email, a standard shipping rule, and tax for a straightforward catalogue are solved problems. Paying for them is cheaper than owning the code.\n\nThe test is whether your merchandiser can explain the setup. If they can, leave it alone.\n\n## Write the rule that is yours\n\nA bundle whose price is not a sum, a product that cannot be sold until a person approves it, an order that has to split across two warehouses with your own logic: those are poor fits for a general app.\n\nThe app should do that one job and write the result back to Shopify, so the rest of the shop still behaves like a shop.\n\nBefore you install another app\n\n1\n\nowner of the order. If two apps both change price, tax, or fulfilment, name which one wins.\n\nSource : MEVSYNC, from delivery notes\n\nCustom work is justified when that conflict is the business, not when the settings screen is annoying.\n\n## Keep it small enough to operate\n\nA custom app with its own login, its own product database, and its own idea of an order will drift from Shopify within a month.\n\nScope it as the exception. Products and everyday content stay in the admin the team already opens.\n\n## Key ideas\n\nBuy the app when the job is common.\n\nWrite the app when the rule is the product.\n\nOne owner for the order is better than three apps editing it.\n\nThe custom piece stays in your repository.\n\n## Hitting the edge of a public app?\n\nDescribe the rule the apps keep getting wrong. We will say whether to configure, replace, or write the piece that should be yours.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-09-24T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "The Shopify app you write because a public app cannot"
+    },
+    "coverImageAlt": "The Shopify app you write because a public app cannot",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "The Shopify app you write because a public app cannot | MEVSYNC",
+      "metaDescription": "A public app is right until it fights the way the order is built. That fight is the brief for a custom app."
+    }
+  },
+  {
+    "title": "Multi-store and multi-currency without three checkouts",
+    "slug": "multi-store-and-multi-currency",
+    "excerpt": "Another market is not another theme with a converted price. Currency, tax, and stock have to be decided once.",
+    "body": "## Price is the visible part\n\nCustomers compare the number on the product page with the number on their card statement. Rounding, duties, and a surprise at checkout are where international baskets die.\n\nShow the currency the customer will be charged, and do it before the last step.\n\n## Stock and tax are the operational part\n\nA product that is in stock in one warehouse and not another should not sell as if the warehouses were the same room. Tax registration is a fact about the business, not a theme setting to guess.\n\nThe order that lands with the team should say which market it came from, in the tool they already use.\n\nPer market\n\n4\n\ndecisions: currency, tax, where it ships from, and which pages are actually translated.\n\nSource : MEVSYNC, from delivery notes\n\nA currency toggle without the other three creates orders you cannot fulfil cleanly.\n\n## Do not clone the whole shop by habit\n\nA second store is justified when the catalogue, the brand, or the legal entity is actually different. It is an expensive habit when only the language changed.\n\nStart with the pages that sell and the checkout rules. A full translated replica can wait until those orders are routine.\n\n## Key ideas\n\nDecide tax and stock per market, not just the currency symbol.\n\nOne catalogue can feed more than one storefront.\n\nThe team should see which market an order came from without a spreadsheet.\n\nTranslate the pages that sell before you translate the whole site.\n\n## Adding a market to a store that already sells?\n\nList the currencies and the places you ship. We will separate what the checkout must show from what can stay a single catalogue.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-09-15T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-software.jpg",
+      "alt": "Multi-store and multi-currency without three checkouts"
+    },
+    "coverImageAlt": "Multi-store and multi-currency without three checkouts",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "cloud-security",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "Multi-store and multi-currency without three checkouts | MEVSYNC",
+      "metaDescription": "Another market is not another theme with a converted price. Currency, tax, and stock have to be decided once."
+    }
+  },
+  {
+    "title": "Personalisation a merchandiser can still edit",
+    "slug": "personalisation-a-merchandiser-can-edit",
+    "excerpt": "A recommendation that only a developer can change is a campaign you will be afraid to turn off.",
+    "body": "## Rules before models\n\nRelated products, a collection you already merchandised, and 'people who bought this also looked at that' are enough for most shops. They can be explained.\n\nA model that rearranges the whole catalogue on day one will be blamed for every quiet week, and nobody will know whether it deserved it.\n\n## The merchandiser stays in the loop\n\nSomeone who buys the stock should be able to pin, hide, or reorder what the page suggests. Otherwise the suggestion fights the range you actually have.\n\nWrite the override into the same admin as the product. A second tool for 'the algorithm' will not be opened.\n\nWho can change it\n\n1\n\nperson on the trading team who can turn a recommendation off without a release.\n\nSource : MEVSYNC, from delivery notes\n\nIf that person does not exist, the feature is not ready for a campaign.\n\n## Judge it by the product, not the widget\n\nThe useful report is which suggested product was opened and whether it was bought. A view of the carousel is not a result.\n\nIf the suggestion adds noise to the product page, remove it. The product page is still doing the selling.\n\n## Key ideas\n\nStart with rules a merchandiser can name.\n\nPut the result on the product page, not in a popup that hides it.\n\nA model can suggest. A person should be able to override.\n\nMeasure the products that were clicked, not the existence of the widget.\n\n## Want recommendations the team can control?\n\nTell us what a shopper should see, and who changes it on a Monday. We will keep the rule somewhere that person can edit.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-09-06T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-ai.jpg",
+      "alt": "Personalisation a merchandiser can still edit"
+    },
+    "coverImageAlt": "Personalisation a merchandiser can still edit",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "ai-automation",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "Personalisation a merchandiser can still edit | MEVSYNC",
+      "metaDescription": "A recommendation that only a developer can change is a campaign you will be afraid to turn off."
+    }
+  },
+  {
+    "title": "What has to be true before a store sells in another country",
+    "slug": "before-a-store-sells-abroad",
+    "excerpt": "Language, tax, delivery, and who answers the customer. A translated theme is not an international store.",
+    "body": "## Can you fulfil it\n\nIf the carrier, the warehouse, or the law means you cannot deliver, the store should say so. Taking the payment and apologising later is more expensive than a clear boundary.\n\nDuties the customer did not expect are a support ticket you will pay for in time and in reviews.\n\n## Who answers\n\nA market without a person, or a clear inbox, for delivery questions is a shop that goes quiet at the worst moment. Name the owner before the ads start.\n\nThe order email, the tracking note, and the returns line should match the language of the page that took the money.\n\nBefore the campaign\n\n4\n\npromises: delivery, tax, a person who replies, and a page in the buyer's language.\n\nSource : MEVSYNC, from delivery notes\n\nA store that only translates the homepage will still fail at checkout.\n\n## Then the language\n\nTranslate the product, the policy, and the checkout messages a buyer hesitates on. A perfect homepage over an English checkout reads as unfinished, because it is.\n\nKeep one catalogue if the products are the same. Do not fork the shop just to hold a translation.\n\n## Key ideas\n\nConfirm you can deliver, or say that you cannot.\n\nTax and duties are visible before payment.\n\nSomeone owns the customer question in that market.\n\nTranslate the pages that sell, and the emails that follow an order.\n\n## Opening a second country from a store that works at home?\n\nName the country and how an order would leave today. We will list what the page, the checkout, and the team have to change.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-08-28T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-cloud.jpg",
+      "alt": "What has to be true before a store sells in another country"
+    },
+    "coverImageAlt": "What has to be true before a store sells in another country",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "website-design",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "What has to be true before a store sells in another country | MEVSYNC",
+      "metaDescription": "Language, tax, delivery, and who answers the customer. A translated theme is not an international store."
+    }
+  },
+  {
+    "title": "The order has to reach the system beside Shopify",
+    "slug": "the-order-beside-shopify",
+    "excerpt": "Finance, the warehouse, and the CRM only help if the order arrives there without someone retyping it.",
+    "body": "## Name the system that acts on the order\n\nIf the warehouse picks from one tool, that tool gets the order. If finance invoices from another, that one gets the money lines. A CRM gets the customer when someone will actually use the record.\n\nSending the order to three places that nobody checks is not integration. It is three more inboxes.\n\n## Map the fields that change the work\n\nSKU, quantity, ship-to, and the tax total usually matter. A marketing note and a colour label sometimes do. Copying every metafield because it was available creates a mapping nobody can explain.\n\nWrite down what happens when a product in the shop is missing in the other system. That case will happen in week one.\n\nThe first connection\n\n1\n\nsystem that must receive the order. Add the next system after that path is dull.\n\nSource : MEVSYNC, from delivery notes\n\nConnecting everything in the first week is how a simple order becomes a project.\n\n## Make a failed order obvious\n\nA connector that fails quietly is worse than a person copying orders, because the team thinks it worked. The failure needs a name, a place, and someone who looks.\n\nRetry the safe cases. Stop and show the ones that would double-charge, double-ship, or invent a product.\n\n## Key ideas\n\nSend the order to the system that fulfils or invoices it.\n\nMap the few fields that change what the team does.\n\nFailures should be visible, not silent.\n\nThe shop remains the place products are edited.\n\n## Still copying orders out of the shop?\n\nName the system that should receive the order. We will map the fields that matter and leave the rest out of the first connection.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-08-19T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-web.jpg",
+      "alt": "The order has to reach the system beside Shopify"
+    },
+    "coverImageAlt": "The order has to reach the system beside Shopify",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "software-app-development",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "The order has to reach the system beside Shopify | MEVSYNC",
+      "metaDescription": "Finance, the warehouse, and the CRM only help if the order arrives there without someone retyping it."
+    }
+  },
+  {
+    "title": "VAT and the invoice a Gulf checkout has to produce",
+    "slug": "vat-on-a-gulf-checkout",
+    "excerpt": "The rate, the tax invoice, and the record you can show later are part of the store, not a spreadsheet after the fact.",
+    "body": "## Show the treatment before payment\n\nA customer in a taxed market should not discover the rate as a surprise after they have committed. The product page or the cart has to be honest about it.\n\nWhich rate applies is a decision for the business and its advisers. The store's job is to apply the decision you have already made, consistently.\n\n## Keep the invoice with the order\n\nThe fields you are required to keep should travel with the order into the tool that issues the invoice. Rebuilding them from a CSV on Sunday means the shop and the books are two stories.\n\nTest one order end to end: what the customer saw, what was captured, and what finance can produce from it.\n\nOn the order\n\n2\n\nrecords that have to match: what the customer was charged, and the invoice the business keeps.\n\nSource : MEVSYNC, from delivery notes\n\nIf those two are produced by different people from different exports, they will diverge.\n\n## Do not hide it in an app you cannot explain\n\nA tax app is fine when someone on the team can say what it does and what it will not do. An app nobody can describe is a risk with a monthly fee.\n\nWhen the rule is specific to how you sell, put that rule where you can see it, and leave the common case to the platform.\n\n## Key ideas\n\nThe price the customer sees should already know the tax treatment.\n\nThe order should carry the invoice details you have to keep.\n\nA later spreadsheet is a reconciliation, not the system.\n\nRegistration and rates are facts the business confirms. The store should not invent them.\n\n## Need the checkout to agree with the invoice?\n\nTell us where you are registered and how you invoice today. We will put the rate and the record on the order, not in a later export.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-08-10T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/color.jpg",
+      "alt": "VAT and the invoice a Gulf checkout has to produce"
+    },
+    "coverImageAlt": "VAT and the invoice a Gulf checkout has to produce",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "VAT and the invoice a Gulf checkout has to produce | MEVSYNC",
+      "metaDescription": "The rate, the tax invoice, and the record you can show later are part of the store, not a spreadsheet after the fact."
+    }
+  },
+  {
+    "title": "What a CRM assembled in a weekend costs by the third year",
+    "slug": "crm-by-the-third-year",
+    "excerpt": "The first month looks free. The third year is engineering time, missing records, and a team that no longer trusts the system.",
+    "body": "## The first year flatters the decision\n\nThe fields match the way you sell today. The licence line is zero. Everyone who built it is still in the room. This is the only stretch where the comparison looks obvious.\n\nIt works for a handful of users and a simple pipeline. That is a real success. It is not evidence about the third year.\n\n## The second year collects the exceptions\n\nSomeone needs an approval. Someone else needs a report. An integration arrives, then another. None of them is large. Together they pull an engineer off the product you sell.\n\nThe cracks become visible to customers: a lead nobody replied to, a status that lied, a migration that dropped a note. Trust in the record is the thing you were trying to save money on.\n\nBy year three\n\n1\n\nperson who can still ship a fix. If that number is zero, the free CRM has become the expensive one.\n\nSource : MEVSYNC, from delivery notes\n\nThe licence was never the whole cost. Maintenance, trust, and access are.\n\n## The third year is access and memory\n\nCustomer records are not a sandbox. A build that grew without a review, a log, or a second person who can deploy is a risk you are now staffed to carry.\n\nThe honest comparison is a system with an owner, a release path, and a handover, against a pile of screens that only their author can change. The second one stops being free the moment that author is busy.\n\n## Key ideas\n\nYear one feels cheap because nothing has broken in front of a customer yet.\n\nYear two turns a product engineer into an unpaid CRM maintainer.\n\nCustomer data and access are the high-risk end of a quick build.\n\nA system you can hand over is the cheaper one by year three.\n\n## Comparing a homegrown CRM with a proper build?\n\nBring the tool you have now. We will look at who can change it, what it loses, and what a version the team can keep would include.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-08-01T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-brand.jpg",
+      "alt": "What a CRM assembled in a weekend costs by the third year"
+    },
+    "coverImageAlt": "What a CRM assembled in a weekend costs by the third year",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ai-automation",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "What a CRM assembled in a weekend costs by the third year | MEVSYNC",
+      "metaDescription": "The first month looks free. The third year is engineering time, missing records, and a team that no longer trusts the system."
+    }
+  },
+  {
+    "title": "Why a CRM goes quiet after go-live",
+    "slug": "why-a-crm-goes-quiet",
+    "excerpt": "The launch demo worked. The Monday after, the fields did not match the way the team sells, so they went back to the sheet.",
+    "body": "## The fields did not match the sale\n\nStages named after a template, required fields nobody uses in the call, and a form that takes longer than the follow-up email: the team will route around all of it.\n\nSit with one real opportunity and write the screen from that. The stages should be the words they already use.\n\n## Two systems means no system\n\nThe moment the sheet is 'just for this week', the CRM is a copy. Copies decay. People stop trusting both.\n\nPick the record that wins. Import what is still true. Retire the other one on a date, not as an intention.\n\nA quiet CRM\n\n1\n\nscreen the team avoids. Fix that path before you add reports on top of empty data.\n\nSource : MEVSYNC, from delivery notes\n\nReports on a system people have abandoned describe the abandonment, not the pipeline.\n\n## Go-live is a week of ordinary use\n\nWatch the team use it on a normal Monday, not in the training session. The questions they ask are the missing fields and the extra ones.\n\nChange those before you declare success. A launch announcement over a tool people have already dodged is how the project is remembered.\n\n## Key ideas\n\nThe record should follow the conversation, not a generic pipeline.\n\nRequired fields that do not help the next person will be skipped.\n\nOne place has to be the truth, or both will be wrong.\n\nGo-live is the second week of real use, not the demo.\n\n## Is the team back on the spreadsheet?\n\nTell us which fields they still fill in elsewhere. We will rebuild the screen around that path instead of adding another dashboard.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-07-23T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-shop.jpg",
+      "alt": "Why a CRM goes quiet after go-live"
+    },
+    "coverImageAlt": "Why a CRM goes quiet after go-live",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ai-automation",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Why a CRM goes quiet after go-live | MEVSYNC",
+      "metaDescription": "The launch demo worked. The Monday after, the fields did not match the way the team sells, so they went back to the sheet."
+    }
+  },
+  {
+    "title": "An internal team or a partner: where the time actually goes",
+    "slug": "in-house-or-a-partner",
+    "excerpt": "The return is not who looks cheaper in month one. It is who can still ship a change in month eighteen.",
+    "body": "## What an internal team is best at\n\nThey know which exception is real and which is a habit. They will live with the screen. That judgment should not be outsourced.\n\nThey are a poor fit for a first build when the same three people are also running the operation the software is meant to help.\n\n## What a partner is for\n\nA partner should shorten the list of problems you would otherwise solve twice: auth, the release, the admin, the integration you have not done before.\n\nThey should not become the only people who can deploy. If they are, you have hired a bottleneck with an invoice.\n\nWhoever builds it\n\n0\n\nsystems you should have to ask permission to access. The accounts are yours from the start.\n\nSource : MEVSYNC, from delivery notes\n\nIn-house or partner, ownership is not a line you negotiate at the end.\n\n## Write the exit while you are writing the start\n\nRepository, hosting, and admin in your name. A page that says how to ship and how to remove access. That is the same requirement of an internal team and of a partner.\n\nStaying on for the next feature is a choice you make because the work is good, not because you cannot operate what shipped.\n\n## Key ideas\n\nKeep product judgment with the people who sell and operate.\n\nBorrow experience for the parts you would otherwise discover slowly.\n\nThe repository, the accounts, and the release stay in your name either way.\n\nA partner who cannot be removed is not a partner. They are a dependency.\n\n## Choosing who should build the next system?\n\nTell us what you already have in house. We will say what a partner should own, and what your team should never give away.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-07-14T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "An internal team or a partner: where the time actually goes"
+    },
+    "coverImageAlt": "An internal team or a partner: where the time actually goes",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "An internal team or a partner: where the time actually goes | MEVSYNC",
+      "metaDescription": "The return is not who looks cheaper in month one. It is who can still ship a change in month eighteen."
+    }
+  },
+  {
+    "title": "How to choose the team that will live with the system",
+    "slug": "choosing-the-team-for-the-system",
+    "excerpt": "Ask who owns the repository, who can deploy, and what happens when the person who built it leaves.",
+    "body": "## Ownership before taste\n\nA beautiful demo in their tenant is not your system. The repository and the accounts should be created in your name, and they should be able to say that without a caveat.\n\nIf the answer is 'we will transfer it later', later is when the leverage is gone.\n\n## A release you can point at\n\nSomeone who was not in the kickoff should be able to read how a fix ships and how it is undone. Ask to see that page from a previous project, with the secrets removed.\n\nA team that has never written it down is planning for you to call them for every change.\n\nAsk for these\n\n3\n\nanswers before you sign: where the code lives, who can deploy, and how access is removed.\n\nSource : MEVSYNC, from delivery notes\n\nPlatform slides do not answer any of the three.\n\n## The list they will not build\n\nA serious scope includes what waits. Reports, extra roles, and a second market are normal later items. A proposal that says yes to all of them has not chosen.\n\nYou want the first release small enough to use, and a team that will defend that line with you.\n\n## Key ideas\n\nAsk who owns the repository and the cloud account.\n\nAsk for the release path in one page.\n\nAsk what the first version will not include.\n\nA team that cannot name the out-of-scope list has not scoped the work.\n\n## About to hire a team for a system you will depend on?\n\nAsk us the same questions. The repository, the accounts, and the release notes are part of the work, not a favour at the end.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-07-05T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "How to choose the team that will live with the system"
+    },
+    "coverImageAlt": "How to choose the team that will live with the system",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "How to choose the team that will live with the system | MEVSYNC",
+      "metaDescription": "Ask who owns the repository, who can deploy, and what happens when the person who built it leaves."
+    }
+  },
+  {
+    "title": "Repairing a CRM the team stopped opening",
+    "slug": "repairing-a-crm",
+    "excerpt": "Start from the one record the team still needs today. A new dashboard on dirty data is a second system they will also avoid.",
+    "body": "## Find the fact they still need\n\nAsk what they look up before a call. That lookup is the product. If it lives in a sheet, the CRM's version of it is what you repair.\n\nIgnore the modules nobody has opened. They can wait until the one lookup is faster in the CRM than in the sheet.\n\n## Clean that record, not the whole database\n\nDuplicates, empty owners, and stages that mean three different things will poison any new screen. Fix them for the records in play. Archive the rest.\n\nDo not automate a follow-up on top of a record the team does not believe. You will automate the doubt.\n\nRepair this first\n\n1\n\nrecord the team must trust: the customer, the deal, or the status. Not all three in the first month.\n\nSource : MEVSYNC, from delivery notes\n\nA rescue that tries to fix the whole org chart of fields will stall the way the original launch did.\n\n## Then close the side door\n\nThe sheet has to stop being updated, or the repair will be undone by Friday. Name the date and the person who will say no to the old file.\n\nAfter a quiet week in which the CRM was the only place the status changed, you have a system again. Reports can start there.\n\n## Key ideas\n\nFind the record the team still needs this week.\n\nStop adding fields until that record is believed.\n\nRetire the parallel sheet on a date.\n\nA new chart on old data will not bring them back.\n\n## Trying to rescue a CRM people avoid?\n\nBring the screen and the sheet they actually use. We will pick the one path worth repairing first.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-06-26T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Repairing a CRM the team stopped opening"
+    },
+    "coverImageAlt": "Repairing a CRM the team stopped opening",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ai-automation",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Repairing a CRM the team stopped opening | MEVSYNC",
+      "metaDescription": "Start from the one record the team still needs today. A new dashboard on dirty data is a second system they will also avoid."
+    }
+  },
+  {
+    "title": "Clean the records before you automate them",
+    "slug": "clean-records-before-automation",
+    "excerpt": "An automation on bad data does the wrong thing faster, and it writes the mistake back into the system.",
+    "body": "## Name the field that triggers the action\n\nA status, a date, or a missing reply. If two people would disagree about whether that field is true, the automation is early.\n\nFix the disagreement in the data and in the screen. Then let the workflow read it.\n\n## Duplicates become duplicate actions\n\nTwo records for one customer means two emails, two tasks, or a merge that loses the note you needed. Deduplicate the set you are about to automate, not the entire history of the company.\n\nGive the record one owner. An automation that assigns 'the team' assigns no one.\n\nBefore the workflow\n\n1\n\ndefinition of a record that is safe to act on: owner, status, and the field the message depends on.\n\nSource : MEVSYNC, from delivery notes\n\nIf that definition is not written down, the automation will invent one.\n\n## Write down what it changed\n\nWhen a message leaves or a stage moves, the record should say the automation did it. Otherwise the team will not trust the next one, and they will be right.\n\nAnything the rule is unsure about waits for a person, with the context attached. Speed is not worth a confident mistake.\n\n## Key ideas\n\nClean the fields the automation will read.\n\nOne owner per record that is allowed to trigger a message.\n\nLog what the automation changed.\n\nHand back anything uncertain instead of guessing.\n\n## About to automate a messy pipeline?\n\nShow us the record as it is. We will separate what must be cleaned from what a workflow can safely do.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-06-17T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-software.jpg",
+      "alt": "Clean the records before you automate them"
+    },
+    "coverImageAlt": "Clean the records before you automate them",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Clean the records before you automate them | MEVSYNC",
+      "metaDescription": "An automation on bad data does the wrong thing faster, and it writes the mistake back into the system."
+    }
+  },
+  {
+    "title": "A CRM the team will open because it matches the sale",
+    "slug": "a-crm-the-team-will-open",
+    "excerpt": "If updating the record is a second job after the real conversation, the record will be empty. Build the screen around the conversation.",
+    "body": "## Start from the conversation\n\nListen to how a salesperson explains a deal to a colleague. The nouns in that explanation are the fields. The template's nouns can wait.\n\nA stage should mean one thing. If 'qualified' means three things, split it or delete it.\n\n## Make the update cheaper than the memory\n\nIf writing the note takes longer than remembering it, the note will not exist. The screen after a call should be short enough to finish before the next meeting.\n\nPrefill what the inbox or the form already knows. Asking a person to retype a lead they just received is how the lead stays in the inbox.\n\nOn the record\n\n3\n\nfacts that earn the update: who they are, what they asked, and what happens next.\n\nSource : MEVSYNC, from delivery notes\n\nIf those three are hard to see, more fields will not make the CRM more loved.\n\n## One record for whoever replies\n\nSupport, sales, and the founder should not keep three versions of the same customer. The person who replies needs the promise that was already made.\n\nThat is the CRM. Reports come after the record is real, not before.\n\n## Key ideas\n\nDesign from one real sale, not from a template pipeline.\n\nThe next person should see the promise that was made.\n\nKeep the required fields to what the next step needs.\n\nThe same record should be visible to whoever replies.\n\n## Need a CRM shaped around how you sell?\n\nWalk us through one real sale. We will turn that path into the screen, and leave the generic stages out.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-06-08T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-ai.jpg",
+      "alt": "A CRM the team will open because it matches the sale"
+    },
+    "coverImageAlt": "A CRM the team will open because it matches the sale",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "A CRM the team will open because it matches the sale | MEVSYNC",
+      "metaDescription": "If updating the record is a second job after the real conversation, the record will be empty. Build the screen around the conversation."
+    }
+  },
+  {
+    "title": "What a custom mobile app has to include",
+    "slug": "what-a-mobile-app-has-to-include",
+    "excerpt": "Accounts, the one job the user came to finish, a way to ship a fix, and a backend the staff dashboard shares.",
+    "body": "## The job, not the menu\n\nWrite the sentence a user would say: I open this to book, to check, to submit, to approve. If you need three sentences, you have three apps.\n\nThe first screens are that sentence. Settings, profiles, and a news tab can wait until someone has finished the job ten times.\n\n## One backend\n\nThe dashboard the team lives in and the app the customer holds should change the same record. A status that differs between them will be explained in a chat, which means the chat is the system.\n\nChoose native or a shared codebase from the constraint you have. That choice does not excuse a second database.\n\nVersion one\n\n1\n\njob the user can complete. The rest of the menu is a later release.\n\nSource : MEVSYNC, from delivery notes\n\nAn app that tries to be the whole company on day one ships late and half-used.\n\n## A way to ship the next fix\n\nStore listings, signing, and who can publish are part of the build. A binary only one laptop can produce is not a product you own.\n\nThe repository and the store accounts are the client's. A release note says how the next person ships.\n\n## Key ideas\n\nOne job a person can finish without a tutorial.\n\nThe staff view and the app read the same data.\n\nStore accounts and a release path are part of version one.\n\nExtra tabs wait until that job is in use.\n\n## Scoping a first mobile app?\n\nName the job the user opens the app to finish. We will keep the first version to that job and the backend it shares with the team.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-05-30T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-cloud.jpg",
+      "alt": "What a custom mobile app has to include"
+    },
+    "coverImageAlt": "What a custom mobile app has to include",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "What a custom mobile app has to include | MEVSYNC",
+      "metaDescription": "Accounts, the one job the user came to finish, a way to ship a fix, and a backend the staff dashboard shares."
+    }
+  },
+  {
+    "title": "Signs the packaged app is now the limit",
+    "slug": "when-the-packaged-app-is-the-limit",
+    "excerpt": "The workaround is weekly, the export is manual, and the feature you need is on a roadmap you do not control.",
+    "body": "## The weekly ritual\n\nSomeone downloads a file, fixes a column, and uploads it somewhere else. If that person is on holiday, the job waits. That is the moment to look at the tool.\n\nIf the ritual is monthly and still understandable, the package may still be cheaper than a build.\n\n## A roadmap you do not control\n\nThe feature you need might arrive. It might arrive in a shape that does not match the exception your customers actually have. Betting a year of operations on that is a choice, and it should be a conscious one.\n\nAsk for an export and an API before you are angry. The time to confirm you can leave is while you are still happy enough to stay.\n\nThe signal\n\n1\n\nworkaround that happens every week. That repetition is the scope. A feature wish-list is not.\n\nSource : MEVSYNC, from delivery notes\n\nTeams leave tools too late, and they also rebuild tools that only needed a connection.\n\n## Replace the constraint\n\nOften the package is fine as the record, and the pain is a screen or a rule. Build that piece. Keep the subscription for the rest.\n\nA full rewrite because one workflow is awkward is how a six-week problem becomes a six-month one.\n\n## Key ideas\n\nA weekly export is a brief, not a habit to staff.\n\nReplace the piece that hurts, not the whole stack, when the rest still fits.\n\nYour data should be exportable before you argue about the next tool.\n\nA custom screen in front of a system you keep is often enough.\n\n## Outgrowing the tool you subscribed to?\n\nDescribe the weekly workaround. We will say whether to configure, integrate, or replace the piece that no longer fits.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-05-21T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-web.jpg",
+      "alt": "Signs the packaged app is now the limit"
+    },
+    "coverImageAlt": "Signs the packaged app is now the limit",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Signs the packaged app is now the limit | MEVSYNC",
+      "metaDescription": "The workaround is weekly, the export is manual, and the feature you need is on a roadmap you do not control."
+    }
+  },
+  {
+    "title": "AI inside a mobile app, with a person for the uncertain case",
+    "slug": "ai-inside-the-mobile-app",
+    "excerpt": "Draft, sort, and suggest on the phone. Do not let the model change a payment, a booking, or a customer record on its own.",
+    "body": "## Help the tap they already make\n\nFilling a note, choosing a category, reading a photo of a document: these are taps the user already struggles with. A model there saves time they can feel.\n\nA chat that answers anything, sitting beside the real buttons, will be tried once and forgotten.\n\n## The user sees the suggestion\n\nPut the draft in the field. Let them send it. If they cannot tell what will happen next, the feature is not ready.\n\nLog what was accepted and what was rewritten. That is how you learn whether the model is helping.\n\nOn the phone\n\n0\n\npayments or bookings the model should complete alone in the first version.\n\nSource : MEVSYNC, from delivery notes\n\nA suggestion the user accepts is a feature. A silent commit is an incident.\n\n## The commit stays human\n\nA payment, a cancellation, a message to a customer, and a change to who has access wait for a person. The phone makes it easy to tap past a warning. Do not design for that.\n\nWrite the result into the same backend as the rest of the app, so the desk sees what the phone did.\n\n## Key ideas\n\nUse the model on a draft, a sort, or a summary.\n\nShow the suggestion before anything is sent.\n\nPayments, bookings, and records are confirmed by a person.\n\nThe result writes back to the system the team already opens.\n\n## Putting a model inside an app?\n\nTell us the tap that should get help, and the tap that must stay with a person. We will keep those two apart.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-05-12T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/color.jpg",
+      "alt": "AI inside a mobile app, with a person for the uncertain case"
+    },
+    "coverImageAlt": "AI inside a mobile app, with a person for the uncertain case",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "AI inside a mobile app, with a person for the uncertain case | MEVSYNC",
+      "metaDescription": "Draft, sort, and suggest on the phone. Do not let the model change a payment, a booking, or a customer record on its own."
+    }
+  },
+  {
+    "title": "Agile as a release you can repeat",
+    "slug": "agile-as-a-release-you-can-repeat",
+    "excerpt": "The ceremony is optional. A build the team can ship every week, with a rollback, is the part that matters.",
+    "body": "## Ship something that can be touched\n\nThe week ends when a person outside the build can try the change. A branch that only the author has run is not the end of the week.\n\nIf the change is too big for that, it was too big for the week. Split it before you start, not on Friday.\n\n## Keep the path boring\n\nDeploy, look, and roll back. Write it once. The mobile build and the web admin should not depend on two different rituals and one person's laptop.\n\nAccess to that path is named. When someone leaves, the path still runs.\n\nA useful week\n\n1\n\nchange a real user can touch, shipped on a path someone else can repeat.\n\nSource : MEVSYNC, from delivery notes\n\nA week of tickets with nothing in a user's hands is a status report, not a release.\n\n## Meetings serve the release\n\nA short look at what shipped and what is blocked is enough. A calendar full of ceremonies with no release is how a team feels busy and stays still.\n\nThe client should be able to see the thing, not a slide about the thing.\n\n## Key ideas\n\nA release you can undo is the practice.\n\nScope the week to something a user can touch.\n\nCeremonies that do not change the build can go.\n\nThe same path should work for the app and the web admin.\n\n## Want a cadence the team can keep?\n\nWe will set the release around a path someone other than the author can run, and keep the meetings to what that path needs.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-05-03T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-brand.jpg",
+      "alt": "Agile as a release you can repeat"
+    },
+    "coverImageAlt": "Agile as a release you can repeat",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Agile as a release you can repeat | MEVSYNC",
+      "metaDescription": "The ceremony is optional. A build the team can ship every week, with a rollback, is the part that matters."
+    }
+  },
+  {
+    "title": "From the first screen to a store listing",
+    "slug": "from-the-first-screen-to-the-store",
+    "excerpt": "The first version is the job a real user can finish. Store accounts, review notes, and the release path are part of that version.",
+    "body": "## Accounts before the last week\n\nCompany accounts, agreements, and who is allowed to publish take longer than a build when you leave them until the end. Open them while the first screen is still in progress.\n\nThe studio is a user on those accounts. It is not the owner.\n\n## Plan for the review\n\nReviewers ask about login, payments, and what the app does. A build that only works on one person's data will be sent back. Have a path a stranger can complete.\n\nThe fix for that rejection should be shippable the same week. That is another reason the release path exists.\n\nBefore you call it shipped\n\n2\n\nthings outside the screen: an account you own, and a build a second person can upload.\n\nSource : MEVSYNC, from delivery notes\n\nA TestFlight link on a founder's phone is a demo. A listing is a release.\n\n## One store or two\n\nShip the store your users are on. A second store is a second review and a second set of edge cases. Do it when those users are real, not for symmetry.\n\nA shared codebase helps when both are required. It does not remove the need to try both.\n\n## Key ideas\n\nOpen the store accounts in the company's name at the start.\n\nThe first build is the job, plus the listing.\n\nLeave room for the rejection and the fix.\n\nBoth stores only if both stores are actually required.\n\n## Taking a first app to the stores?\n\nWe will include the accounts, the review, and the release in the same scope as the first screen.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-04-24T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-shop.jpg",
+      "alt": "From the first screen to a store listing"
+    },
+    "coverImageAlt": "From the first screen to a store listing",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "From the first screen to a store listing | MEVSYNC",
+      "metaDescription": "The first version is the job a real user can finish. Store accounts, review notes, and the release path are part of that version."
+    }
+  },
+  {
+    "title": "An app that still finishes the job on a weak connection",
+    "slug": "an-app-on-a-weak-connection",
+    "excerpt": "If the work happens in a warehouse, a shop floor, or a car, the screen has to survive a dropped network.",
+    "body": "## What must finish without a signal\n\nA count, a photo, a signature, a status. Pick the step that, if lost, creates a phone call. That step is saved on the device and sent when it can be.\n\nEverything else can show a clear failure. Pretending the network is there is how data goes missing.\n\n## Show the queue\n\nThe person holding the phone should see what has not been sent. A silent queue is a surprise for the office later.\n\nConflicts, two people updating the same job, need a rule written down before the first argument.\n\nTest it here\n\n1\n\nplace that is not the office. If the job fails there, the app is not done.\n\nSource : MEVSYNC, from delivery notes\n\nWifi in a meeting room hides the only condition that matters.\n\n## Do not store what you cannot explain\n\nA cache of customer records on a shared device is a risk. Keep the offline set to what that shift needs, and wipe it when the shift ends if the device is shared.\n\nPayments still need a connection you trust. Do not invent an offline charge you cannot reconcile.\n\n## Key ideas\n\nName the place: warehouse, counter, car, site.\n\nThe critical step should not vanish with the signal.\n\nSync should be visible when it fails.\n\nDo not cache secrets or payments you cannot reconcile.\n\n## Building for people who are not at a desk?\n\nTell us where the phone will be used. We will decide what must work offline and what can wait for a signal.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-04-15T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "An app that still finishes the job on a weak connection"
+    },
+    "coverImageAlt": "An app that still finishes the job on a weak connection",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "An app that still finishes the job on a weak connection | MEVSYNC",
+      "metaDescription": "If the work happens in a warehouse, a shop floor, or a car, the screen has to survive a dropped network."
+    }
+  },
+  {
+    "title": "Gamification that earns the next open",
+    "slug": "gamification-that-earns-the-next-open",
+    "excerpt": "A badge on a task nobody wanted is decoration. A loop that shortens the real job is the version worth building.",
+    "body": "## Name the repeat\n\nA completed check, a returned customer, a lesson finished. If you cannot name it, a badge will be stuck on whatever is easiest to count.\n\nThe easiest thing to count is often the least useful. Counting logins trains logins.\n\n## Progress on the work\n\nShow how far the real job has gone. A separate game beside the job asks people to play instead of finish.\n\nStreaks that punish a holiday will be turned off, or they will create fake activity the day before the break.\n\nThe loop\n\n1\n\naction you want again tomorrow. The points exist only to make that action clearer.\n\nSource : MEVSYNC, from delivery notes\n\nA leaderboard on the wrong action will train the wrong behaviour, quickly.\n\n## Look at the next open\n\nThe number that matters is whether they came back to do the thing, not how many badges exist. If the badges climb and the job does not, remove the badges.\n\nKeep the tone like the rest of the product. A playful layer on a serious tool can make the serious part feel unserious.\n\n## Key ideas\n\nReward the action the business actually needs.\n\nShow progress on the job, not a separate game.\n\nA streak that punishes a missed day will be abandoned.\n\nMeasure the next open, not the badge count.\n\n## Thinking about points, streaks, or badges?\n\nTell us the action you want repeated. We will design the feedback around that action, and leave the scoreboard out if it does not help.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2026-04-06T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "Gamification that earns the next open"
+    },
+    "coverImageAlt": "Gamification that earns the next open",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "Gamification that earns the next open | MEVSYNC",
+      "metaDescription": "A badge on a task nobody wanted is decoration. A loop that shortens the real job is the version worth building."
+    }
+  },
+  {
+    "title": "A fintech app: the rules are the product",
+    "slug": "a-fintech-app-the-rules-are-the-product",
+    "excerpt": "Identity, consent, and the record of what happened are not a phase after the interface. They are the app.",
+    "body": "## Identity is not a later sprint\n\nHow you know who is holding the phone, and what they are allowed to do, decides the rest of the screens. Leaving it until the flow 'feels right' means redrawing the flow.\n\nCollect what you need and no more. A form that asks for everything will be abandoned, and a form that asks for too little will be a problem you cannot patch quietly.\n\n## The record is the product\n\nA balance, a transfer, a decision: someone will ask what happened. The answer should be in the system, with a time and an actor, not in a chat log.\n\nCorrections are new records, not silent edits. Silent edits are how trust ends.\n\nBefore the interface\n\n3\n\nrules: who the person is, what they agreed, and what moved. The screen expresses them.\n\nSource : MEVSYNC, from delivery notes\n\nA beautiful flow that cannot answer those three will not survive the first real customer, or the first question from a partner.\n\n## Automation stays in bounds\n\nA model can summarise, classify, or draft a message for review. It should not approve, pay, or change a limit on its own.\n\nThe same rule you would give a new teammate is the rule you give the software. If you would not let a new hire do it unsupervised, do not let the workflow do it either.\n\n## Key ideas\n\nIdentity and consent are in the first release.\n\nEvery movement has a record a person can trace.\n\nThe model may draft. It may not move money.\n\nAccess is named, logged, and removable.\n\n## Building a product that moves money or holds identity?\n\nWe will start from the record you must keep and the step a person must confirm, then design the screen around that.\n\nContact us →",
+    "readingTime": 9,
+    "publishedDate": "2026-03-28T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "A fintech app: the rules are the product"
+    },
+    "coverImageAlt": "A fintech app: the rules are the product",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Mobile"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "A fintech app: the rules are the product | MEVSYNC",
+      "metaDescription": "Identity, consent, and the record of what happened are not a phase after the interface. They are the app."
+    }
+  },
+  {
+    "title": "The second year is the real cost of custom software",
+    "slug": "the-second-year-of-custom-software",
+    "excerpt": "Year one is the path you launched. Year two is the requests, the person maintaining it, and whether anyone else can ship a fix.",
+    "body": "## Year one is the path\n\nShip the job. Resist the modules that sound like a platform. A used path teaches you what year two should be.\n\nIf nobody outside the project has used it, you do not yet know the cost. You know the estimate.\n\n## Year two is the pile of small requests\n\nEach request is reasonable. Together they are a product. Decide which ones are the product and which are favours, or the engineer becomes the backlog.\n\nThis is also when security, access, and the awkward integration show up, because real data is finally in the system.\n\nPlan both\n\n2\n\nyears: the launch, and the year of real use. A quote that stops at go-live is incomplete.\n\nSource : MEVSYNC, from delivery notes\n\nThe second year is where abandoned builds and durable ones separate.\n\n## Someone else has to be able to ship\n\nThe author will be on leave, or on the next idea. The release note, the accounts, and a second person who has shipped once are the difference between a product and a favour.\n\nStaying on is healthy when it is the next feature. It is a failure when it is the only way a fix can leave.\n\n## Key ideas\n\nYear one ships a path someone can finish.\n\nYear two is requests, fixes, and ownership.\n\nWrite the release down while the author is still around.\n\nA maintainer who is also your only product engineer is a warning.\n\n## Planning a build you will still be running next year?\n\nWe will scope the first path and the way a second person keeps it running, so year two is a choice rather than a surprise.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-03-19T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-software.jpg",
+      "alt": "The second year is the real cost of custom software"
+    },
+    "coverImageAlt": "The second year is the real cost of custom software",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "The second year is the real cost of custom software | MEVSYNC",
+      "metaDescription": "Year one is the path you launched. Year two is the requests, the person maintaining it, and whether anyone else can ship a fix."
+    }
+  },
+  {
+    "title": "Software that can take the next market",
+    "slug": "software-for-the-next-market",
+    "excerpt": "A second country is tax, language, and who operates it. It is not a flag in the footer.",
+    "body": "## What actually changes\n\nPrices, tax, addresses, and the words on the buttons that take money. Those are the screens to do properly. A settings page can wait.\n\nIf the legal entity changes, the invoice and the terms change. That is not a content task.\n\n## Who operates it\n\nA market without a person who can answer a customer will be served by the original team at the worst hour. Name the owner, the hours, and the language they reply in.\n\nTheir tools should show the market on the record, so a reply is not a guess.\n\nA second market\n\n4\n\nchecks: language, money, who replies, and where the data lives.\n\nSource : MEVSYNC, from delivery notes\n\nShipping the same screens in another language skips three of the four.\n\n## Where the data sits\n\nSome customers, and some sectors, care which country holds the record. Decide that with the people who carry the obligation, then build to it.\n\nDo not copy the database into a second region 'just in case' and then forget which one is true.\n\n## Key ideas\n\nTax, currency, and support are the market.\n\nTranslate the paths people use, not every screen on day one.\n\nKnow where the data is allowed to sit.\n\nOne codebase can serve two markets if the rules are explicit.\n\n## Taking a product into another country?\n\nName the country and who will run it. We will separate the translation from the rules that actually change.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-03-10T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-ai.jpg",
+      "alt": "Software that can take the next market"
+    },
+    "coverImageAlt": "Software that can take the next market",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Fintech"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ecommerce",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Software that can take the next market | MEVSYNC",
+      "metaDescription": "A second country is tax, language, and who operates it. It is not a flag in the footer."
+    }
+  },
+  {
+    "title": "Efficiency is the step you removed",
+    "slug": "efficiency-is-the-step-you-removed",
+    "excerpt": "A new dashboard that adds a status meeting has not made the operation faster. Name the step that should disappear.",
+    "body": "## Write the steps as they are\n\nWho touches the work, in order, including the chat message and the export. The unofficial steps are usually the expensive ones.\n\nAgree which one should die. If nobody will let a step die, you are buying a record of the current process, not a change.\n\n## Build only what that removal needs\n\nThe screen, the connection, or the default that lets the step go. Extra modules are how the removal gets postponed.\n\nPut the new path in front of the people who did the old step, and watch whether they still do it.\n\nThe result\n\n1\n\nstep removed from the week. If you cannot name it, the project has not made the work faster.\n\nSource : MEVSYNC, from delivery notes\n\nNew software can add work while reporting that it saved some.\n\n## The meeting is the test\n\nIf the weekly meeting existed to reconcile two lists, and the meeting remains, the lists are still two. Cancel it only when the record is trusted.\n\nKeep the meeting if it decides something. Do not keep it to read out a dashboard.\n\n## Key ideas\n\nName the step that should go away.\n\nA dashboard is not proof the step went away.\n\nAutomate after the step is understood.\n\nIf the meeting is still there, the tool has not replaced it.\n\n## Trying to make an operation faster?\n\nWalk the current steps with us. We will mark the one that should disappear, and build only what that requires.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-03-01T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-cloud.jpg",
+      "alt": "Efficiency is the step you removed"
+    },
+    "coverImageAlt": "Efficiency is the step you removed",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ai-automation",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Efficiency is the step you removed | MEVSYNC",
+      "metaDescription": "A new dashboard that adds a status meeting has not made the operation faster. Name the step that should disappear."
+    }
+  },
+  {
+    "title": "A database before a shared ledger",
+    "slug": "a-database-before-a-ledger",
+    "excerpt": "Most products need a record with an owner and a log. A shared ledger is for the case where no single party should be able to rewrite history.",
+    "body": "## The ordinary record\n\nOrders, accounts, stock, and messages need an owner, a backup, and a history of changes. That is a database. It is well understood, and someone can fix a mistake on purpose.\n\nAn audit log answers 'who changed this'. Most arguments that sound like they need a ledger are this question.\n\n## When nobody should be able to rewrite it\n\nIf several organisations must share a history and none of them should be able to edit the past alone, a shared ledger is a candidate. The cost is complexity, and a support model that is harder to explain.\n\nWrite that constraint down before you choose the technology. A preference for the word is not the constraint.\n\nThe question\n\n1\n\nparty who is allowed to fix a mistake. If that party is you, a database is the tool.\n\nSource : MEVSYNC, from delivery notes\n\nA chain does not remove the need for support, refunds, or a person who can explain a charge.\n\n## Support still exists\n\nCustomers lose access, payments are wrong, and the law asks you to correct data. A design that cannot do those things will be worked around, usually badly.\n\nStart with the record you can operate. Add a shared history only for the slice that truly needs it.\n\n## Key ideas\n\nA database with an audit log covers most products.\n\nA shared ledger fits when no single party may rewrite history.\n\nDo not put customer payments on an experiment.\n\nThe operator still needs a way to support a human being.\n\n## Being asked for a ledger?\n\nTell us who is allowed to correct a mistake. If the answer is you, we will build a record with a log. If the answer is nobody alone, then we can talk about a shared ledger.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-02-20T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-web.jpg",
+      "alt": "A database before a shared ledger"
+    },
+    "coverImageAlt": "A database before a shared ledger",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "A database before a shared ledger | MEVSYNC",
+      "metaDescription": "Most products need a record with an owner and a log. A shared ledger is for the case where no single party should be able to rewrite history."
+    }
+  },
+  {
+    "title": "Interface problems a template cannot hold",
+    "slug": "interface-problems-a-template-cannot-hold",
+    "excerpt": "A builder, a long form, or a tool with too many states will not survive a theme. Those screens are the product.",
+    "body": "## Pages that read\n\nA service page, a story, a product with a few options: a template, carefully used, is enough. Spend the design time on the words and the next step.\n\nForcing those pages into a custom application adds a release to every sentence the team wants to change.\n\n## Screens that decide\n\nA configurator, an application, a quote, a tool with modes: the user needs to see what they have chosen and what remains. A stack of theme sections will hide that.\n\nDesign the states, including the empty one and the error. Those are where templates invent a layout you did not intend.\n\nDesign this\n\n1\n\nscreen where people hesitate. The rest of the site can stay simpler than you fear.\n\nSource : MEVSYNC, from delivery notes\n\nTeams redesign every page when one flow is the actual problem.\n\n## Keep one product\n\nThe hard screen and the marketing pages should share type, colour, and the way a button behaves. Otherwise the tool feels bolted on, because it was.\n\nThe team edits the pages. You release the screen. That split is the point.\n\n## Key ideas\n\nRead-only pages can live in a template.\n\nBranching flows and builders belong in a designed screen.\n\nState should be visible: what is chosen, what is left.\n\nThe simple pages and the hard screen should still feel like one product.\n\n## Have a flow a template keeps breaking?\n\nShow us the step where people get lost. We will design that screen properly and leave the simple pages in the CMS.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-02-11T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/color.jpg",
+      "alt": "Interface problems a template cannot hold"
+    },
+    "coverImageAlt": "Interface problems a template cannot hold",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Headless"
+    ],
+    "relatedServices": [
+      "website-design",
+      "software-app-development",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Interface problems a template cannot hold | MEVSYNC",
+      "metaDescription": "A builder, a long form, or a tool with too many states will not survive a theme. Those screens are the product."
+    }
+  },
+  {
+    "title": "Mistakes that lose the enquiry on a small-business site",
+    "slug": "mistakes-that-lose-the-enquiry",
+    "excerpt": "A vague offer, a slow page, a form that asks for too much, and a title that does not match the ad.",
+    "body": "## A vague first screen\n\n'Welcome to our website' and a list of everything you have ever done asks the visitor to do the editing. Name the buyer and the offer.\n\nIf you serve two audiences, this page is for one of them. The other can have its own URL.\n\n## A form that feels like an application\n\nName, a way to reply, and the question. Company size, budget dropdowns, and a paragraph about their goals can wait until a person is in the conversation.\n\nThe form has to reach someone. A successful message into an unwatched inbox is a lost enquiry with a thank-you page.\n\nUsual culprits\n\n4\n\nplaces an enquiry dies: a vague offer, a slow load, a long form, and a page that does not match the ad.\n\nSource : MEVSYNC, from delivery notes\n\nFix those before you buy more traffic.\n\n## The ad and the speed\n\nIf the ad says a price, a place, or a deadline, the page continues that sentence. A homepage that starts the company story again is a different conversation.\n\nA slow page on a phone is a closed door. Fix it before you argue about the photography.\n\n## Key ideas\n\nSay who it is for in the first screen.\n\nMatch the ad and the page.\n\nAsk for less on the form.\n\nSpeed and the title are part of the same job.\n\n## Getting visits and not enquiries?\n\nSend the page and the ad that points at it. We will look for the step where a willing visitor gives up.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-02-02T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-brand.jpg",
+      "alt": "Mistakes that lose the enquiry on a small-business site"
+    },
+    "coverImageAlt": "Mistakes that lose the enquiry on a small-business site",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "website-design",
+      "digital-marketing",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "Mistakes that lose the enquiry on a small-business site | MEVSYNC",
+      "metaDescription": "A vague offer, a slow page, a form that asks for too much, and a title that does not match the ad."
+    }
+  },
+  {
+    "title": "Questions to ask before you hire a web team",
+    "slug": "questions-before-you-hire-a-web-team",
+    "excerpt": "Who owns the repository, what you can edit, how a fix ships, and what the first release will not include.",
+    "body": "## Ownership\n\nWhere does the code live, and whose name is on the hosting and the domain? Later is the wrong time to find out it is theirs.\n\nA transfer promised at the end is a negotiation you have already lost leverage on.\n\n## What you can change\n\nPrices, hours, a new project, a blog post: someone on your side should be able to do these without a ticket. Layout and the parts that must stay fast can remain in code.\n\nIf every sentence is a release, the site will go stale, or you will stop asking.\n\nBefore you sign\n\n4\n\nquestions: who owns it, what you edit, how a fix ships, and what is out of scope.\n\nSource : MEVSYNC, from delivery notes\n\nA reel does not answer them. Ask anyway.\n\n## The first release, and the rest\n\nAsk what will be live, and what will not. A team that includes everything has not planned your launch. They have planned a long project.\n\nAsk how a broken page is fixed on a Saturday. The answer should name a person and a path, not a mood.\n\n## Key ideas\n\nThe repository and the host are in your name.\n\nYou can edit the words and the products.\n\nA fix has a written path.\n\nThe proposal names what it will not build.\n\n## Hiring a team for the site?\n\nAsk us who owns the code, what you edit, and what the first release leaves out. Those answers are the engagement.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-01-24T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-shop.jpg",
+      "alt": "Questions to ask before you hire a web team"
+    },
+    "coverImageAlt": "Questions to ask before you hire a web team",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Headless"
+    ],
+    "relatedServices": [
+      "website-design",
+      "cloud-security",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "Questions to ask before you hire a web team | MEVSYNC",
+      "metaDescription": "Who owns the repository, what you can edit, how a fix ships, and what the first release will not include."
+    }
+  },
+  {
+    "title": "What a website costs, and what changes the number",
+    "slug": "what-a-website-costs",
+    "excerpt": "The number moves with the pages that sell, the languages, the store, and how unusual the enquiry is. A page count is not a price.",
+    "body": "## The page that decides\n\nA brochure of services is one kind of work. A configurator, a booking, or a page that has to answer a regulated question is another. Price the second one properly and the first one will look smaller, which it is.\n\nCutting the hard page to save money often means the site cannot do the thing you hired someone for.\n\n## Language, commerce, and accounts\n\nA second language is translation plus layout plus the emails. A store is a catalogue, tax, and fulfilment. Accounts are a product. Each is a different project sharing a visual system.\n\nBundling them into 'a website' is how the number surprises you in month two.\n\nWhat moves the number\n\n4\n\nthings: the hard page, another language, a store or accounts, and who edits it afterwards.\n\nSource : MEVSYNC, from delivery notes\n\nA quote that ignores those four is a guess with a currency symbol.\n\n## The cost after launch\n\nIf every edit is billed as a project, the running cost is the price. A CMS or Shopify for the things that change is part of making the number make sense.\n\nHosting, the domain, and a way to ship a fix belong in the same conversation. They are not extras.\n\n## Key ideas\n\nThe hard page sets the price, not the page count.\n\nLanguages, a store, and accounts each change the build.\n\nEditing after launch should be in the number.\n\nA cheap site you cannot change is not the cheap option.\n\n## Trying to understand a number?\n\nTell us the page that has to do the hard work. We will price that, and keep the other pages honest.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-01-15T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "What a website costs, and what changes the number"
+    },
+    "coverImageAlt": "What a website costs, and what changes the number",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Shopify"
+    ],
+    "relatedServices": [
+      "website-design",
+      "ecommerce",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "What a website costs, and what changes the number | MEVSYNC",
+      "metaDescription": "The number moves with the pages that sell, the languages, the store, and how unusual the enquiry is. A page count is not a price."
+    }
+  },
+  {
+    "title": "A custom web app: the path, the admin, and the handover",
+    "slug": "a-custom-web-app-and-the-handover",
+    "excerpt": "The useful version is a job someone can finish, an admin the team can run, and a release note that is not trapped in one person.",
+    "body": "## The path\n\nPick the job and build until a person who was not in the meetings can finish it with realistic data. Their hesitation is the spec you missed.\n\nEmpty states, bad input, and a lost connection are part of the path. Happy-path demos hide them.\n\n## The admin\n\nSomeone will need to correct a name, resend a notice, or turn a user off. If that requires a developer and a deploy, the app is not operable.\n\nKeep the admin short. A second product for staff, with its own idea of the truth, will drift.\n\nDone means\n\n3\n\nproofs: a user finishes the job, an admin fixes a record, a second person ships.\n\nSource : MEVSYNC, from delivery notes\n\nA walkthrough on a call is not any of the three.\n\n## The note\n\nHow to ship, how to undo, how to remove a person. One page. Written while it is true, and tried by someone who did not write it.\n\nThen the engagement can end, or continue, as a choice.\n\n## Key ideas\n\nA user outside the project completes the job.\n\nAn admin can fix a mistake without a developer.\n\nThe release has been run by a second person.\n\nAccounts sit in the client's name throughout.\n\n## Commissioning a web app?\n\nWe will include the admin and the release note in the same scope as the user's path, so the handover is not a scramble.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-01-06T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "A custom web app: the path, the admin, and the handover"
+    },
+    "coverImageAlt": "A custom web app: the path, the admin, and the handover",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "A custom web app: the path, the admin, and the handover | MEVSYNC",
+      "metaDescription": "The useful version is a job someone can finish, an admin the team can run, and a release note that is not trapped in one person."
+    }
+  },
+  {
+    "title": "Generative AI where it changes a workflow",
+    "slug": "generative-ai-where-it-changes-the-work",
+    "excerpt": "Use it on the draft, the sort, and the summary the team already repeats. Measure what was finished and what was handed back.",
+    "body": "## The repeated text\n\nReplies, descriptions, notes from a call, a first pass over a document. If a new teammate could be shown an example and copy the shape, a model can draft it.\n\nIf every case is a judgment, the model will produce confident averages. Leave those to people.\n\n## Inside the tool\n\nThe draft should appear where the person was going to write, with a way to accept or change it. Asking them to copy from another tab means they will not.\n\nStart with a proven model and your own examples. A private model is a later cost, justified by data or volume.\n\nA useful pilot\n\n2\n\nnumbers: items finished, and items handed back to a person.\n\nSource : MEVSYNC, from delivery notes\n\nIf you only celebrate the first number, you will hide the second.\n\n## The two counts\n\nAfter a fortnight, look at what was sent with little editing and what was thrown back. A high hand-back rate means the task was drawn too wide.\n\nName the person who reads the hand-backs. An unnamed reviewer is a reviewer who does not exist.\n\n## Key ideas\n\nDraft, sort, or summarise work you already do.\n\nLand the result in the current tool.\n\nCount finished work and hand-backs.\n\nDo not start with a private model.\n\n## Looking for a place AI would actually help?\n\nPoint at the text the team rewrites every day. We will put a draft there, and a person on the cases that matter.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-12-18T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Generative AI where it changes a workflow"
+    },
+    "coverImageAlt": "Generative AI where it changes a workflow",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Generative AI where it changes a workflow | MEVSYNC",
+      "metaDescription": "Use it on the draft, the sort, and the summary the team already repeats. Measure what was finished and what was handed back."
+    }
+  },
+  {
+    "title": "How to choose an AI build",
+    "slug": "choosing-an-ai-build",
+    "excerpt": "Name the task, the documents, the tool the result must land in, and the person who reviews the exceptions. A model name is not a scope.",
+    "body": "## The task in one sentence\n\nInput, output, how often. 'Sort these enquiries into the queues we already have' is a task. 'Become AI-first' is a mood.\n\nIf the sentence needs a platform diagram, it is several tasks. Pick the first.\n\n## Source and destination\n\nWhich documents, which inbox, which record. The system should read from a place you control and write to a place the team already opens.\n\nA new portal for the AI is a second product. Decline it unless the work truly has nowhere else to live.\n\nA complete brief\n\n4\n\nlines: the task, the source, the destination, and the person who reviews exceptions.\n\nSource : MEVSYNC, from delivery notes\n\nProposals that skip a line are selling a demo.\n\n## The refusal list\n\nWhat it must not send, pay, delete, or decide. Write it next to the task. Teams discover this list after an incident when it was not written before.\n\nThe reviewer is a name. A role called 'the team' will not check the queue.\n\n## Key ideas\n\nThe task is the scope. The model is a choice inside it.\n\nName the documents and the destination.\n\nName the reviewer.\n\nWrite down what the system is not allowed to do.\n\n## Comparing AI proposals?\n\nBring the task you want gone from someone's week. We will say what a first build includes, and what it must refuse to do.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-12-09T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-software.jpg",
+      "alt": "How to choose an AI build"
+    },
+    "coverImageAlt": "How to choose an AI build",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "How to choose an AI build | MEVSYNC",
+      "metaDescription": "Name the task, the documents, the tool the result must land in, and the person who reviews the exceptions. A model name is not a scope."
+    }
+  },
+  {
+    "title": "Where AI sits in a transformation, and where it does not",
+    "slug": "where-ai-sits-in-a-transformation",
+    "excerpt": "AI on a process you have not named will automate the confusion. Fix the path, then put the model on the repeated step.",
+    "body": "## Agree the path\n\nWho does what, and what 'done' is. If two departments disagree, a model will pick a blend of both and please neither.\n\nWrite the path in the language of the work. A target operating model that staff cannot retell is not agreed.\n\n## Then the repeated step\n\nA summary, a sort, a draft of the note they always write. That is where a model earns a place. A decision the business has been avoiding is not a step to automate.\n\nKeep a person on the cases that are new. The path should say so.\n\nOrder of work\n\n1\n\npath agreed before a model is allowed to act on it.\n\nSource : MEVSYNC, from delivery notes\n\nThe model is a step in the programme, not the programme.\n\n## The outside has to change too\n\nAn internal transformation that leaves the old website, the old form, and the old email in place has not reached the customer. Include that page in the same sequence.\n\nAI on the inside and confusion on the website is the usual unfinished version.\n\n## Key ideas\n\nName the path before the model.\n\nPut AI on a repeated, low-regret step.\n\nDo not use it to skip a decision the business has not made.\n\nThe customer-facing page is part of the change, not a later skin.\n\n## Adding AI to a wider change?\n\nWe will find the repeated step that is ready, and leave the model off the parts you have not agreed yet.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-11-30T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-ai.jpg",
+      "alt": "Where AI sits in a transformation, and where it does not"
+    },
+    "coverImageAlt": "Where AI sits in a transformation, and where it does not",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Where AI sits in a transformation, and where it does not | MEVSYNC",
+      "metaDescription": "AI on a process you have not named will automate the confusion. Fix the path, then put the model on the repeated step."
+    }
+  },
+  {
+    "title": "What the model may send to a customer",
+    "slug": "what-the-model-may-send",
+    "excerpt": "A draft for a person to send is a different product from a message that leaves on its own. Decide that before the pilot.",
+    "body": "## Two products\n\nA box of suggested text that a person edits is one product. A bot that replies and closes the ticket is another. Price them, staff them, and risk them differently.\n\nMost teams want the second and are only ready for the first. Start there.\n\n## What can leave\n\nA status that is already true in the system, a link to a page you control, an acknowledgement that a person will follow. Even these should be texts you have approved, not free prose.\n\nAnything that promises a date, a price, or a remedy waits.\n\nMay leave alone\n\n0\n\nmessages about money, identity, or a complaint in the first release.\n\nSource : MEVSYNC, from delivery notes\n\nThose wait, even if the draft is good. The cost of a wrong one is not the retype you saved.\n\n## A person is still the brand\n\nTell the customer when they are reading a drafted reply and how to reach a person. Hiding that is how a small error becomes a story.\n\nKeep the log. When something wrong leaves, you need to know whether a person sent it or a rule did.\n\n## Key ideas\n\nDrafts can be wide. Sends should be narrow.\n\nA person sends anything about money, identity, or a complaint.\n\nThe customer should not be surprised that a person exists.\n\nLog what left, and who allowed it.\n\n## Deciding what an assistant is allowed to say?\n\nWe will split drafts from sends, and name the messages that must wait for a person.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2025-11-21T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-cloud.jpg",
+      "alt": "What the model may send to a customer"
+    },
+    "coverImageAlt": "What the model may send to a customer",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "What the model may send to a customer | MEVSYNC",
+      "metaDescription": "A draft for a person to send is a different product from a message that leaves on its own. Decide that before the pilot."
+    }
+  },
+  {
+    "title": "The risk in the tools you install",
+    "slug": "the-risk-in-the-tools-you-install",
+    "excerpt": "A plugin, a package, or an app with a token can reach more than the feature you turned on. Know what each one can touch.",
+    "body": "## Make the list\n\nShopify apps, site plugins, packages in the build, and the SaaS tools with a key in your admin. Write the name and what it is allowed to see.\n\nIf nobody can say what an entry does, it does not earn its access. Remove it or find out, this week.\n\n## Shrink the permission\n\nA tool that sends email does not need to export every customer. A tool that shows reviews does not need staff admin. Ask for the smaller scope even if the default is wide.\n\nKeys live in a store for secrets, not in a chat or a repository.\n\nStart here\n\n1\n\nlist of tools that hold a token or run in the build. If the list does not exist, that is the first afternoon.\n\nSource : MEVSYNC, from delivery notes\n\nYou cannot reduce access you have not named.\n\n## Watch the build\n\nA package you did not add on purpose can arrive through a package you did. Pin versions, and notice when the lockfile changes.\n\nThe same habit covers scripts in the theme. If it runs on the storefront, it is yours to explain.\n\n## Key ideas\n\nKnow which tools hold a key.\n\nGive each one the smallest access that still works.\n\nRemove the ones nobody can explain.\n\nA build dependency is a tool, not a detail.\n\n## Unsure what your plugins can reach?\n\nWe will list the apps and packages that hold a token, and remove the access that the feature does not need.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2025-11-12T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-web.jpg",
+      "alt": "The risk in the tools you install"
+    },
+    "coverImageAlt": "The risk in the tools you install",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "ecommerce",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "The risk in the tools you install | MEVSYNC",
+      "metaDescription": "A plugin, a package, or an app with a token can reach more than the feature you turned on. Know what each one can touch."
+    }
+  },
+  {
+    "title": "The failures to rehearse before a launch",
+    "slug": "failures-to-rehearse",
+    "excerpt": "A restore, a rollback, and a removed login. If you have not done them once, the busy weekend is the rehearsal.",
+    "body": "## Restore\n\nTake a backup and bring it up somewhere that is not production. See the data you expected. Note the time.\n\nA backup job with a green tick has not proved you can recover. The restore proves it.\n\n## Roll back\n\nShip a harmless change and undo it by the written path. If the undo is 'call Sam', Sam is the plan, and Sam will be asleep.\n\nThe same path should work for the person who did not write it.\n\nRehearse\n\n3\n\nfailures: restore, rollback, and a removed login. Each one done before the launch, not described.\n\nSource : MEVSYNC, from delivery notes\n\nA document that has never been followed is a draft.\n\n## Remove a login\n\nCreate a user, give them the access a leaver would have, and take it away. Include the third-party tools, not only the main admin.\n\nDo this before you have a leaver. During a leaver is a poor time to discover a shared password.\n\n## Key ideas\n\nRestore a backup once.\n\nRoll back a release once.\n\nRemove a user's access once.\n\nWrite down how long each one took.\n\n## Heading into a launch?\n\nWe will rehearse the restore, the rollback, and removing a login, and leave the notes where the team can find them.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-11-03T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/color.jpg",
+      "alt": "The failures to rehearse before a launch"
+    },
+    "coverImageAlt": "The failures to rehearse before a launch",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "The failures to rehearse before a launch | MEVSYNC",
+      "metaDescription": "A restore, a rollback, and a removed login. If you have not done them once, the busy weekend is the rehearsal."
+    }
+  },
+  {
+    "title": "Access an AI tool should not have",
+    "slug": "access-an-ai-tool-should-not-have",
+    "excerpt": "An assistant that can read the inbox should not also be able to pay, delete, or change who has admin.",
+    "body": "## Read what the task needs\n\nThe folder, the inbox label, the record type. Not the entire drive because it was easier to click allow.\n\nIf the task cannot be done without broad access, the task is too wide. Narrow the task.\n\n## No action that spends or destroys\n\nPayments, refunds, deletes, and user admin stay outside the assistant. A prompt is not an approval.\n\nActions that email a customer or change a live record go through a person, or through a rule you have already written down and limited.\n\nNot this key\n\n0\n\nadmin or payment permissions on an assistant's connection.\n\nSource : MEVSYNC, from delivery notes\n\nIf the only key you have is an admin key, make a smaller one before you connect the tool.\n\n## A key you can kill\n\nThe connection has a name and an owner. You know where to revoke it on a bad day.\n\nReview it when the pilot ends. Pilots are how broad keys become permanent.\n\n## Key ideas\n\nGive the assistant the documents for the task, not the whole company.\n\nIt does not pay, delete, or change access.\n\nA person confirms actions that leave the building.\n\nThe connection is a named key you can revoke.\n\n## Connecting an assistant to the tools you run?\n\nWe will list what it can read and what it must not be able to change, and split the keys accordingly.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-10-25T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-brand.jpg",
+      "alt": "Access an AI tool should not have"
+    },
+    "coverImageAlt": "Access an AI tool should not have",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "cloud-security",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "Access an AI tool should not have | MEVSYNC",
+      "metaDescription": "An assistant that can read the inbox should not also be able to pay, delete, or change who has admin."
+    }
+  },
+  {
+    "title": "A recovery plan is a backup you have restored",
+    "slug": "a-recovery-plan-is-a-restore",
+    "excerpt": "A schedule that has never been tested is a hope. Restore once, write down how long it took, and name who can do it again.",
+    "body": "## Pick what you cannot lose\n\nOrders and customer records are not the same as a cache you can rebuild. Say how much recent data you can bear to redo. That choice sets the backup frequency.\n\nIf you cannot bear to lose an hour, a nightly backup is the wrong comfort.\n\n## Restore it somewhere safe\n\nBring the backup up off to the side. Read an order, a user, a product. Note what did not come back.\n\nFix the gap in the backup, not in a slide. Then restore again if the gap mattered.\n\nThe plan\n\n1\n\nsuccessful restore, done before you need it, with the time written down.\n\nSource : MEVSYNC, from delivery notes\n\nThe time is the part finance and the team need. 'We have backups' is not a time.\n\n## Hand the steps over\n\nThe person who would be called should do it once while the person who wrote the steps watches, and does not touch the keyboard.\n\nStore the steps next to the access they need. A plan in a wiki nobody can open at 1am is not a plan.\n\n## Key ideas\n\nRestore once, for real.\n\nWrite the elapsed time and the missing pieces.\n\nA second person can do it.\n\nKnow what you are willing to lose: the last hour, or the last day.\n\n## Have a backup you have never restored?\n\nWe will restore one, time it, and leave the steps with the people who would be awake.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2025-10-16T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-shop.jpg",
+      "alt": "A recovery plan is a backup you have restored"
+    },
+    "coverImageAlt": "A recovery plan is a backup you have restored",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "software-app-development",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "A recovery plan is a backup you have restored | MEVSYNC",
+      "metaDescription": "A schedule that has never been tested is a hope. Restore once, write down how long it took, and name who can do it again."
+    }
+  },
+  {
+    "title": "Security checks that live in the release",
+    "slug": "security-checks-in-the-release",
+    "excerpt": "Secrets out of the code, a review on the change, and a short list of who can deploy. A policy PDF does not ship with the fix.",
+    "body": "## Secrets\n\nKeys in the repository will be copied, logged, and forgotten. Move them out, rotate the ones that were committed, and stop the build if a new one appears.\n\nThis is a small change with a large effect. Do it before the more interesting work.\n\n## A look at the risky change\n\nNot every typo needs a committee. A change to login, payments, or permissions needs a second pair of eyes. Put that in the tool, so it is not a favour.\n\nThe review looks for what the change allows, not for style.\n\nIn the path\n\n3\n\nchecks: no secrets in the repo, a review on sensitive changes, a short deploy list.\n\nSource : MEVSYNC, from delivery notes\n\nIf they are optional, they will be skipped on the day you are late.\n\n## Who can deploy\n\nA short list, named, reviewed when someone leaves. Shared logins fail this test immediately.\n\nThe list includes the third-party dashboards, because that is where a deploy often really happens.\n\n## Key ideas\n\nSecrets live outside the code.\n\nA second person looks at a change that touches access or payments.\n\nThe deploy list is short and current.\n\nThe check fails the release, it does not send an email nobody reads.\n\n## Want the checks in the path you already ship?\n\nWe will take secrets out of the repository, name who can deploy, and add the review to the release you have.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-10-07T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "Security checks that live in the release"
+    },
+    "coverImageAlt": "Security checks that live in the release",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Security checks that live in the release | MEVSYNC",
+      "metaDescription": "Secrets out of the code, a review on the change, and a short list of who can deploy. A policy PDF does not ship with the fix."
+    }
+  },
+  {
+    "title": "Cloud for a small team: what you should own",
+    "slug": "cloud-for-a-small-team",
+    "excerpt": "Own the account, the domain, and the bill. Use the provider you can already operate. Moving for taste is not a plan.",
+    "body": "## Your name on it\n\nOpen the account as the company. Add the people who should see the bill and the people who may deploy. They are often not the same person.\n\nThe domain sits with you as well. A site you cannot move because the name is in someone else's login is a hostage.\n\n## The smallest setup you understand\n\nOne environment you can explain is better than three you cannot. Add the second when the first is boring.\n\nMove providers when you have hit a limit, not when a blog preferred a different logo.\n\nYou own\n\n3\n\nthings from day one: the cloud account, the domain, and the invoice.\n\nSource : MEVSYNC, from delivery notes\n\nA studio-owned account is convenient until you need to leave, dispute a bill, or add a person.\n\n## The unglamorous defaults\n\nBackups, a way to see that it is down, and a list of who has the keys. These are the setup. A server without them is a prototype.\n\nWrite a half page. If it takes more, the setup is larger than the team.\n\n## Key ideas\n\nThe account, the domain, and the bill are yours.\n\nPrefer the provider someone on the team can already explain.\n\nA diagram that needs a specialist to read is too big.\n\nBackups and access are part of the setup, not a later phase.\n\n## Setting up hosting for a small team?\n\nWe will put the account in your name, on a provider you can operate, and write down the few things someone has to know.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-09-28T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "Cloud for a small team: what you should own"
+    },
+    "coverImageAlt": "Cloud for a small team: what you should own",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Security"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Cloud for a small team: what you should own | MEVSYNC",
+      "metaDescription": "Own the account, the domain, and the bill. Use the provider you can already operate. Moving for taste is not a plan."
+    }
+  },
+  {
+    "title": "Moving a product without taking the weekend offline",
+    "slug": "moving-without-a-weekend-outage",
+    "excerpt": "Rehearse the cutover, keep the old system readable, and do not switch off the orders until one real order has passed through.",
+    "body": "## Rehearse on a copy\n\nRun the move against a copy and time it. The surprises — a missing field, a slow copy, a certificate — should happen there.\n\nIf the rehearsal needs a hero, the real one will need two. Shrink the move until the rehearsal is dull.\n\n## Keep the old one readable\n\nPeople will ask about an old order during the move. The old system should answer, even if it no longer takes new ones.\n\nPoint traffic back if the new path fails the first real attempt. Practice that point-back. Hope is not a rollback.\n\nThe gate\n\n1\n\nreal order, payment, or signup that has passed through the new system before the old one is closed.\n\nSource : MEVSYNC, from delivery notes\n\nA successful deploy is not that order. A customer action is.\n\n## Someone is awake for the customer\n\nThe hour of the move is when a customer writes. Name who replies, and what they are allowed to promise.\n\nDo the move when that person is working, not when the technical window is merely convenient.\n\n## Key ideas\n\nRehearse with a copy before you touch the live one.\n\nThe old system stays readable until a real order passes.\n\nKnow how to point traffic back.\n\nTell the team who answers customers during the hour it happens.\n\n## Planning a move off the current host or shop?\n\nWe will rehearse it, keep the old system readable, and pick the moment from a real order rather than a calendar.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2025-09-19T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Moving a product without taking the weekend offline"
+    },
+    "coverImageAlt": "Moving a product without taking the weekend offline",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Headless"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "ecommerce",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "Moving a product without taking the weekend offline | MEVSYNC",
+      "metaDescription": "Rehearse the cutover, keep the old system readable, and do not switch off the orders until one real order has passed through."
+    }
+  },
+  {
+    "title": "A live picture of the operation",
+    "slug": "a-live-picture-of-the-operation",
+    "excerpt": "A useful view is the few numbers the team already acts on, from the system they already trust. A second dashboard of stale exports is not a picture of the business.",
+    "body": "## The decision\n\nWhat will someone do differently this afternoon if the number moves? If the answer is nothing, do not build the chart.\n\nWrite that decision next to the number. A chart without a decision collects viewers and no action.\n\n## The system that is already true\n\nRead from the shop, the ledger, or the CRM the team believes. A warehouse of copies will be stale the day after you celebrate it.\n\nIf the true number lives in a sheet, fix that before you visualise it. A live picture of a lie is still a lie.\n\nOn the screen\n\n3\n\nnumbers someone will act on today. More than that and the picture becomes a report nobody finishes.\n\nSource : MEVSYNC, from delivery notes\n\nA twin of the business is the decision, not a 3D model of the building.\n\n## Show the lag\n\nIf the figure is an hour old, say so. False precision is how a screen gets ignored after one bad day.\n\nRefresh the few numbers. Do not refresh a catalogue of charts nobody opened.\n\n## Key ideas\n\nStart from a decision, not from the data you have.\n\nRead it from the live system, not a weekly export.\n\nA handful of numbers beats a wall of charts.\n\nIf the number is late, say so on the screen.\n\n## Want one screen the team will act on?\n\nTell us the decision that waits on a number. We will take that number from the system you trust, and leave the rest off the screen.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-09-10T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-software.jpg",
+      "alt": "A live picture of the operation"
+    },
+    "coverImageAlt": "A live picture of the operation",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "ai-automation",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "A live picture of the operation | MEVSYNC",
+      "metaDescription": "A useful view is the few numbers the team already acts on, from the system they already trust. A second dashboard of stale exports is not a picture of the business."
+    }
+  },
+  {
+    "title": "A transformation that names the first release",
+    "slug": "a-transformation-that-names-the-first-release",
+    "excerpt": "The programme is a sequence. The first release is the piece a customer or a teammate will actually open.",
+    "body": "## Point at it\n\nA page, a record the team updates, a checkout, an app a customer installs. One of these. Not a platform.\n\nIf the room cannot agree which one, you have learned something important, and you should not hire yet.\n\n## Give it an owner and a week\n\nA name, and a week it will be in someone's hands. A committee can advise. It cannot finish.\n\nThe week is allowed to move once, with a reason. A week that moves quietly every Friday is not a week.\n\nThe programme\n\n1\n\nrelease a named person will use on a named week. Everything else is the sequence after it.\n\nSource : MEVSYNC, from delivery notes\n\nWide programmes fail by starting every workstream in the same fortnight.\n\n## Then the sequence\n\nWrite the next two pieces, and do not staff them as if they were first. The people finishing the first release are the ones who know what the second should be.\n\nA partner can run that sequence. They cannot choose it for you if you will not name the first piece.\n\n## Key ideas\n\nName the first thing a person will use.\n\nSequence the rest. Do not start it all.\n\nThe first release is allowed to be small.\n\nA programme with no owner for that release will slip.\n\n## Starting a programme that has no first release?\n\nWe will pick the piece someone will open, and sequence the rest so the programme has a date that means something.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-09-01T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-ai.jpg",
+      "alt": "A transformation that names the first release"
+    },
+    "coverImageAlt": "A transformation that names the first release",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "A transformation that names the first release | MEVSYNC",
+      "metaDescription": "The programme is a sequence. The first release is the piece a customer or a teammate will actually open."
+    }
+  },
+  {
+    "title": "The customer page is part of the change",
+    "slug": "the-customer-page-is-part-of-the-change",
+    "excerpt": "A new internal system that still lands people on the old page has not changed the business the customer meets.",
+    "body": "## What they actually touch\n\nA landing page, a form, a confirmation, sometimes a shop. That is the transformation as far as the outside world is concerned.\n\nIf those still describe the old offer, the new system is a private hobby.\n\n## The same sentence\n\nThe page, the person who replies, and the record they type into should agree. A new CRM under an old promise creates apologies.\n\nRewrite the page from the new path. Do not paste the old copy into a new template and call it launched.\n\nThe customer meets\n\n3\n\nsurfaces: the page, the form, and the message after. Update them with the system, not after it.\n\nSource : MEVSYNC, from delivery notes\n\nAn internal go-live that leaves the old form in place trains customers on the old process.\n\n## Ship them together\n\nThe day the new path is real, the page should point at it. A gap of a month is a month of confused customers and a team keeping two explanations alive.\n\nMeasure the enquiries that arrive, not the internal announcement.\n\n## Key ideas\n\nThe page, the form, and the confirmation are part of the release.\n\nThey should say the same thing as the new process.\n\nDo not send traffic to a page the new system has made a lie.\n\nA customer should be able to tell what to do next.\n\n## Changing the operation and not the page?\n\nWe will put the page, the form, and the email in the same release as the internal change they depend on.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2025-08-23T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-cloud.jpg",
+      "alt": "The customer page is part of the change"
+    },
+    "coverImageAlt": "The customer page is part of the change",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Headless"
+    ],
+    "relatedServices": [
+      "website-design",
+      "digital-marketing",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "The customer page is part of the change | MEVSYNC",
+      "metaDescription": "A new internal system that still lands people on the old page has not changed the business the customer meets."
+    }
+  },
+  {
+    "title": "Why a digital programme stalls in month four",
+    "slug": "why-a-programme-stalls",
+    "excerpt": "The demo was wide, the owner was unclear, and the team went back to the sheet because the new screen added work.",
+    "body": "## The demo was wider than the week\n\nEverything was shown, so everything felt included. The week only needs one path. The other modules become guilt.\n\nCut them out loud. A parked list is a decision. A silent list is a failure people feel personally.\n\n## No owner\n\nA sponsor who opens the steering deck is not the owner. The owner is the person who notices on Tuesday that the team used the sheet.\n\nGive that person the authority to change the screen. Otherwise they can only nag.\n\nMonth four\n\n1\n\nowner, and one path people prefer to the sheet. Without both, the programme is already stalling.\n\nSource : MEVSYNC, from delivery notes\n\nMore steering meetings will not replace either.\n\n## The screen added a step\n\nWatch a real hour of work. If the new tool sits on top of the old steps, people will drop it the moment the project team looks away.\n\nRemove a step or accept that this release did not change the work. Then decide, instead of adding a report about adoption.\n\n## Key ideas\n\nA wide demo is not a used system.\n\nName one owner for the path that matters.\n\nIf the new screen adds work, it will be abandoned.\n\nCut back to the path. Park the rest in writing.\n\n## Watching a programme go quiet?\n\nWe will find the screen people are avoiding and the owner it does not have, and cut the scope back to a path they will use.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-08-14T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/blog-web.jpg",
+      "alt": "Why a digital programme stalls in month four"
+    },
+    "coverImageAlt": "Why a digital programme stalls in month four",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "CRM"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "website-design",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "Why a digital programme stalls in month four | MEVSYNC",
+      "metaDescription": "The demo was wide, the owner was unclear, and the team went back to the sheet because the new screen added work."
+    }
+  },
+  {
+    "title": "What a first website should do before the campaign starts",
+    "slug": "what-a-first-website-should-do",
+    "excerpt": "The page has one job: explain the offer and give the visitor a next step. Everything else can wait.",
+    "body": "## Start with the offer, not the menu\n\nMost first sites open with a list of services and a sentence that could belong to anyone. A visitor who arrived from an ad, a search, or a referral needs a narrower answer: this is for you, this is the work, this is what happens if you continue.\n\nWe write that from the way the team already sells. A finished brand book is not required. The client corrects the facts. The page should sound like the conversation that already wins the work.\n\n## Three pages before a campaign\n\nThe homepage carries the offer. One inner page carries the proof and the detail a serious buyer asks for. The contact path is short enough that a person on a phone can finish it, and it reaches someone who will reply.\n\nPrice range, the area you serve, and whether you deliver belong on those pages when the phone is still answering them. Leaving them out does not make the business look larger. It makes the visitor call, or leave.\n\nBefore the first campaign\n\n3\n\npages that have to work on their own: the homepage, one service page, and a contact path a person can finish.\n\nSource : MEVSYNC, how a first release is scoped\n\nA larger site can follow. The first release is the set of pages you are willing to send a customer to.\n\n## What can wait until after launch\n\nA blog, a second language, a client portal, and a page for every service are real work. They are not the reason the first visitor arrived. Shipping them in the first release is how a simple site slips by months.\n\nThe launch version should be small enough to finish and clear enough to show a customer. Once those pages are live, the next page is chosen by the question people still ask, not by a sitemap drawn in the first meeting.\n\n## The page has to hold up after the look is approved\n\nA slow page, a vague title, or a form that asks for a company history will lose the visitor the design just convinced. Structure and speed are part of the same job as the layout.\n\nSearch follows the same pages. Titles help the right question find you. They do not replace a page a person can understand in one reading.\n\n## Key ideas\n\nThe launch set is a homepage, one service page, and a way to get in touch.\n\nThe offer, the buyer, and the next step are written together.\n\nSpeed, the title, and a short form are part of the design.\n\nExtra pages are added after those three can stand on their own.\n\n## About to send people to a new site?\n\nBring the offer and the page you have now. We will say what has to exist before the first campaign, and what can wait.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-03-12T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "What a first website should do before the campaign starts"
+    },
+    "coverImageAlt": "What a first website should do before the campaign starts",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Web Design"
+    ],
+    "relatedServices": [
+      "website-design",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "What a first website should do before the campaign starts | MEVSYNC",
+      "metaDescription": "The page has one job: explain the offer and give the visitor a next step. Everything else can wait."
+    }
+  },
+  {
+    "title": "When a spreadsheet should become software",
+    "slug": "when-a-spreadsheet-should-become-software",
+    "excerpt": "The sheet is fine until the same workaround shows up every week. That is the moment to build.",
+    "body": "## The weekly workaround is the brief\n\nTeams rarely need a platform. They need the job that currently lives in a shared sheet, an inbox, and three side chats to have one screen. The sheet is honest about the fields. The inbox is honest about the exceptions. The side chat is where the real status lives.\n\nA build starts by writing that path down: who opens it, what they change, and what 'done' means. If that sentence is still fuzzy, software will only freeze the confusion.\n\n## One path a person other than the builder can finish\n\nA useful first version has accounts, the main record, and the statuses the team already uses. Reports, extra roles, and automations wait until someone who did not build it is using the path on a normal day.\n\nThe test is ordinary. Can a teammate update the record, see the status, and hand it on without asking the person who used to own the sheet?\n\nThe first version\n\n1\n\npath that replaces the sheet, the inbox, and the side chat. Extra modules wait until that path is in use.\n\nSource : MEVSYNC, how a first release is scoped\n\nScope is the path a real user finishes, not the list of features collected in the first workshop.\n\n## The app and the dashboard are one system\n\nA customer app with a separate staff tool that does not share a backend becomes two products. Status drifts. Someone retypes the same record. The sheet quietly returns.\n\nWe build the screen the customer uses and the screen the team uses against the same data. The choice of mobile stack does not change that.\n\n## When the sheet should stay\n\nIf one person updates it once a month, and the columns still make sense, a sheet is the right tool. Building software for a rare task adds a login, a host, and a release with nothing to show for it.\n\nThe other warning is a process that changes every week. Software can follow a stable job. It cannot be the place a team invents the job.\n\n## Key ideas\n\nBuild when the same workaround is the job, not when a platform sounds impressive.\n\nThe first version is one path a real user can finish.\n\nThe customer screen and the staff screen should share a backend.\n\nAccounts and the repository stay in the client's name.\n\n## Still running the job from a sheet?\n\nDescribe the weekly workaround. We will say whether it needs a screen, and what the first version should leave out.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-03-04T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "When a spreadsheet should become software"
+    },
+    "coverImageAlt": "When a spreadsheet should become software",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Software"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "When a spreadsheet should become software | MEVSYNC",
+      "metaDescription": "The sheet is fine until the same workaround shows up every week. That is the moment to build."
+    }
+  },
+  {
+    "title": "Where AI belongs in a real product",
+    "slug": "where-ai-belongs-in-the-product",
+    "excerpt": "Use it on the question, the file, or the follow-up the team already repeats. Leave the judgment with a person.",
+    "body": "## Start from the job, not the demo\n\nA demo that answers any question is easy to show and hard to trust. The useful place for automation is a task the team already does many times a week: sorting an enquiry, reading an invoice, or drafting the reply that always says the same thing.\n\nIf you cannot name that task, the model, and the person who checks the result, the feature is still a demo. Demos do not belong in the path a customer depends on.\n\n## Keep it inside the tool people already open\n\nA new login is another place for the work to get lost. The system should write back to the site, the inbox, or the record the team already uses. Staff should not have to remember a second product to finish the first one.\n\nWe start with a proven model and the client's own documents. A private model is only worth it when the data or the volume demands it. Most first versions do not.\n\n## The risk sits with the data, not the novelty\n\nDrafting a summary of a public page is a low-stakes use. Writing into customer records, payments, or access is not. The same assistant can do both. The difference is what you let it change.\n\nA system that looks finished in a week still needs a boundary: what it may draft, what it may send, and what it must hand to a person. Without that line, the first quiet failure is a customer problem, not an internal one.\n\nWhere the automation is allowed to act\n\nLower stakes A draft, a sort, a summary\n\nHigher stakes Customer records, payments, access\n\nAnything that writes into the live system needs a person and a log\n\nSource : MEVSYNC, where we place automation\n\nThe model is not the risk by itself. The risk is what it is allowed to change, and whether anyone can see that it did.\n\n## After launch, count the hand-backs\n\nThe measure is simple. What did the system handle, and what did it hand back? A rising hand-back rate means the task was drawn too wide. A silent system, with nobody reading the exceptions, means the check was never real.\n\nWe keep a person in the loop for anything uncertain or high value, and we attach the context so they are not starting from an empty screen. That is the version worth putting in front of a customer.\n\n## Key ideas\n\nStart from a job the team already does, not from a demo that answers anything.\n\nPut the automation inside the site, inbox, or tool people already use.\n\nAnything uncertain, sensitive, or high value goes back to a person with the context attached.\n\nAfter launch, count what was handled and what was handed back.\n\n## Deciding where automation belongs?\n\nBring the task the team repeats and the tool they already open. We will say what can run, what must be checked, and what should not be automated.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2026-02-24T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Where AI belongs in a real product"
+    },
+    "coverImageAlt": "Where AI belongs in a real product",
+    "categories": [
+      "ai-and-automation"
+    ],
+    "tags": [
+      "AI"
+    ],
+    "relatedServices": [
+      "ai-automation",
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Where AI belongs in a real product | MEVSYNC",
+      "metaDescription": "Use it on the question, the file, or the follow-up the team already repeats. Leave the judgment with a person."
+    }
+  },
+  {
+    "title": "A brand the next page can still follow",
+    "slug": "a-brand-the-next-page-can-follow",
+    "excerpt": "A logo is the start. The work is the rules, the site, and the templates someone else can use.",
+    "body": "## A mark that only works in the deck will not survive\n\nThe presentation is a controlled room. The next use is not: a small screen, a product label, a social post, an email a salesperson sends on a Tuesday. If the identity only looks right in the deck, it is a picture, not a system.\n\nWe test the direction in those places before it is called finished. Colour, type, and the mark have to survive being used by someone who was not in the room.\n\n## One direction, developed properly\n\nA menu of unrelated logos feels like choice and usually delays the decision. Customers already recognise something. Keep that. Replace the parts that make the business look smaller than the work.\n\nOne direction gives the site, the templates, and the next campaign a shared starting point. Three directions give you three unfinished systems.\n\nWhat we develop\n\n1\n\ndirection, carried through the mark, the type, the colour, and a page a teammate can make without a designer in the room.\n\nSource : MEVSYNC, how a first release is scoped\n\nOptions are useful in a sketch. A business needs one system it can actually use next week.\n\n## Rules someone else can use\n\nA guideline document that only the agency can interpret is a brochure. The useful version says how a headline is set, what not to do with the mark, and how a simple layout is built.\n\nWe write that so a teammate can open it and make the next page. If they still have to ask for every layout, the system stopped too early.\n\n## Then put it on the site\n\nAn identity that never meets a real page stays theoretical. The same team can take the rules onto the homepage, the templates, and the files the business will keep editing.\n\nThat handoff is the point. The brand should not depend on a single designer remaining available.\n\n## Key ideas\n\nOne direction, developed properly, beats a menu of unrelated logos.\n\nThe mark has to hold on a phone, a label, and a post made without a designer.\n\nGuidelines count when a teammate can make the next page from them.\n\nThe same team can put that identity on the site.\n\n## Need a mark the next page can follow?\n\nBring what customers already recognise. We will keep that, replace what makes the business look smaller, and put it on a page someone else can extend.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-02-18T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "A brand the next page can still follow"
+    },
+    "coverImageAlt": "A brand the next page can still follow",
+    "categories": [
+      "branding"
+    ],
+    "tags": [
+      "Branding"
+    ],
+    "relatedServices": [
+      "branding",
+      "website-design",
+      "digital-marketing"
+    ],
+    "seo": {
+      "metaTitle": "A brand the next page can still follow | MEVSYNC",
+      "metaDescription": "A logo is the start. The work is the rules, the site, and the templates someone else can use."
+    }
+  },
+  {
+    "title": "The ad and the page are one piece of work",
+    "slug": "the-ad-and-the-page-are-one-piece",
+    "excerpt": "Clicks fail when they land on a site that does not explain the offer. Plan them together.",
+    "body": "## The result is an enquiry, not a click\n\nA campaign can be busy and still do nothing for the business. The number that matters is the enquiry, the booking, or the sale that arrived because of it. Clicks are a step on the way.\n\nBefore more spend is added, look at the page people already reach and the step where they leave. A clearer page often changes the result more than a larger budget.\n\n## The ad and the page should make the same sentence\n\nIf the ad promises a price, a place, or a specific offer, the page has to continue that sentence. A homepage that starts again from the company story is a different conversation. People notice, and they leave.\n\nThe follow-up should match as well. The form, the email, and the person who replies are still part of the same piece of work.\n\nWhat has to match\n\n1\n\nOffer, from the ad through the page\n\nvs\n\n1\n\nNext step, obvious on a phone\n\nSource : MEVSYNC, how a first release is scoped\n\nTwo messages, or a next step that is hard to find, will waste the click you just paid for.\n\n## Fix the page before you buy the next click\n\nSearch structure, titles, and speed can come first. They help the right questions find a page that is already worth reading. They do not rescue a page that never says what happens next.\n\nWe would rather send a smaller audience to a page that can convert than send a larger one to a page that cannot.\n\n## Measure the page, not the audience size\n\nThe useful report says which page the visitor came from, what they did, and whether the team received the enquiry. A follower count does not tell you that.\n\nOnce those pages are worth sending someone to, campaigns have something to point at. Until then, more traffic mostly buys a faster look at the same problem.\n\n## Key ideas\n\nFix the page people already reach before buying more traffic.\n\nThe ad, the landing page, and the follow-up should say the same thing.\n\nOne offer, one next step.\n\nMeasure the page the visitor came from, not a follower count.\n\n## Spending in front of a page that leaks?\n\nBring the ad and the page it lands on. We will look at the sentence they each make, and the step where people leave.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2026-02-09T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "The ad and the page are one piece of work"
+    },
+    "coverImageAlt": "The ad and the page are one piece of work",
+    "categories": [
+      "marketing"
+    ],
+    "tags": [
+      "Marketing"
+    ],
+    "relatedServices": [
+      "digital-marketing",
+      "website-design",
+      "ecommerce"
+    ],
+    "seo": {
+      "metaTitle": "The ad and the page are one piece of work | MEVSYNC",
+      "metaDescription": "Clicks fail when they land on a site that does not explain the offer. Plan them together."
+    }
+  },
+  {
+    "title": "Hosting that survives a busy weekend",
+    "slug": "hosting-that-survives-a-busy-weekend",
+    "excerpt": "The product is only as calm as the platform under it. Admin access and a known release path come first.",
+    "body": "## Before the campaign, check the unglamorous parts\n\nThe first fixes are practical. Admin is not shared on a sticky note. Secrets are not in the repository. Someone has actually restored a backup, not just switched a backup job on. There is a way to see a failure before a customer reports it.\n\nNone of that is a redesign. It is what lets the redesign stay up when the traffic arrives.\n\n## The account should already be in your name\n\nAWS, Azure, or Google Cloud is a choice about what the team already pays for and what the product needs. Moving for the sake of a preference is not a plan.\n\nWhichever it is, the account is opened in the client's name. A studio login as the owner is how a launch becomes a hostage negotiation later.\n\nWritten down before launch\n\n3\n\nsteps the team can follow without the person who built it: deploy, roll back, and remove access.\n\nSource : MEVSYNC, how a first release is scoped\n\nA platform is ready when those three are known, not when the dashboard looks tidy.\n\n## A release should be a known path\n\nShipping a fix should not depend on one engineer being awake. The path is short enough to write on a page: how to deploy, how to undo it, and who is allowed to do either.\n\nWe would rather a boring release that a teammate can run than a clever one that only its author understands.\n\n## After the weekend, the access still makes sense\n\nBusy periods collect temporary logins. The close of the work includes removing them. A list of who can still deploy is part of the handover, not an afterthought.\n\nStaying on to watch the next release is a choice about support. Being the only person who can ship one is not a support plan. It is a single point of failure.\n\n## Key ideas\n\nPrivate admin, secrets out of the codebase, and a backup that has been restored.\n\nChoose the cloud the team already pays for, when it fits the product.\n\nWrite down how to deploy, roll back, and remove access.\n\nThe hosting accounts belong to the client.\n\n## Heading into a busy weekend on a fragile host?\n\nWe will look at admin access, backups, and how a fix gets shipped. The accounts stay in your name.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-02-02T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Hosting that survives a busy weekend"
+    },
+    "coverImageAlt": "Hosting that survives a busy weekend",
+    "categories": [
+      "cloud"
+    ],
+    "tags": [
+      "Cloud"
+    ],
+    "relatedServices": [
+      "cloud-security",
+      "software-app-development",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Hosting that survives a busy weekend | MEVSYNC",
+      "metaDescription": "The product is only as calm as the platform under it. Admin access and a known release path come first."
+    }
+  },
+  {
+    "title": "Shopify when it fits, and a custom store when it does not",
+    "slug": "shopify-when-it-fits",
+    "excerpt": "A theme with a logo on it is not a store. The catalogue, the options, and how the order leaves decide the build.",
+    "body": "## When Shopify is the core\n\nIf the catalogue is a list of products, the checkout is the usual one, and the apps the team already trusts cover shipping, tax, and email, Shopify is the sensible core. Rebuilding that from nothing spends the budget on problems the platform has already solved.\n\nThe design can still be specific. A theme is a starting point, not the store. The product page, the filters, and the way an order is described should feel like the business.\n\n## When the selling model does not fit a theme\n\nA box builder, an engraving flow, a bundle that changes price as you choose, or a path that has to ask for a prescription before checkout: these are the reasons to leave a theme. Forcing them into an app stack produces a store the team is afraid to edit.\n\nA custom Next.js storefront can keep Shopify, or another system, as the place products and orders live, and put the unusual selling in code. The customer sees one shop. The team still edits products in a tool they understand.\n\nHow the choice gets made\n\nTheme\n\nCatalogue, checkout, and apps already fit\n\nvs\n\nCustom\n\nThe way you sell does not fit a theme\n\nSource : MEVSYNC, how a first release is scoped\n\nThe decision follows the selling model. It does not follow a preference for a framework.\n\n## The team has to be able to edit a normal product\n\nPrices, photos, and everyday content belong somewhere a merchandiser can change them. If a typo needs a developer, the store was shaped around the build instead of the business.\n\nCustom behaviour stays in code so a normal product update does not break it. That split is the whole point of a careful build.\n\n## An order still has to leave the building\n\nDelivery, collection, and the areas you serve are part of the store, not a note under the checkout button. The warehouse, the booking tool, or the inbox the team already uses has to receive the order.\n\nA migration moves the catalogue and the pages that matter, then checks orders and payments before the old shop is switched off. Launch is that check, not the moment the theme looks done.\n\n## Key ideas\n\nShopify fits when the selling model matches the platform.\n\nA custom store fits a builder, a prescription-style flow, or options a theme cannot do.\n\nProducts and prices stay where the team can edit them.\n\nCustom behaviour stays in code so a normal product edit does not break it.\n\n## Choosing between Shopify and a custom store?\n\nBring the catalogue and one hard part of how you sell. We will say which core fits, and what the team should still be able to edit.\n\nContact us →",
+    "readingTime": 8,
+    "publishedDate": "2026-01-26T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "Shopify when it fits, and a custom store when it does not"
+    },
+    "coverImageAlt": "Shopify when it fits, and a custom store when it does not",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "eCommerce"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "website-design",
+      "branding"
+    ],
+    "seo": {
+      "metaTitle": "Shopify when it fits, and a custom store when it does not | MEVSYNC",
+      "metaDescription": "A theme with a logo on it is not a store. The catalogue, the options, and how the order leaves decide the build."
+    }
+  },
+  {
+    "title": "What a startup should ship before the first customers arrive",
+    "slug": "what-a-startup-should-ship-first",
+    "excerpt": "Site, product, or brand. Pick the piece a real person can open, and let the next piece wait.",
+    "body": "## What the first customer will open\n\nSometimes that is a page that explains the offer. Sometimes it is a product they can try. Sometimes it is a mark that still looks right when that page is shared. It is rarely all three, built by three different teams, on the same Friday.\n\nName the person and the moment. The first release is whatever they need in that moment. The rest is a sequence, not a pile.\n\n## Sequence the work so the launch has one clock\n\nBuilding the brand, the app, and the campaign in three places means the launch waits on whoever finishes last. One team can order the work so each stage ends in something a customer, or an investor, can be shown.\n\nThe order is practical. A product with nowhere to explain it, or a campaign with nothing to land on, is not further ahead. It is waiting.\n\nThe first release\n\n1\n\npiece a real person can open. The next piece starts when that one is in their hands.\n\nSource : MEVSYNC, how a first release is scoped\n\nA startup gets faster by finishing a small release, not by starting every workstream on the same day.\n\n## Small enough to launch, solid enough to inherit\n\nThe first version should do the main job and be understandable to the next engineer. Clever shortcuts that only the author can run become the second project, usually at a worse time.\n\nWe write the release path while the work is being built. A demo that cannot be deployed by anyone else is not a launch.\n\n## The company should already own it\n\nThe repository, the hosting, and the accounts are in the company's name during the build. A startup that has to ask an agency for the keys, just as the first customers arrive, has a distraction it did not budget for.\n\nStaying on for the next feature is a separate decision. Operating what already shipped should not depend on it.\n\n## Key ideas\n\nShip the piece the first customer meets, not the full map.\n\nOne team can sequence brand, product, and site so each stage ends in something you can show.\n\nThe first version is small enough to launch and solid enough for the next engineer.\n\nAccounts, the repository, and the release path stay with the company.\n\n## Trying to launch the whole system at once?\n\nTell us who the first customer is. We will pick the piece they will open, and sequence the rest so the launch does not wait on three vendors.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2026-01-19T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "What a startup should ship before the first customers arrive"
+    },
+    "coverImageAlt": "What a startup should ship before the first customers arrive",
+    "categories": [
+      "startups"
+    ],
+    "tags": [
+      "Startups"
+    ],
+    "relatedServices": [
+      "website-design",
+      "software-app-development"
+    ],
+    "seo": {
+      "metaTitle": "What a startup should ship before the first customers arrive | MEVSYNC",
+      "metaDescription": "Site, product, or brand. Pick the piece a real person can open, and let the next piece wait."
+    }
+  },
+  {
+    "title": "Native or cross-platform: how the choice gets made",
+    "slug": "native-or-cross-platform",
+    "excerpt": "Swift or Kotlin when the device matters. One codebase when both stores have to ship together.",
+    "body": "## Native when the device is the point\n\nSwift or Kotlin is the right call when the app depends on device performance, or on a platform feature the user will feel: camera, offline, background work, or the kind of motion people notice when it is missing.\n\nTwo native apps means two codebases. That is a fair cost when the device experience is the product. It is an expensive habit when the screens are forms over the same API.\n\n## One codebase when both stores have to move together\n\nFlutter or React Native is the right call when one team needs the App Store and Google Play and cannot carry two products. The trade is real: you give up some platform fit, and you gain one release.\n\nThe mistake is choosing the shared stack and then rebuilding the hard screens natively anyway, without admitting you now have three codebases.\n\nThe choice\n\nNative\n\nThe device experience is the product\n\nvs\n\nShared\n\nBoth stores, one team, one release\n\nSource : MEVSYNC, how a first release is scoped\n\nPick from the constraint you actually have. A default stack is not a product decision.\n\n## Either way, one backend\n\nA lot of products need a customer app and a web dashboard. Those should read and write the same system. The mobile choice does not change that.\n\nIf the staff retype what the customer just submitted, the app is a front and the sheet is still the product. We do not ship that split.\n\n## The first version completes one job\n\nStore release, handover, and the next feature stay with the same team. The first version is the smallest product a real user can complete the main job with. Extra tabs can wait until that job is in use.\n\nThe repository and the store accounts are the client's. A release the team cannot ship themselves is not finished, whichever language it is written in.\n\n## Key ideas\n\nNative when performance or a platform feature is the point of the app.\n\nFlutter or React Native when one team has to ship both stores.\n\nThe customer app and the staff dashboard share a backend.\n\nThe first version is the smallest product that completes the main job.\n\n## Choosing a mobile stack?\n\nTell us what the user will feel on the device, and whether both stores have to move together. The stack follows that, not a default.\n\nContact us →",
+    "readingTime": 7,
+    "publishedDate": "2026-01-11T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "Native or cross-platform: how the choice gets made"
+    },
+    "coverImageAlt": "Native or cross-platform: how the choice gets made",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Apps"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security"
+    ],
+    "seo": {
+      "metaTitle": "Native or cross-platform: how the choice gets made | MEVSYNC",
+      "metaDescription": "Swift or Kotlin when the device matters. One codebase when both stores have to ship together."
+    }
+  },
+  {
+    "title": "Who owns the code after launch",
+    "slug": "who-owns-the-code",
+    "excerpt": "The repository, the accounts, and the release steps should already be in the client's name.",
+    "body": "## Set it up in your name during the build\n\nMoving a repository, a Shopify store, or a cloud account at the end is how credentials get lost and invoices land in the wrong inbox. We open them in the client's name at the start and work inside that.\n\nAccess for the studio is granted, and later removed. It is not the same thing as ownership.\n\n## The release note is part of the product\n\nSomeone who was not in the project should be able to read one page and know how to deploy, how to undo it, and who to remove when a contractor leaves. If that page does not exist, the knowledge is trapped in a person.\n\nWe write it while the path is fresh. A handover written from memory, weeks later, misses the step that actually matters.\n\nAt handover\n\n0\n\nsystems the client should have to request access to. The repository, the host, and the admin are already theirs.\n\nSource : MEVSYNC, how a first release is scoped\n\nAsking for the keys after launch means the project ended before the client could operate it.\n\n## Access you can remove\n\nA shared password, a personal laptop, or a cloud account owned by a freelancer is not a minor untidiness. It is how a finished project stays dependent on someone who has moved on.\n\nThe list of who can deploy should be short, named, and easy to change. That list is reviewed at the end of the work, not when something breaks.\n\n## Staying on is a choice about the next feature\n\nMany clients want the same team for the next release. That is a good reason to continue. It is a bad reason to be unable to operate what already shipped.\n\nThe work is done when the client can run it, change who has access, and decide freely whether to call us for the next piece.\n\n## Key ideas\n\nThe repository, the host, and the store admin are created in the client's name.\n\nA release note says how to deploy, roll back, and remove access.\n\nStaying on after launch is about the next feature, not about being able to operate.\n\nIf one person is the only route to production, the handover is not done.\n\n## Want the keys before the launch, not after?\n\nWe set the repository, the host, and the admin up in your name as the work proceeds, and we write down how to ship a fix.\n\nContact us →",
+    "readingTime": 4,
+    "publishedDate": "2026-01-05T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/wave.jpg",
+      "alt": "Who owns the code after launch"
+    },
+    "coverImageAlt": "Who owns the code after launch",
+    "categories": [
+      "software"
+    ],
+    "tags": [
+      "Ownership"
+    ],
+    "relatedServices": [
+      "software-app-development",
+      "cloud-security",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "Who owns the code after launch | MEVSYNC",
+      "metaDescription": "The repository, the accounts, and the release steps should already be in the client's name."
+    }
+  },
+  {
+    "title": "A store that feels like the business behind it",
+    "slug": "a-store-that-feels-like-the-business",
+    "excerpt": "Categories, the product page, and whether the order is delivered or collected are the design.",
+    "body": "## The product page does the selling\n\nCategory grids get a shopper to a product. The decision happens on the product screen: what it is, what the options change, and why this one. Spreading that across tabs and a separate size guide is how people give up.\n\nWe put the detail and the proof on that screen. The writing sounds like the way the business already explains the product in person.\n\n## Filters should match how people shop\n\nA filter named after a warehouse code is a catalogue for the staff. Shoppers look for fit, use, material, or the way they already talk about the range. The categories should follow that language.\n\nIf the range is small, a careful edit beats a wall of filters. Empty filter states are a sign the structure came from the spreadsheet, not from a shopper.\n\nWhere the decision happens\n\n1\n\nscreen for the product: the detail, the options, and the proof a shopper needs before they commit.\n\nSource : MEVSYNC, how a first release is scoped\n\nIf the answer is on another page, a share of people will never go looking for it.\n\n## Options that are the product\n\nA box builder, an engraving, a bundle, or a flow that has to ask a question before checkout is often the reason the business cannot live in a default theme. Those options are the product. They deserve a proper screen, not a notes field.\n\nThe price has to change with the choice, in a way the shopper can see before they pay. Surprises at the last step are where completed baskets go to die.\n\n## After the order, someone still has to fulfil it\n\nDelivery, collection, and the areas you serve are designed with the shop, not added as a sentence under the button. The order has to land in the tool the team already uses.\n\nWe check a real order before the old shop is switched off. A beautiful storefront that the warehouse cannot run is a redesign of the problem, not a solution.\n\n## Key ideas\n\nThe product page carries the detail, the options, and the proof.\n\nFilters should match how people shop, not how the warehouse is labelled.\n\nCustom options are often the reason to hire a team instead of installing a theme.\n\nDelivery, collection, and the tools the team already uses are part of the build.\n\n## Does the store feel like a theme, or like the business?\n\nBring a product that is hard to explain. We will put the detail, the options, and the proof on one screen, and make sure the order can still be fulfilled.\n\nContact us →",
+    "readingTime": 6,
+    "publishedDate": "2025-12-15T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/dots.jpg",
+      "alt": "A store that feels like the business behind it"
+    },
+    "coverImageAlt": "A store that feels like the business behind it",
+    "categories": [
+      "ecommerce"
+    ],
+    "tags": [
+      "eCommerce"
+    ],
+    "relatedServices": [
+      "ecommerce",
+      "branding",
+      "website-design"
+    ],
+    "seo": {
+      "metaTitle": "A store that feels like the business behind it | MEVSYNC",
+      "metaDescription": "Categories, the product page, and whether the order is delivered or collected are the design."
+    }
+  },
+  {
+    "title": "The questions a site should answer before someone calls",
+    "slug": "questions-the-site-should-answer",
+    "excerpt": "If the phone is still doing the job of the website, the page is missing a step.",
+    "body": "## The repeated call is a missing paragraph\n\nListen to a morning on the phone. The same questions arrive: what does it cost to start, do you cover this area, can you deliver, how long does it take. If the site does not answer them, the site is sending people to the phone.\n\nThat is not a failure of the team. It is a page that stopped before the useful part. A clearer service page removes a share of those calls and leaves the interesting ones.\n\n## Write it the way you already sell\n\nWe draft from the way the team explains the work, and the client corrects the facts. A finished brief is not required to begin. A script that sounds like a brochure will not match the call that actually wins the job.\n\nSpecifics help. A range is more useful than 'contact us for pricing' when the range is what the caller was going to ask anyway.\n\nPut these on the page\n\n4\n\nanswers that stop a routine call: price range, area served, whether you deliver, and how to start.\n\nSource : MEVSYNC, how a first release is scoped\n\nThe phone should be for the questions that need a person, not for the facts a page can hold.\n\n## A form that reaches someone\n\nThe remaining enquiries need a short form and a person who sees it. A form that lands in a shared inbox nobody owns is a slower version of the missed call.\n\nAsk for what the team needs to reply. A long form feels thorough and mostly reduces the number of people who finish it.\n\n## Search follows a page that is already clear\n\nStructure, titles, and speed help the right questions find the site. They work on the same pages a person can understand in one reading. They do not replace that reading.\n\nOnce the answers are on the page, search has something specific to point at. Until then, ranking a vague page only brings more people to the phone.\n\n## Key ideas\n\nPrice range, area, delivery, and how to start belong on the page.\n\nThe writing should sound like the way the team already sells.\n\nA form that reaches the right person removes a share of the calls.\n\nSearch helps after the page is understandable in one reading.\n\n## Still answering the same questions by phone?\n\nList the questions the front desk repeats. We will put the answers on the page, and give the rest a form that reaches the right person.\n\nContact us →",
+    "readingTime": 5,
+    "publishedDate": "2025-12-02T00:00:00.000Z",
+    "featured": false,
+    "coverImage": {
+      "url": "https://mevsync.com/sites/mevsync/blog/ripples.jpg",
+      "alt": "The questions a site should answer before someone calls"
+    },
+    "coverImageAlt": "The questions a site should answer before someone calls",
+    "categories": [
+      "web-design"
+    ],
+    "tags": [
+      "Web Design"
+    ],
+    "relatedServices": [
+      "website-design",
+      "digital-marketing",
+      "ai-automation"
+    ],
+    "seo": {
+      "metaTitle": "The questions a site should answer before someone calls | MEVSYNC",
+      "metaDescription": "If the phone is still doing the job of the website, the page is missing a step."
+    }
+  }
+]

@@ -1,0 +1,150 @@
+"use client";
+
+import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap";
+import { prefersReducedMotion } from "@/lib/motion";
+import { navCta, navItems } from "@/content/nav";
+import { RollingLink } from "@/components/motion/RollingLink";
+import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
+
+export function Header() {
+  const pathname = usePathname();
+  const header = useRef<HTMLElement>(null);
+  const nav = useRef<HTMLElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const menuOpenRef = useRef(false);
+  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    menuOpenRef.current = menuOpen;
+  }, [menuOpen]);
+
+  // Entrance for the whole header; the centre nav slides away once the page
+  // leaves the top and returns only at the top. Logo and CTA stay in place.
+  useGSAP(
+    () => {
+      const el = header.current;
+      if (!el) return;
+      const reduced = prefersReducedMotion();
+
+      if (!reduced) {
+        gsap.from(el, { yPercent: -100, opacity: 0, duration: 0.9, delay: 0.3 });
+      }
+
+      let hidden = false;
+      const toggle = (hide: boolean) => {
+        const navEl = nav.current;
+        if (!navEl || hide === hidden) return;
+        hidden = hide;
+        // autoAlpha also sets visibility:hidden, so hidden links can't be tabbed to.
+        gsap.to(navEl, {
+          yPercent: hide ? -150 : 0,
+          autoAlpha: hide ? 0 : 1,
+          duration: reduced ? 0 : 0.5,
+          overwrite: "auto",
+        });
+      };
+
+      ScrollTrigger.create({
+        start: 0,
+        end: "max",
+        // Position-based, not direction-based: the links only come back
+        // once the page is scrolled back to the top of the hero.
+        onUpdate: (self) => {
+          if (menuOpenRef.current) return;
+          toggle(self.scroll() > 120);
+        },
+      });
+    },
+    { scope: header },
+  );
+
+  // Theme swap over sections marked data-header-theme="dark". Re-run per route.
+  useGSAP(
+    () => {
+      const sections = gsap.utils.toArray<HTMLElement>(
+        '[data-header-theme="dark"]',
+      );
+      const triggers: ScrollTrigger[] = [];
+      const sync = () =>
+        setTheme(triggers.some((t) => t.isActive) ? "dark" : "light");
+
+      sections.forEach((section) => {
+        triggers.push(
+          ScrollTrigger.create({
+            trigger: section,
+            start: "top top+=40",
+            end: "bottom top+=40",
+            onToggle: sync,
+          }),
+        );
+      });
+      sync();
+    },
+    { dependencies: [pathname] },
+  );
+
+  const effectiveTheme = menuOpen ? "dark" : theme;
+
+  const closeMenu = useCallback(() => {
+    setMenuOpen(false);
+    menuButton.current?.focus();
+  }, []);
+
+  return (
+    <>
+      <header
+        ref={header}
+        data-theme={effectiveTheme}
+        className="fixed inset-x-0 top-0 z-50 text-black transition-colors duration-(--duration-default) ease-(--ease-default) data-[theme=dark]:text-white"
+      >
+        <div className="header-container grid grid-cols-[1fr_auto] items-center py-6 md:pt-[60px] md:pb-12 lg:grid-cols-[1fr_auto_1fr]">
+          <Logo />
+
+          <nav ref={nav} aria-label="Primary" className="hidden justify-self-center lg:block">
+            <ul className="-mx-2.5 flex items-center">
+              {navItems.map((item) => (
+                <li key={item.href}>
+                  <RollingLink href={item.href} className="px-[18px] py-2.5 text-body-xs leading-[18px] tracking-[-0.02em] uppercase">
+                    {item.label}
+                  </RollingLink>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="flex items-center justify-end gap-6 lg:col-start-3">
+            <Link
+              href={navCta.href}
+              className="group text-label-lg hidden p-2.5 uppercase sm:inline-flex"
+            >
+              <span className="relative">
+                {navCta.label}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-0 -bottom-1 h-(--cta-underline-height) origin-left bg-accent-muted transition-transform duration-(--duration-default) ease-(--ease-default) group-hover:scale-x-0 motion-reduce:transition-none"
+                />
+              </span>
+            </Link>
+            <button
+              ref={menuButton}
+              type="button"
+              aria-haspopup="dialog"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              onClick={() => setMenuOpen(true)}
+              className="text-body-xs font-medium uppercase lg:hidden"
+            >
+              Menu
+            </button>
+          </div>
+        </div>
+      </header>
+      <MobileMenu open={menuOpen} onClose={closeMenu} />
+    </>
+  );
+}
