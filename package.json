@@ -5,14 +5,10 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-<<<<<<< HEAD
+    "start": "next start", 
     "lint": "eslint",
     "build:standalone": "next build && node scripts/package-standalone.mjs",
     "start:standalone": "node .next/standalone/server.js"
-=======
-    "lint": "eslint"
->>>>>>> c1714c9af6d0dc166901d9652251f18e5463b3f0
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",
