@@ -63,30 +63,43 @@ export function Header() {
     { scope: header },
   );
 
-  // Theme swap over sections marked data-header-theme="dark". Re-run per route.
-  useGSAP(
-    () => {
-      const sections = gsap.utils.toArray<HTMLElement>(
-        '[data-header-theme="dark"]',
-      );
-      const triggers: ScrollTrigger[] = [];
-      const sync = () =>
-        setTheme(triggers.some((t) => t.isActive) ? "dark" : "light");
+  // Theme swap over sections marked data-header-theme="dark". Rather than
+  // measuring section positions once (they go stale when CRM content streams
+  // in or images resize the page), check what sits under the header line on
+  // every scroll frame.
+  useEffect(() => {
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const headerEl = header.current;
+      const x = window.innerWidth / 2;
+      const y = 40;
+      // First page element under the line, skipping the header itself.
+      // Overlays like the WebGL canvas and cursor are pointer-events-none, so
+      // elementsFromPoint already leaves them out.
+      const under = document
+        .elementsFromPoint(x, y)
+        .find((el) => !headerEl?.contains(el));
+      const dark = under?.closest('[data-header-theme="dark"]');
+      setTheme(dark ? "dark" : "light");
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(sync);
+    };
 
-      sections.forEach((section) => {
-        triggers.push(
-          ScrollTrigger.create({
-            trigger: section,
-            start: "top top+=40",
-            end: "bottom top+=40",
-            onToggle: sync,
-          }),
-        );
-      });
-      sync();
-    },
-    { dependencies: [pathname] },
-  );
+    sync();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    // Content that streams in after navigation can move sections without a scroll.
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      observer.disconnect();
+    };
+  }, [pathname]);
 
   const effectiveTheme = menuOpen ? "dark" : theme;
 
