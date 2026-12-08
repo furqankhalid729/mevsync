@@ -61,7 +61,7 @@ const label = "text-caption leading-none tracking-[-0.01em] text-white/45 upperc
 
 export function Footer() {
   return (
-    <footer data-header-theme="dark" className="bg-[#0c1a14] text-white">
+    <footer data-header-theme="dark" className="bg-[#120b1e] text-white">
       <div className="content-container pt-24 pb-10 md:pt-28">
         {/* Heading + socials | contact details */}
         <div className="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-10">

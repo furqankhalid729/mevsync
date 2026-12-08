@@ -1,15 +1,15 @@
 import type { ImpactStat } from "@/content/pages/impact";
 
-// Each card gets its own soft green glow so the grid doesn't look stamped.
+// Each card gets its own soft accent glow so the grid doesn't look stamped.
 const glows = [
-  "radial-gradient(90%_55%_at_10%_95%,rgba(31,211,143,0.28),transparent_70%)",
-  "radial-gradient(80%_50%_at_30%_100%,rgba(31,211,143,0.2),transparent_70%)",
-  "radial-gradient(110%_70%_at_95%_0%,rgba(31,211,143,0.42),transparent_65%)",
-  "radial-gradient(80%_55%_at_90%_95%,rgba(31,211,143,0.22),transparent_70%)",
-  "radial-gradient(110%_60%_at_0%_0%,rgba(31,211,143,0.38),transparent_65%)",
-  "radial-gradient(90%_60%_at_100%_100%,rgba(31,211,143,0.18),transparent_70%)",
-  "radial-gradient(90%_55%_at_50%_100%,rgba(31,211,143,0.16),transparent_70%)",
-  "radial-gradient(110%_70%_at_100%_100%,rgba(31,211,143,0.4),transparent_65%)",
+  "radial-gradient(90%_55%_at_10%_95%,rgba(194,164,252,0.28),transparent_70%)",
+  "radial-gradient(80%_50%_at_30%_100%,rgba(194,164,252,0.2),transparent_70%)",
+  "radial-gradient(110%_70%_at_95%_0%,rgba(194,164,252,0.42),transparent_65%)",
+  "radial-gradient(80%_55%_at_90%_95%,rgba(194,164,252,0.22),transparent_70%)",
+  "radial-gradient(110%_60%_at_0%_0%,rgba(194,164,252,0.38),transparent_65%)",
+  "radial-gradient(90%_60%_at_100%_100%,rgba(194,164,252,0.18),transparent_70%)",
+  "radial-gradient(90%_55%_at_50%_100%,rgba(194,164,252,0.16),transparent_70%)",
+  "radial-gradient(110%_70%_at_100%_100%,rgba(194,164,252,0.4),transparent_65%)",
 ];
 
 /**

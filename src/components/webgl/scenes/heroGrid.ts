@@ -237,7 +237,7 @@ export function createHeroGrid(opts: HeroGridOptions = {}): SceneModule {
   camera.position.set(CAM.x, CAM.y, CAM.z);
   camera.lookAt(LOOK.x, LOOK.y, LOOK.z);
 
-  const accent = new Color(opts.color ?? "#00ffc2");
+  const accent = new Color(opts.color ?? "#C2A4FC");
   const reveal = { value: 0 };
   const floorUniforms = {
     uTime: { value: 0 },

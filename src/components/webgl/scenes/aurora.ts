@@ -27,7 +27,7 @@ export interface AuroraOptions {
  * mist.
  */
 
-const FOG = new Color("#07140f");
+const FOG = new Color("#0b0714");
 
 /* ----------------------------------------------------------------- terrain */
 
@@ -270,7 +270,7 @@ export function createAurora(_opts: AuroraOptions = {}): SceneModule {
   camera.position.set(CAM.x, CAM.y, CAM.z);
   camera.lookAt(LOOK.x, LOOK.y, LOOK.z);
 
-  const glow = new Color("#1fd38f");
+  const glow = new Color("#C2A4FC");
   const time = { value: 0 };
   const reveal = { value: 0 };
   const pixelRatio = { value: 1 };
@@ -348,8 +348,8 @@ export function createAurora(_opts: AuroraOptions = {}): SceneModule {
             uTime: time,
             uSeed: { value: c.seed },
             uIntensity: { value: 0 },
-            uColorA: { value: new Color("#3ee6a6") },
-            uColorB: { value: new Color("#0d5a45") },
+            uColorA: { value: new Color("#D4BFFF") },
+            uColorB: { value: new Color("#3a2d6b") },
           },
           vertexShader: auroraVert,
           fragmentShader: auroraFrag,

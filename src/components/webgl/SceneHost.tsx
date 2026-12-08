@@ -31,15 +31,15 @@ const FALLBACK_GRADIENT: Record<SceneName, string> = {
   heroGrid:
     "#fff",
   heroTerrain:
-    "radial-gradient(ellipse 80% 55% at 50% 100%, rgba(0,255,194,0.22), transparent 70%), #fff",
+    "radial-gradient(ellipse 80% 55% at 50% 100%, rgba(194,164,252,0.22), transparent 70%), #fff",
   pointSphere:
-    "radial-gradient(circle at 50% 50%, rgba(0,255,194,0.18), transparent 45%), #000",
+    "radial-gradient(circle at 50% 50%, rgba(194,164,252,0.18), transparent 45%), #000",
   aurora:
-    "radial-gradient(ellipse 90% 45% at 50% 30%, rgba(31,211,143,0.28), transparent 70%), linear-gradient(#04100c, #020806)",
+    "radial-gradient(ellipse 90% 45% at 50% 30%, rgba(194,164,252,0.28), transparent 70%), linear-gradient(#0a0618, #050308)",
   globe:
-    "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 38%, rgba(0,255,194,0.22) 41%, transparent 52%), #000",
+    "radial-gradient(circle at 50% 50%, rgba(0,0,0,0.9) 38%, rgba(194,164,252,0.22) 41%, transparent 52%), #000",
   flowField:
-    "radial-gradient(ellipse 70% 30% at 50% 50%, rgba(31,211,143,0.18), transparent 70%), #010403",
+    "radial-gradient(ellipse 70% 30% at 50% 50%, rgba(194,164,252,0.18), transparent 70%), #020104",
 };
 
 const subscribeNoop = () => () => {};

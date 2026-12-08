@@ -262,7 +262,7 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
   const camera = new PerspectiveCamera(35, 1, 0.1, 100);
   camera.position.set(0, 0, 4.1);
 
-  const accent = new Color(opts.color ?? "#00ffc2");
+  const accent = new Color(opts.color ?? "#C2A4FC");
   const time = { value: 0 };
   const reveal = { value: 0 };
   const pixelRatio = { value: 1 };

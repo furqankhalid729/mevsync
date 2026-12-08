@@ -17,7 +17,7 @@ export function TeamCarousel({ people }: { people: Person[] }) {
           key={m.name}
           className="w-[62vw] max-w-[260px] shrink-0 snap-start transition-[filter,opacity] duration-(--duration-card) md:w-[22vw]"
         >
-          <div className="relative aspect-[3/4.4] overflow-hidden rounded-md bg-[#0b1a14]">
+          <div className="relative aspect-[3/4.4] overflow-hidden rounded-md bg-[#120b22]">
             <Image
               src={m.image.src}
               alt={m.image.alt}
@@ -25,10 +25,10 @@ export function TeamCarousel({ people }: { people: Person[] }) {
               sizes="260px"
               className="object-cover grayscale"
             />
-            <div aria-hidden className="absolute inset-0 bg-[#0d6b51] mix-blend-color" />
+            <div aria-hidden className="absolute inset-0 bg-[#4a2f7a] mix-blend-color" />
             <div
               aria-hidden
-              className="absolute inset-0 bg-[radial-gradient(90%_60%_at_80%_0%,rgba(0,255,194,0.25),transparent_70%)]"
+              className="absolute inset-0 bg-[radial-gradient(90%_60%_at_80%_0%,rgba(194,164,252,0.25),transparent_70%)]"
             />
             <span className="absolute right-3 bottom-3 rounded-sm bg-white/15 px-2 py-1 text-caption leading-none font-bold text-white/85 uppercase backdrop-blur-sm">
               {m.role}

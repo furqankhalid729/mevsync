@@ -4,11 +4,11 @@
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
 
   /* Brand (placeholder palette, swappable in the rebrand phase) */
-  --color-accent: #00ffc2;
-  --color-accent-muted: #20e7b7;
-  --color-accent-teal: #32b293;
-  --color-accent-sage: #70aa97;
-  --color-accent-dark: #00634b;
+  --color-accent: #C2A4FC;
+  --color-accent-muted: #C2A4FC;
+  --color-accent-teal: #8f6fd0;
+  --color-accent-sage: #a79bd0;
+  --color-accent-dark: #5b3fa6;
   --color-accent-pink: #e61e66;
   --color-ink-navy: #080c21;
   --color-tint-cream: #fdfdf9;

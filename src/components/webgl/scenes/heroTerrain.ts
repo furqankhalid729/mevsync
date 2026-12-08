@@ -34,7 +34,7 @@ export function createHeroTerrain(opts: HeroTerrainOptions = {}): SceneModule {
   camera.position.set(0, 3.6, 8.5);
   camera.lookAt(0, 0, -2);
 
-  const color = new Color(opts.color ?? "#00ffc2").multiplyScalar(0.62);
+  const color = new Color(opts.color ?? "#C2A4FC").multiplyScalar(0.62);
   const uniforms = {
     uTime: { value: 0 },
     uMouse: { value: new Vector2(999, 999) },

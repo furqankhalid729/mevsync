@@ -30,7 +30,7 @@ export function StatementScene({ data }: { data: DisplayText }) {
         ) : null}
         <RevealText
           as="h2"
-          className={`text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px] ${aurora ? "[text-shadow:0_0_40px_rgba(0,255,194,0.25)]" : ""}`}
+          className={`text-display-xl w-full text-balance lg:text-[164px] lg:leading-[136px] ${aurora ? "[text-shadow:0_0_40px_rgba(194,164,252,0.25)]" : ""}`}
         >
           {data.title}
           <span className="text-accent">.</span>

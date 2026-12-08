@@ -16,7 +16,7 @@ export function ProgramTiles({ programs }: { programs: Program[] }) {
           <div className="group flex flex-col gap-4 text-white">
             <div
               aria-hidden
-              className="relative grid aspect-[2/3] place-items-center overflow-hidden rounded-md bg-[#04120d] [background-image:radial-gradient(120%_70%_at_20%_0%,rgba(31,211,143,0.38),transparent_60%),radial-gradient(90%_60%_at_90%_100%,rgba(0,99,75,0.55),transparent_70%)]"
+              className="relative grid aspect-[2/3] place-items-center overflow-hidden rounded-md bg-[#0b0718] [background-image:radial-gradient(120%_70%_at_20%_0%,rgba(194,164,252,0.38),transparent_60%),radial-gradient(90%_60%_at_90%_100%,rgba(123,79,196,0.55),transparent_70%)]"
             >
               <span className="text-[clamp(4rem,7vw,7rem)] leading-none font-medium tracking-[-0.05em] transition-transform duration-(--duration-card) ease-(--ease-default) group-hover:scale-110 motion-reduce:transition-none">
                 {p.title.charAt(0)}

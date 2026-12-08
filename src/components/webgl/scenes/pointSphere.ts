@@ -31,7 +31,7 @@ export function createPointSphere(opts: PointSphereOptions = {}): SceneModule {
     uMouse: { value: new Vector2(0, 0) },
     uScroll: { value: 0 },
     uReveal: { value: 0 },
-    uColor: { value: new Color(opts.color ?? "#00ffc2") },
+    uColor: { value: new Color(opts.color ?? "#C2A4FC") },
     uPixelRatio: { value: 1 },
     uSize: { value: 2.4 },
   };

@@ -2,7 +2,7 @@ import { SceneHost } from "@/components/webgl";
 import { RevealText } from "@/components/motion/RevealText";
 import { CtaLink } from "@/components/motion/CtaLink";
 
-const glow = "[text-shadow:0_0_36px_rgba(0,255,194,0.28)]";
+const glow = "[text-shadow:0_0_36px_rgba(194,164,252,0.28)]";
 
 /**
  * Impact hero: "Empower brands" above a huge dotted globe, "globally." set
