@@ -68,18 +68,21 @@ export const voices: Voice[] = testimonials.map((t, i) => ({
   avatar: pic(`mevsync-voice-${i + 1}`, 160, 160, ""),
 }));
 
-const office = (city: string, seeds: string[]): { label: string; images: Img[] } => ({
+const office = (city: string, nums: number[]): { label: string; images: Img[] } => ({
   label: city,
-  images: seeds.map((seed, i) =>
-    pic(`office-${seed}`, 1200, 1000, `Placeholder photo ${i + 1} of the ${city} office`),
-  ),
+  images: nums.map((num, i) => ({
+    src: `/assets/office/${num}.jpg`,
+    alt: `The MEVSYNC ${city} studio, photo ${i + 1}`,
+    width: 1600,
+    height: 1067,
+  })),
 });
 
-/** MEVSYNC offices (placeholder photos). */
+/** MEVSYNC offices — real studio photos in public/assets/office, split evenly. */
 export const studios = [
-  office("Dubai", ["d1", "d2", "d3", "d4", "d5"]),
-  office("Islamabad", ["i1", "i2", "i3", "i4", "i5"]),
-  office("Cape Town", ["c1", "c2", "c3", "c4", "c5"]),
+  office("Dubai", [1, 2, 3, 4]),
+  office("Islamabad", [5, 6, 7, 8]),
+  office("Cape Town", [9, 10, 11]),
 ];
 
 /** Text under the office photos (home, impact, contact). */
