@@ -41,6 +41,21 @@ export interface WorkCard {
   videoSrc?: string;
 }
 
+/** A single project page (/impact/[slug]), built from a CRM case study. */
+export interface CaseStudyDetail {
+  slug: string;
+  title: string;
+  tag: string;
+  client: string;
+  industry: string;
+  location: string;
+  year?: number;
+  excerpt: string;
+  cover: Img;
+  gallery: Img[];
+  testimonial?: { quote: string; author: string; role: string };
+}
+
 export interface InsightCard {
   slug: string;
   title: string;

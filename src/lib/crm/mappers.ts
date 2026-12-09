@@ -1,4 +1,4 @@
-import type { Img, InsightCard, MarqueeItem, WorkCard } from "@/types/content";
+import type { CaseStudyDetail, Img, InsightCard, MarqueeItem, WorkCard } from "@/types/content";
 import type { Service } from "@/content/pages/services";
 import type { ServiceDetail } from "@/content/pages/serviceDetails";
 import type { FaqGroup } from "@/content/pages/faqs";
@@ -49,6 +49,32 @@ export function toWorkCard(c: CrmCaseStudy): WorkCard | null {
 
 export const toWorkCards = (list: CrmCaseStudy[], limit?: number) =>
   list.map(toWorkCard).filter((c): c is WorkCard => c !== null).slice(0, limit);
+
+/** Full project page for /impact/[slug]. */
+export function toCaseStudyDetail(c: CrmCaseStudy): CaseStudyDetail | null {
+  const cover = toImg(c.coverImage, c.title);
+  if (!cover) return null;
+  const t = c.testimonial;
+  return {
+    slug: c.slug,
+    title: c.title,
+    tag: tagOf(c),
+    client: c.clientName || c.title,
+    industry: c.subtitle || c.clientIndustry || "",
+    location: c.clientLocation ?? "",
+    year: c.projectYear ?? undefined,
+    excerpt: c.excerpt ?? "",
+    cover,
+    gallery: imgs(c.gallery ?? [], c.title),
+    testimonial: t
+      ? {
+          quote: t.quote,
+          author: t.authorName,
+          role: [t.authorTitle, t.authorCompany].filter(Boolean).join(", "),
+        }
+      : undefined,
+  };
+}
 
 /** Client names for the logo row. */
 export const toClients = (list: CrmCaseStudy[]): MarqueeItem[] =>

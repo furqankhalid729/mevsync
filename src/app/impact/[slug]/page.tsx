@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { CaseStudyDetailView } from "@/components/pages/CaseStudyDetailView";
+import { getCaseStudies } from "@/lib/crm/queries";
+import { toCaseStudyDetail, toWorkCards } from "@/lib/crm/mappers";
+
+interface Props {
+  params: Promise<{ slug: string }>;
+}
+
+// One page per case study in the CRM; any other slug hits notFound() below.
+// (dynamicParams isn't allowed with cacheComponents.)
+export async function generateStaticParams() {
+  const caseStudies = await getCaseStudies();
+  return caseStudies.map((c) => ({ slug: c.slug }));
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const c = (await getCaseStudies()).find((s) => s.slug === slug);
+  if (!c) return {};
+  const client = c.clientName || c.title;
+  return {
+    title: `${client} | MEVSYNC`,
+    description: c.excerpt ?? undefined,
+  };
+}
+
+export default async function CaseStudyPage({ params }: Props) {
+  const { slug } = await params;
+  const caseStudies = await getCaseStudies();
+  const crm = caseStudies.find((c) => c.slug === slug);
+  if (!crm) notFound();
+
+  const study = toCaseStudyDetail(crm);
+  if (!study) notFound();
+
+  const more = toWorkCards(
+    caseStudies.filter((c) => c.slug !== slug),
+    4,
+  );
+
+  return <CaseStudyDetailView study={study} more={more} />;
+}

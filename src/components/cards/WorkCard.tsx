@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { ParallaxImage } from "@/components/motion/ParallaxImage";
 import type { WorkCard as WorkCardData } from "@/types/content";
 
@@ -18,7 +19,9 @@ export function WorkCard({ card, size = "md" }: { card: WorkCardData; size?: "md
   const stop = () => video.current?.pause();
 
   return (
-    <article
+    <Link
+      href={`/impact/${card.slug}`}
+      aria-label={`View project: ${card.client}`}
       onPointerEnter={play}
       onPointerLeave={stop}
       onFocus={play}
@@ -66,6 +69,6 @@ export function WorkCard({ card, size = "md" }: { card: WorkCardData; size?: "md
         </h3>
         <p className={sm ? "text-body-xs leading-[1.4] text-white" : "text-body-md text-white"}>{card.summary}</p>
       </div>
-    </article>
+    </Link>
   );
 }
