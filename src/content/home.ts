@@ -110,11 +110,57 @@ interface HomeData {
   clients: MarqueeItem[];
   /** Project cards, from the CRM case studies. */
   work: WorkCard[];
-  /** Article cards, from the CRM blogs. */
-  insights: InsightCard[];
 }
 
-export function buildHome({ clients, work, insights }: HomeData): Slice[] {
+/** Insights row — hardcoded with local assets in public/assets (not the CRM). */
+const insights: InsightCard[] = [
+  {
+    slug: "standing-out-starts-before-design",
+    title: "Standing out starts before the design does",
+    category: "Strategy",
+    image: {
+      src: "/assets/1.jpg",
+      alt: "A single highlighted chess queen standing among rows of black pawns",
+      width: 1200,
+      height: 1800,
+    },
+  },
+  {
+    slug: "your-website-is-the-brand",
+    title: "Your website is the brand, not just a page",
+    category: "Brand",
+    image: {
+      src: "/assets/3.jpg",
+      alt: "A person holding a laptop showing the MEVSYNC website",
+      width: 1200,
+      height: 1800,
+    },
+  },
+  {
+    slug: "cut-through-the-noise",
+    title: "Cut through the noise instead of adding to it",
+    category: "Marketing",
+    image: {
+      src: "/assets/10.jpg",
+      alt: "A single balloon rising above a pile of megaphones",
+      width: 1200,
+      height: 1800,
+    },
+  },
+  {
+    slug: "momentum-beats-perfection",
+    title: "Momentum beats perfection once you start shipping",
+    category: "Growth",
+    image: {
+      src: "/assets/18.jpg",
+      alt: "A small boat moving forward, leaving a wake behind it",
+      width: 1200,
+      height: 1800,
+    },
+  },
+];
+
+export function buildHome({ clients, work }: HomeData): Slice[] {
   const slices: (Slice | false)[] = [
     {
       type: "display_text",
