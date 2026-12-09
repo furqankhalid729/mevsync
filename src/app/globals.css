@@ -227,3 +227,21 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Progress ring on the active slideshow dot (PeopleGallery office sliders).
+   Fills over the slide duration; the duration is set inline per slider. */
+@keyframes dot-progress {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.dot-progress {
+  stroke-dasharray: 1;
+  animation-name: dot-progress;
+  animation-duration: 4200ms;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

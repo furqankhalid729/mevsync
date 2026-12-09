@@ -76,24 +76,48 @@ function LocationSlider({ location, offset }: { location: Location; offset: numb
         />
       ))}
 
-      <div className="absolute bottom-6 left-6 flex gap-1">
-        {location.images.map((img, i) => (
-          <button
-            key={img.src}
-            type="button"
-            aria-label={`Show photo ${i + 1} of ${n}`}
-            aria-current={i === index ? "true" : undefined}
-            onClick={() => setIndex(i)}
-            className="grid size-6 place-items-center"
-          >
-            <span
-              className={cn(
-                "size-2 rounded-full transition-colors duration-300",
-                i === index ? "bg-white" : "bg-white/45 hover:bg-white/80",
+      <div className="absolute bottom-6 left-6 flex items-center gap-1.5">
+        {location.images.map((img, i) => {
+          const active = i === index;
+          return (
+            <button
+              key={img.src}
+              type="button"
+              aria-label={`Show photo ${i + 1} of ${n}`}
+              aria-current={active ? "true" : undefined}
+              onClick={() => setIndex(i)}
+              className="grid size-6 place-items-center"
+            >
+              {active ? (
+                <span className="relative grid size-5 place-items-center">
+                  <svg viewBox="0 0 20 20" className="absolute inset-0 size-5 -rotate-90">
+                    <circle cx="10" cy="10" r="8.5" fill="none" stroke="rgba(255,255,255,0.3)" strokeWidth="1.6" />
+                    {!reduced && n > 1 ? (
+                      <circle
+                        key={`${index}-${visible}`}
+                        cx="10"
+                        cy="10"
+                        r="8.5"
+                        fill="none"
+                        stroke="var(--color-accent)"
+                        strokeWidth="1.6"
+                        strokeLinecap="round"
+                        pathLength={1}
+                        className="dot-progress"
+                        style={{ animationDuration: `${SLIDE_MS + offset}ms` }}
+                      />
+                    ) : (
+                      <circle cx="10" cy="10" r="8.5" fill="none" stroke="var(--color-accent)" strokeWidth="1.6" />
+                    )}
+                  </svg>
+                  <span className="size-1.5 rounded-full bg-white" />
+                </span>
+              ) : (
+                <span className="size-2 rounded-full bg-white/45 transition-colors duration-300 hover:bg-white/80" />
               )}
-            />
-          </button>
-        ))}
+            </button>
+          );
+        })}
       </div>
 
       {location.href ? (
