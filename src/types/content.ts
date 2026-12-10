@@ -28,6 +28,8 @@ export interface MarqueeItem {
   /** Big figure shown above the label (stats variant). */
   value?: string;
   href?: string;
+  /** Brand logo image (client marquee). Falls back to a glyph + wordmark. */
+  logo?: Img;
 }
 
 export interface WorkCard {

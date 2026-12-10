@@ -109,11 +109,29 @@ export const awards: MarqueeItem[] = [
 ];
 
 interface HomeData {
-  /** Client names, from the CRM case studies. */
-  clients: MarqueeItem[];
   /** Project cards, from the CRM case studies. */
   work: WorkCard[];
 }
+
+/** Client logos — real brand marks in public/brand (not the CRM).
+    Dimensions are the trimmed (tight) sizes so each logo fits its box evenly. */
+const brand = (label: string, file: string, w: number, h: number): MarqueeItem => ({
+  label,
+  logo: { src: `/brand/${file}.png`, alt: label, width: w, height: h },
+});
+
+export const clients: MarqueeItem[] = [
+  brand("ICONAF", "iconaf", 184, 52),
+  brand("OmniGig", "omnigig-black", 184, 41),
+  brand("P3 People", "p3-black", 184, 131),
+  brand("Duralux", "duralux-black", 184, 32),
+  brand("Beyond the Farm Gates", "beyond-the-farm-gates", 184, 79),
+  brand("Hayaat Group", "hayaat-group", 184, 17),
+  brand("Never Liked", "never-liked", 183, 36),
+  brand("Prison of Memories", "prison-of-memories", 184, 20),
+  brand("TaskApp", "taskapp", 184, 42),
+  brand("Wahfy", "wahfy", 184, 40),
+];
 
 /** Insights row — hardcoded with local assets in public/assets (not the CRM). */
 const insights: InsightCard[] = [
@@ -163,7 +181,7 @@ const insights: InsightCard[] = [
   },
 ];
 
-export function buildHome({ clients, work }: HomeData): Slice[] {
+export function buildHome({ work }: HomeData): Slice[] {
   const slices: (Slice | false)[] = [
     {
       type: "display_text",

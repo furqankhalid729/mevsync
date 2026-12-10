@@ -10,11 +10,11 @@ import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { awards, officesBody, studios, voices } from "@/content/home";
+import { awards, clients, officesBody, studios, voices } from "@/content/home";
 import { impactCards } from "@/content/pages/impact";
 import { team } from "@/content/pages/team";
 import { getCaseStudies } from "@/lib/crm/queries";
-import { toClients, toWorkCards } from "@/lib/crm/mappers";
+import { toWorkCards } from "@/lib/crm/mappers";
 
 export const metadata: Metadata = {
   title: "Impact",
@@ -33,7 +33,7 @@ export default async function ImpactPage() {
         <LogoMarquee
           tone="dark"
           title="The ambitious brands we help move forward."
-          items={toClients(caseStudies)}
+          items={clients}
         />
       </div>
 

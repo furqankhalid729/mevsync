@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Marquee } from "@/components/motion/Marquee";
@@ -37,7 +38,17 @@ export const wordmark = [
 ];
 
 function Logo({ item, i, dark }: { item: MarqueeItem; i: number; dark?: boolean }) {
-  const inner = (
+  const inner = item.logo ? (
+    <span className="flex h-10 w-[160px] items-center justify-center">
+      <Image
+        src={item.logo.src}
+        alt={item.label}
+        width={item.logo.width}
+        height={item.logo.height}
+        className={`h-auto w-auto max-h-full max-w-full object-contain ${dark ? "invert" : ""}`}
+      />
+    </span>
+  ) : (
     <span className={`flex items-center gap-2 text-[17px] leading-none whitespace-nowrap ${dark ? "text-white" : "text-black"}`}>
       {glyphs[i % glyphs.length]}
       <span className={wordmark[i % wordmark.length]}>{item.label}</span>
