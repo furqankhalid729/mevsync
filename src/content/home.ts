@@ -100,12 +100,12 @@ export const stats: MarqueeItem[] = [
 
 // PLACEHOLDER: not MEVSYNC data. Replace with real recognition or remove the row.
 export const awards: MarqueeItem[] = [
-  { label: "Design Awards", value: "12" },
-  { label: "Web Honors", value: "8" },
-  { label: "Brand Prize", value: "21" },
-  { label: "Craft Guild", value: "5" },
-  { label: "Digital Medal", value: "14" },
-  { label: "Studio of the Year", value: "3" },
+  { label: "Design Awards" },
+  { label: "Web Honors" },
+  { label: "Brand Prize" },
+  { label: "Craft Guild" },
+  { label: "Digital Medal" },
+  { label: "Studio of the Year" },
 ];
 
 interface HomeData {
