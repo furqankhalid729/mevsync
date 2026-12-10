@@ -133,6 +133,20 @@ export const clients: MarqueeItem[] = [
   brand("Wahfy", "wahfy", 184, 40),
 ];
 
+/** Shared section headings — one source of truth so the reusable strips read
+    identically on every page (home, services, impact). */
+export const clientsTitle = "Our clients. The ambitious businesses we help move forward.";
+export const statsTitle =
+  "100+ projects across 15 industries, with 30+ specialists and 5 years of delivery.";
+export const awardsTitle = "Recognised by the industry. 60+ awards and counting.";
+
+/** The Work card grid, shared by the home and services pages. */
+export const workSection = {
+  title: "Work",
+  subtitle: "What we build.",
+  cta: { label: "All projects", href: "/impact" },
+} as const;
+
 /** Insights row — hardcoded with local assets in public/assets (not the CRM). */
 const insights: InsightCard[] = [
   {
@@ -196,7 +210,7 @@ export function buildHome({ work }: HomeData): Slice[] {
     clients.length > 0 && {
       type: "marquee",
       variant: "logos",
-      title: "Our clients. The ambitious businesses we help move forward.",
+      title: clientsTitle,
       items: clients,
     },
     {
@@ -212,7 +226,7 @@ export function buildHome({ work }: HomeData): Slice[] {
     {
       type: "marquee",
       variant: "stats",
-      title: "100+ projects across 15 industries, with 30+ specialists and 5 years of delivery.",
+      title: statsTitle,
       items: stats,
     },
     {
@@ -229,16 +243,16 @@ export function buildHome({ work }: HomeData): Slice[] {
     {
       type: "marquee",
       variant: "awards",
-      title: "Recognised by the industry. 60+ awards and counting.",
+      title: awardsTitle,
       items: awards,
     },
     { type: "scroll_anchor", id: "work" },
     work.length > 0 && {
       type: "card_grid",
-      title: "Work",
-      subtitle: "What we build.",
+      title: workSection.title,
+      subtitle: workSection.subtitle,
       cards: work,
-      cta: { label: "All projects", href: "/impact" },
+      cta: workSection.cta,
     },
     {
       type: "display_text",

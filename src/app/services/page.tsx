@@ -8,9 +8,9 @@ import { ServiceCards } from "@/components/pages/ServiceCards";
 import { ProgramTiles } from "@/components/pages/ProgramTiles";
 import { CtaLink } from "@/components/motion/CtaLink";
 import { programs } from "@/content/pages/programs";
-import { stats } from "@/content/home";
+import { clients, clientsTitle, stats, statsTitle, workSection } from "@/content/home";
 import { getCaseStudies, getServices } from "@/lib/crm/queries";
-import { toClients, toService, toWorkCards } from "@/lib/crm/mappers";
+import { toService, toWorkCards } from "@/lib/crm/mappers";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -27,8 +27,7 @@ const featuredPrograms = ["foundation", "digital-reset", "global-launch", "inves
 export default async function ServicesPage() {
   const [crmServices, caseStudies] = await Promise.all([getServices(), getCaseStudies()]);
   const services = crmServices.map(toService);
-  const workCards = toWorkCards(caseStudies, 8);
-  const clients = toClients(caseStudies);
+  const workCards = toWorkCards(caseStudies, 6);
 
   return (
     <div data-header-theme="dark" className="bg-black text-white">
@@ -61,21 +60,19 @@ export default async function ServicesPage() {
       </section>
 
       {clients.length ? (
-        <LogoMarquee tone="dark" title="The ambitious brands we help move forward." items={clients} />
+        <LogoMarquee tone="dark" title={clientsTitle} items={clients} />
       ) : null}
 
       {workCards.length ? (
         <WorkGrid
-          title="Work"
-          subtitle="What we build."
-          intro="Websites, stores, platforms and brands made to solve different business challenges."
+          title={workSection.title}
+          subtitle={workSection.subtitle}
           cards={workCards}
-          cta={{ label: "See our impact", href: "/impact" }}
-          columns={4}
+          cta={workSection.cta}
         />
       ) : null}
 
-      <StatsMarquee tone="dark" title="100+ projects across 15 industries, with 30+ specialists and 5 years of delivery." items={stats} />
+      <StatsMarquee tone="dark" title={statsTitle} items={stats} />
 
       {/* Programs */}
       <section aria-labelledby="programs-heading" className="content-container py-24 md:py-32">

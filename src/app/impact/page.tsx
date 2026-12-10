@@ -10,7 +10,7 @@ import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
-import { awards, clients, officesBody, studios, voices } from "@/content/home";
+import { awards, awardsTitle, clients, clientsTitle, officesBody, studios, voices } from "@/content/home";
 import { impactCards } from "@/content/pages/impact";
 import { team } from "@/content/pages/team";
 import { getCaseStudies } from "@/lib/crm/queries";
@@ -32,7 +32,7 @@ export default async function ImpactPage() {
       <div data-header-theme="dark" className="bg-black py-10">
         <LogoMarquee
           tone="dark"
-          title="The ambitious brands we help move forward."
+          title={clientsTitle}
           items={clients}
         />
       </div>
@@ -62,7 +62,7 @@ export default async function ImpactPage() {
       />
 
       <div data-header-theme="dark" className="bg-black py-10">
-        <AwardsMarquee title="Recognised by the industry. 20+ awards and counting." items={awards} />
+        <AwardsMarquee title={awardsTitle} items={awards} />
       </div>
 
       <WorkGrid
