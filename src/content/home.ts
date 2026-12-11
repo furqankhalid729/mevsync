@@ -201,7 +201,7 @@ export function buildHome({ work }: HomeData): Slice[] {
       type: "display_text",
       variant: "hero",
       data: {
-        title: "Drive what's next",
+        title: "Nothing Moves Forward in Isolation",
         body: "We help ambitious businesses turn bold ideas into digital experiences. MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.",
         cta: { label: "Book a free call", href: "/contact" },
         scene: "heroGrid",
