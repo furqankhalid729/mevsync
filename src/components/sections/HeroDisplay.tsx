@@ -1,6 +1,7 @@
 import { SceneHost } from "@/components/webgl";
 import { RevealText } from "@/components/motion/RevealText";
 import { CtaLink } from "@/components/motion/CtaLink";
+import { HeroClocks } from "@/components/sections/HeroClocks";
 import type { DisplayText } from "@/types/content";
 
 /**
@@ -18,6 +19,9 @@ export function HeroDisplay({ data, size = "xl" }: { data: DisplayText; size?: "
       <div aria-hidden className="space-h-lg" />
       <div className="content-container max-w-(--layout-header-max)">
         <div className="relative w-full py-[80px]">
+          {size === "xl" ? (
+            <HeroClocks className="absolute top-1/2 left-0 z-1 hidden -translate-y-1/2 flex-col gap-7 lg:flex" />
+          ) : null}
           {data.scene ? (
             <SceneHost
               scene={data.scene}
