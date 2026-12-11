@@ -9,6 +9,9 @@ import { Logo } from "./Logo";
 
 const FOCUSABLE = "a[href], button:not([disabled])";
 
+// Nav links plus the primary CTA, numbered together like the reference menu.
+const menuLinks = [...navItems, navCta];
+
 interface MobileMenuProps {
   open: boolean;
   onClose: () => void;
@@ -125,31 +128,27 @@ export function MobileMenu({ open, onClose }: MobileMenuProps) {
         </button>
       </div>
 
-      <nav aria-label="Mobile" className="mt-16 flex-1 overflow-y-auto">
-        <ul className="flex flex-col gap-2">
-          {navItems.map((item) => (
+      <nav aria-label="Menu" className="flex flex-1 items-center justify-center">
+        <ul className="flex flex-col gap-1 md:gap-2">
+          {menuLinks.map((item, i) => (
             <li key={item.href} className="overflow-hidden">
               <a
                 data-menu-item
                 href={item.href}
                 onClick={onClose}
-                className="block text-heading-xl"
+                className="group flex items-start gap-4 text-heading-xl uppercase leading-[0.95] md:gap-7"
               >
-                {item.label}
+                <span className="mt-[0.5em] text-body-xs font-medium tabular-nums text-white/40 transition-colors duration-(--duration-fast) group-hover:text-accent">
+                  ({String(i + 1).padStart(2, "0")})
+                </span>
+                <span className="relative inline-block transition-transform duration-(--duration-default) ease-(--ease-default) group-hover:translate-x-2 motion-reduce:transition-none">
+                  {item.label}
+                </span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-
-      <a
-        data-menu-item
-        href={navCta.href}
-        onClick={onClose}
-        className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-accent px-6 py-3 text-body-xs font-medium uppercase text-black"
-      >
-        {navCta.label} <span aria-hidden="true">→</span>
-      </a>
     </div>
   );
 }

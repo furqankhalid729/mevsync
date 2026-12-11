@@ -18,6 +18,8 @@ export function Header() {
   const menuOpenRef = useRef(false);
   const [theme, setTheme] = useState<"light" | "dark">("light");
   const [menuOpen, setMenuOpen] = useState(false);
+  // Once the centre nav has slid away, surface the Menu button on desktop too.
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     menuOpenRef.current = menuOpen;
@@ -56,7 +58,9 @@ export function Header() {
         // once the page is scrolled back to the top of the hero.
         onUpdate: (self) => {
           if (menuOpenRef.current) return;
-          toggle(self.scroll() > 120);
+          const past = self.scroll() > 120;
+          toggle(past);
+          setScrolled(past);
         },
       });
     },
@@ -150,7 +154,7 @@ export function Header() {
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
               onClick={() => setMenuOpen(true)}
-              className="text-body-xs font-medium uppercase lg:hidden"
+              className={`text-body-xs font-medium uppercase ${scrolled ? "lg:inline" : "lg:hidden"}`}
             >
               Menu
             </button>
