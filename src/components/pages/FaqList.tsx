@@ -61,7 +61,7 @@ export function FaqList({
                           ? cn("font-bold", dark ? "text-white" : "text-black")
                           : dark
                             ? "text-white/55 hover:text-white"
-                            : "text-gray-500 hover:text-black",
+                            : "text-gray-700 hover:text-black",
                       )}
                     >
                       <span>
@@ -84,7 +84,7 @@ export function FaqList({
                             ? cn("rotate-45", dark ? "text-white" : "text-black")
                             : dark
                               ? "text-white/40 group-hover:text-white"
-                              : "text-gray-400 group-hover:text-black",
+                              : "text-gray-600 group-hover:text-black",
                         )}
                       >
                         +
