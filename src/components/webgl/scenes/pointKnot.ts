@@ -1,7 +1,6 @@
 import {
   BufferAttribute,
   BufferGeometry,
-  Color,
   NormalBlending,
   PerspectiveCamera,
   Points,
@@ -18,7 +17,7 @@ export interface PointKnotOptions {
   color?: string;
 }
 
-const BASE_COUNT = 52000;
+const BASE_COUNT = 62000;
 const TWO_PI = Math.PI * 2;
 
 // (p, q) torus knot — p=2, q=3 gives the classic three-lobed woven look.
@@ -46,13 +45,16 @@ export function createPointKnot(opts: PointKnotOptions = {}): SceneModule {
   const camera = new PerspectiveCamera(40, 1, 0.1, 50);
   camera.position.set(0, 0, 9);
 
+  // Half-extent of the knot along z, used by the shader for depth fade.
+  const extentZ = R * 1.5 + TUBE;
+
   const uniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
     uReveal: { value: 0 },
-    uColor: { value: new Color(opts.color ?? "#161616") },
     uPixelRatio: { value: 1 },
-    uSize: { value: 2.3 },
+    uSize: { value: 2.9 },
+    uExtentZ: { value: extentZ },
   };
 
   const mouse = new Vector2(0, 0);
@@ -145,7 +147,7 @@ export function createPointKnot(opts: PointKnotOptions = {}): SceneModule {
 
     resize(w, h, dpr) {
       uniforms.uPixelRatio.value = dpr;
-      uniforms.uSize.value = Math.min(3.0, Math.max(1.5, (2.3 * h) / 900));
+      uniforms.uSize.value = Math.min(3.6, Math.max(2.0, (2.9 * h) / 900));
       const aspect = w / h;
       camera.position.z = aspect < 1 ? 9 + (1 - aspect) * 6 : 9;
     },
