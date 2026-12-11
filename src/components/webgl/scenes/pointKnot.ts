@@ -18,14 +18,14 @@ export interface PointKnotOptions {
   color?: string;
 }
 
-const BASE_COUNT = 36000;
+const BASE_COUNT = 52000;
 const TWO_PI = Math.PI * 2;
 
 // (p, q) torus knot — p=2, q=3 gives the classic three-lobed woven look.
 const P = 2;
 const Q = 3;
-const R = 2.05; // overall scale of the knot
-const TUBE = 0.4; // tube (ring) thickness
+const R = 1.62; // overall scale of the knot (smaller = shorter / more compact)
+const TUBE = 0.34; // tube (ring) thickness
 
 /** Point on the knot's centre curve at parameter u (0..2π·P). */
 function centre(u: number, out: Vector3): Vector3 {
