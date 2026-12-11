@@ -16,7 +16,7 @@ export interface DisplayText {
   body?: string;
   cta?: Link;
   /** Optional WebGL backdrop (hero / statement). */
-  scene?: "heroGrid" | "heroTerrain" | "pointSphere" | "aurora" | "flowField" | "globe";
+  scene?: "heroGrid" | "heroTerrain" | "pointSphere" | "pointKnot" | "aurora" | "flowField" | "globe";
   /** Showreel poster / still. */
   image?: Img;
   /** Optional video source; plays muted while in view. */
