@@ -13,9 +13,10 @@ import {
   Scene,
   ShaderMaterial,
   SphereGeometry,
+  Vector3,
 } from "three";
 import gsap from "gsap";
-import type { SceneInitContext, SceneModule, SceneUpdateState } from "../engine";
+import type { SceneInitContext, SceneLabel, SceneModule, SceneUpdateState } from "../engine";
 import { snoise3 } from "../shaders/noise";
 
 export interface GlobeOptions {
@@ -226,25 +227,31 @@ const starFrag = /* glsl */ `
   }
 `;
 
-// Placeholder pin locations (lat, lon in degrees); they only need to land
-// on the procedural continents' side of the globe, not on real cities.
-const PINS: [number, number][] = [
-  [38, -20],
-  [12, 8],
-  [-14, 30],
-  [46, 40],
-  [24, 62],
-  [-30, -8],
+// The cities each pin marks (lat, lon in degrees) and the label shown above it.
+// The procedural continents are noise, not a real map, so the pins won't sit on
+// their painted landmasses — that's fine; they read as a global network.
+interface Pin {
+  label: string;
+  lat: number;
+  lon: number;
+}
+const PINS: Pin[] = [
+  { label: "Dubai", lat: 25.2, lon: 55.3 },
+  { label: "Islamabad", lat: 33.7, lon: 73.1 },
+  { label: "Cape Town", lat: -33.9, lon: 18.4 },
+  { label: "London", lat: 51.5, lon: -0.1 },
+  { label: "New York", lat: 40.7, lon: -74.0 },
+  { label: "Singapore", lat: 1.35, lon: 103.8 },
 ];
 
-// Pin order the links travel in: 1 -> 2 -> 3 ... and back to the start.
+// Order the links travel in, by pin index: a loop around the network.
 const LINKS: [number, number][] = [
-  [0, 1],
-  [1, 3],
-  [3, 4],
-  [4, 2],
-  [2, 5],
-  [5, 0],
+  [4, 3], // New York -> London
+  [3, 0], // London -> Dubai
+  [0, 1], // Dubai -> Islamabad
+  [1, 5], // Islamabad -> Singapore
+  [5, 2], // Singapore -> Cape Town
+  [2, 4], // Cape Town -> New York
 ];
 const LINK_STEP = 1.35; // seconds between link starts
 const LINK_DRAW = 1.1; // seconds for one link to draw
@@ -271,6 +278,16 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
   let spin = 0;
   let revealTween: gsap.core.Tween | null = null;
 
+  // Label projection: pin positions in globe space, the screen-space labels the
+  // host draws, the host's CSS size, and scratch vectors reused each frame.
+  const pinLocal = PINS.map((p) => new Vector3(...fromLatLon(p.lat, p.lon, 1.01)));
+  const labels: SceneLabel[] = PINS.map((p) => ({ text: p.label, x: 0, y: 0, opacity: 0 }));
+  let viewW = 1;
+  let viewH = 1;
+  const tmp = new Vector3();
+  const nrm = new Vector3();
+  const camDir = new Vector3();
+
   const additive = {
     blending: AdditiveBlending,
     depthWrite: false,
@@ -284,6 +301,7 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
     camera,
     clearColor: 0x000000,
     depth: false,
+    labels,
     post: {
       bloom: { intensity: 1.0, threshold: 0.1, smoothing: 0.5, radius: 0.75 },
       vignette: { offset: 0.35, darkness: 0.45 },
@@ -372,8 +390,8 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
       // Pulsing pins.
       const pp = new Float32Array(PINS.length * 3);
       const ps = new Float32Array(PINS.length);
-      PINS.forEach(([lat, lon], i) => {
-        const [x, y, z] = fromLatLon(lat, lon, 1.01);
+      PINS.forEach((p, i) => {
+        const [x, y, z] = fromLatLon(p.lat, p.lon, 1.01);
         pp[i * 3] = x;
         pp[i * 3 + 1] = y;
         pp[i * 3 + 2] = z;
@@ -415,8 +433,8 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
       const arcStart: number[] = [];
       const arcIndex: number[] = [];
       LINKS.forEach(([from, to], li) => {
-        const A = fromLatLon(PINS[from][0], PINS[from][1], 1);
-        const B = fromLatLon(PINS[to][0], PINS[to][1], 1);
+        const A = fromLatLon(PINS[from].lat, PINS[from].lon, 1);
+        const B = fromLatLon(PINS[to].lat, PINS[to].lon, 1);
         const omega = Math.acos(Math.min(1, Math.max(-1, A[0] * B[0] + A[1] * B[1] + A[2] * B[2])));
         const lift = 0.05 + 0.3 * (omega / Math.PI);
         const base = arcPos.length / 3;
@@ -460,8 +478,10 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
       revealTween = gsap.to(reveal, { value: 1, duration: 2.2, ease: "power2.out", delay: 0.15 });
     },
 
-    resize(_w, _h, dpr) {
+    resize(w, h, dpr) {
       pixelRatio.value = dpr;
+      viewW = Math.max(w, 1);
+      viewH = Math.max(h, 1);
     },
 
     update(dt, state: SceneUpdateState) {
@@ -474,6 +494,23 @@ export function createGlobe(opts: GlobeOptions = {}): SceneModule {
       spin += dt * 0.045;
       globe.rotation.y = -0.6 + spin + state.progress * 1.4 + pointer.x * 0.25;
       globe.rotation.x = 0.32 - pointer.y * 0.15;
+
+      // Re-project each city pin to screen space so the host can place its label.
+      globe.updateMatrixWorld(true);
+      camera.updateMatrixWorld();
+      for (let i = 0; i < pinLocal.length; i++) {
+        tmp.copy(pinLocal[i]).applyMatrix4(globe.matrixWorld);
+        nrm.copy(tmp).normalize();
+        camDir.copy(camera.position).sub(tmp).normalize();
+        // How squarely the pin faces the camera: 1 dead centre, 0 at the limb.
+        const facing = nrm.dot(camDir);
+        tmp.project(camera);
+        const l = labels[i];
+        l.x = (tmp.x * 0.5 + 0.5) * viewW;
+        l.y = (-tmp.y * 0.5 + 0.5) * viewH;
+        const front = Math.min(1, Math.max(0, (facing - 0.12) / 0.3));
+        l.opacity = front * reveal.value;
+      }
     },
 
     dispose() {

@@ -64,6 +64,17 @@ export interface SceneUpdateState {
   progress: number;
 }
 
+/** A screen-projected caption the host draws as HTML over the canvas. */
+export interface SceneLabel {
+  /** Caption text. */
+  text: string;
+  /** Position in CSS pixels, relative to the host's top-left corner. */
+  x: number;
+  y: number;
+  /** 0..1 — fades out as its anchor turns to the far side of the scene. */
+  opacity: number;
+}
+
 export interface SceneModule {
   id: string;
   scene: Scene;
@@ -72,6 +83,8 @@ export interface SceneModule {
   /** Solid geometry (e.g. terrain) needs a depth buffer; line/point scenes don't. */
   depth?: boolean;
   post: PostConfig;
+  /** Labels the scene re-projects to screen space each frame, for the host to draw. */
+  labels?: SceneLabel[];
   init(ctx: SceneInitContext): Promise<void> | void;
   resize(w: number, h: number, dpr: number): void;
   update(dt: number, state: SceneUpdateState): void;
@@ -83,6 +96,8 @@ export interface SceneHandle {
   /** x/y in host NDC (-1..1, y up). */
   setPointer(x: number, y: number): void;
   resize(width: number, height: number): void;
+  /** The scene's labels at their current screen positions (empty if it has none). */
+  getLabels(): SceneLabel[];
   dispose(): void;
 }
 
@@ -288,6 +303,9 @@ async function register(
     },
     setPointer(x, y) {
       entry.mouse.set(x, y);
+    },
+    getLabels() {
+      return mod.labels ?? [];
     },
     resize(width, height) {
       if (disposed || width < 1 || height < 1) return;

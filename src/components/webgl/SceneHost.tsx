@@ -56,9 +56,12 @@ export function useQualityTier(): QualityTier | null {
 export default function SceneHost({ scene, className, poster, color }: SceneHostProps) {
   const hostRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const labelRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const tier = useQualityTier();
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // Captions some scenes (the globe) project to screen space; empty otherwise.
+  const [labelTexts, setLabelTexts] = useState<string[]>([]);
 
   const enabled = tier !== null && tier !== "none";
 
@@ -93,6 +96,8 @@ export default function SceneHost({ scene, className, poster, color }: SceneHost
         handle = h;
         handle.setVisible(visible);
         if (lastW > 0) handle.resize(lastW, lastH);
+        const initial = h.getLabels();
+        if (initial.length > 0) setLabelTexts(initial.map((l) => l.text));
         setReady(true);
       } catch (err) {
         console.warn("[webgl] scene failed, using fallback", err);
@@ -130,14 +135,34 @@ export default function SceneHost({ scene, className, poster, color }: SceneHost
     };
     window.addEventListener("pointermove", onPointer, { passive: true });
 
+    // Move the HTML labels to their projected positions each frame. Cheap: a
+    // handful of transform writes, no React re-render, and a no-op without labels.
+    let raf = 0;
+    const positionLabels = () => {
+      raf = requestAnimationFrame(positionLabels);
+      if (!handle) return;
+      const labels = handle.getLabels();
+      for (let i = 0; i < labels.length; i++) {
+        const el = labelRefs.current[i];
+        if (!el) continue;
+        const l = labels[i];
+        el.style.opacity = visible ? l.opacity.toFixed(3) : "0";
+        el.style.transform = `translate(${Math.round(l.x)}px, ${Math.round(l.y)}px) translate(-50%, -150%)`;
+      }
+    };
+    raf = requestAnimationFrame(positionLabels);
+
     return () => {
       cancelled = true;
+      cancelAnimationFrame(raf);
       io.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onPointer);
       handle?.dispose();
       handle = null;
+      labelRefs.current = [];
       setReady(false);
+      setLabelTexts([]);
     };
   }, [enabled, tier, scene, color]);
 
@@ -169,6 +194,24 @@ export default function SceneHost({ scene, className, poster, color }: SceneHost
           showCanvas ? "opacity-100" : "opacity-0"
         }`}
       />
+      {/* City labels, pinned over the canvas and moved each frame by the effect above. */}
+      {labelTexts.length > 0 ? (
+        <div className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+          {labelTexts.map((text, i) => (
+            <span
+              key={`${text}-${i}`}
+              ref={(el) => {
+                labelRefs.current[i] = el;
+              }}
+              className="absolute top-0 left-0 flex items-center gap-1.5 text-caption whitespace-nowrap text-white/85 tracking-[0.08em] uppercase will-change-transform"
+              style={{ opacity: 0, textShadow: "0 1px 8px rgba(0,0,0,0.8)" }}
+            >
+              <span aria-hidden className="size-1 rounded-full bg-accent" />
+              {text}
+            </span>
+          ))}
+        </div>
+      ) : null}
     </div>
   );
 }
