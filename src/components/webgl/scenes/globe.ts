@@ -242,16 +242,20 @@ const PINS: Pin[] = [
   { label: "London", lat: 51.5, lon: -0.1 },
   { label: "New York", lat: 40.7, lon: -74.0 },
   { label: "Singapore", lat: 1.35, lon: 103.8 },
+  { label: "São Paulo", lat: -23.55, lon: -46.63 },
+  { label: "Lagos", lat: 6.52, lon: 3.38 },
 ];
 
 // Order the links travel in, by pin index: a loop around the network.
 const LINKS: [number, number][] = [
   [4, 3], // New York -> London
-  [3, 0], // London -> Dubai
+  [3, 7], // London -> Lagos
+  [7, 0], // Lagos -> Dubai
   [0, 1], // Dubai -> Islamabad
   [1, 5], // Islamabad -> Singapore
   [5, 2], // Singapore -> Cape Town
-  [2, 4], // Cape Town -> New York
+  [2, 6], // Cape Town -> São Paulo
+  [6, 4], // São Paulo -> New York
 ];
 const LINK_STEP = 1.35; // seconds between link starts
 const LINK_DRAW = 1.1; // seconds for one link to draw
