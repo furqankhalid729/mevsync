@@ -8,6 +8,7 @@ import { snoise3 } from "./noise";
  *     each crossing you can tell which strand is in front (the over/under weave);
  *   - lighting: a directional term shades each dot from near-black (underside)
  *     to mid-grey (lit top), giving every strand a rounded, tube-like gradient.
+ * The pointer scatters nearby points outward and they settle back when it leaves.
  */
 export const knotVert = /* glsl */ `
 uniform float uTime;
@@ -16,6 +17,9 @@ uniform float uReveal;
 uniform float uPixelRatio;
 uniform float uSize;
 uniform float uExtentZ;
+uniform vec2 uMouse;
+uniform float uMouseStr;
+uniform float uRadius;
 
 attribute vec3 aNormal;
 attribute float aSeed;
@@ -34,7 +38,19 @@ void main() {
   p *= mix(0.8, 1.0, uReveal);
 
   vec4 world = modelMatrix * vec4(p, 1.0);
-  vec4 mv = modelViewMatrix * vec4(p, 1.0);
+
+  // Pointer scatter: points near the cursor are pushed away (outward in the
+  // view plane, plus a per-point chaotic kick); influence falls to zero with
+  // distance, so points the cursor is not near stay put and settle back.
+  float md = distance(world.xy, uMouse);
+  float infl = smoothstep(uRadius, 0.0, md) * uMouseStr;
+  vec2 away = md > 1e-4 ? normalize(world.xy - uMouse) : vec2(0.0);
+  vec3 scatter = vec3(away * 0.8, 0.0);
+  scatter += aNormal * (aSeed - 0.5) * 1.1;
+  scatter.z += (aSeed - 0.5) * 0.8;
+  world.xyz += scatter * infl;
+
+  vec4 mv = viewMatrix * world;
 
   float size = uSize * (0.55 + 0.9 * aSeed);
   gl_PointSize = max(1.0, size * uPixelRatio * (9.0 / -mv.z));

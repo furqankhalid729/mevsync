@@ -55,9 +55,19 @@ export function createPointKnot(opts: PointKnotOptions = {}): SceneModule {
     uPixelRatio: { value: 1 },
     uSize: { value: 2.9 },
     uExtentZ: { value: extentZ },
+    // Cursor in the knot's world xy, how strongly it scatters, and its reach.
+    uMouse: { value: new Vector2(999, 999) },
+    uMouseStr: { value: 0 },
+    uRadius: { value: 1.4 },
   };
 
   const mouse = new Vector2(0, 0);
+  const prevMouse = new Vector2(0, 0);
+  let seenPointer = false;
+  let active = 0; // eased 0..1 presence, so the scatter never fires before the first move
+  let aspect = 1;
+  let camZ = 9;
+  const halfFovTan = Math.tan((40 * Math.PI) / 180 / 2);
   let points: Points | null = null;
   let revealTween: gsap.core.Tween | null = null;
 
@@ -148,17 +158,31 @@ export function createPointKnot(opts: PointKnotOptions = {}): SceneModule {
     resize(w, h, dpr) {
       uniforms.uPixelRatio.value = dpr;
       uniforms.uSize.value = Math.min(3.6, Math.max(2.0, (2.9 * h) / 900));
-      const aspect = w / h;
+      aspect = w / h;
       camera.position.z = aspect < 1 ? 9 + (1 - aspect) * 6 : 9;
+      camZ = camera.position.z;
     },
 
     update(dt, state: SceneUpdateState) {
       uniforms.uTime.value = state.time;
       uniforms.uScroll.value = state.progress;
 
+      // Ignore the (0,0) default until the pointer actually moves, so the knot
+      // is not born scattered at its centre.
+      if (state.mouse.x !== prevMouse.x || state.mouse.y !== prevMouse.y) {
+        seenPointer = true;
+        prevMouse.copy(state.mouse);
+      }
+
       const k = 1 - Math.exp(-dt * 4);
       mouse.x += (state.mouse.x - mouse.x) * k;
       mouse.y += (state.mouse.y - mouse.y) * k;
+      active += ((seenPointer ? 1 : 0) - active) * (1 - Math.exp(-dt * 5));
+
+      // Map the normalised cursor into the knot's world xy at the z=0 plane.
+      const halfH = halfFovTan * camZ;
+      uniforms.uMouse.value.set(mouse.x * halfH * aspect, mouse.y * halfH);
+      uniforms.uMouseStr.value = active;
 
       if (points) {
         points.rotation.y += dt * 0.12 + mouse.x * dt * 0.25;
