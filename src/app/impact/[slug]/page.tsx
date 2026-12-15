@@ -5,6 +5,7 @@ import { getCaseStudies } from "@/lib/crm/queries";
 import { toCaseStudyDetail, toWorkCards } from "@/lib/crm/mappers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, caseStudySchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -22,10 +23,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const c = (await getCaseStudies()).find((s) => s.slug === slug);
   if (!c) return {};
   const client = c.clientName || c.title;
-  return {
+  return buildMetadata({
     title: `${client} | MEVSYNC`,
-    description: c.excerpt ?? undefined,
-  };
+    description: c.excerpt ?? c.subtitle ?? `A ${c.clientIndustry ?? "project"} MEVSYNC delivered for ${client}.`,
+    path: `/impact/${slug}`,
+    absolute: true,
+    type: "article",
+  });
 }
 
 export default async function CaseStudyPage({ params }: Props) {

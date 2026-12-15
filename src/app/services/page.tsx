@@ -13,12 +13,14 @@ import { getCaseStudies, getServices } from "@/lib/crm/queries";
 import { toService, toWorkCards } from "@/lib/crm/mappers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, servicesCollectionSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Services",
   description:
     "Web design, software, AI and automation, branding, marketing, cloud and eCommerce: one MEVSYNC team for every digital challenge.",
-};
+  path: "/services",
+});
 
 
 // Same four programs, in the order the reference grid shows them.

@@ -6,6 +6,7 @@ import { toImg, toService, toServiceDetail, toWorkCards } from "@/lib/crm/mapper
 import type { Img } from "@/types/content";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -40,10 +41,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const s = await getService(slug);
   if (!s) return {};
-  return {
-    title: { absolute: s.seo?.metaTitle ?? `${s.title} | MEVSYNC` },
-    description: s.seo?.metaDescription ?? s.shortDescription ?? undefined,
-  };
+  return buildMetadata({
+    title: s.seo?.metaTitle ?? `${s.title} | MEVSYNC`,
+    description:
+      s.seo?.metaDescription ??
+      s.shortDescription ??
+      `${s.title} by MEVSYNC — planned and built around your business goals.`,
+    path: `/services/${slug}`,
+    absolute: true,
+  });
 }
 
 export default async function ServiceDetailPage({ params }: Props) {

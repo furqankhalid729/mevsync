@@ -15,14 +15,31 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
+const SITE_DESCRIPTION =
+  "MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.";
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "MEVSYNC", template: "%s | MEVSYNC" },
-  description: "MEVSYNC builds websites, software, AI, brands, and stores for companies in the United States, the UAE, and the United Kingdom.",
+  description: SITE_DESCRIPTION,
   icons: {
     icon: "/favicon.jpg",
     shortcut: "/favicon.jpg",
     apple: "/favicon.jpg",
+  },
+  // Baseline for any page that doesn't set its own; most do via buildMetadata.
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "MEVSYNC",
+    title: "MEVSYNC",
+    description: SITE_DESCRIPTION,
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MEVSYNC",
+    description: SITE_DESCRIPTION,
   },
 };
 

@@ -10,12 +10,14 @@ import { toFaqGroups } from "@/lib/crm/mappers";
 import { team } from "@/content/pages/team";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "FAQs",
   description:
     "Answers to common questions about MEVSYNC and each of its services: web design, software, AI, branding, marketing, cloud and eCommerce.",
-};
+  path: "/faqs",
+});
 
 export default async function FaqsPage() {
   // General questions first, then one group per service from the CRM.

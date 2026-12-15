@@ -13,11 +13,13 @@ import { team } from "@/content/pages/team";
 import { officesBody, studios, voices } from "@/content/home";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, contactPageSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Contact",
   description: "Let's talk about what's next. Tell MEVSYNC what you want to build, improve or rethink.",
-};
+  path: "/contact",
+});
 
 /** Ways to reach MEVSYNC directly, from mevsync.com. */
 const channels = [

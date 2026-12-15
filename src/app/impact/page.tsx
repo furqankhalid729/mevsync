@@ -17,11 +17,13 @@ import { getCaseStudies } from "@/lib/crm/queries";
 import { toWorkCards } from "@/lib/crm/mappers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, impactCollectionSchema } from "@/lib/schema";
+import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildMetadata({
   title: "Impact",
-  description: "The results Mevsync delivers with ambitious brands: projects, outcomes and the people behind them.",
-};
+  description: "The results MEVSYNC delivers with ambitious brands: projects, outcomes and the people behind them.",
+  path: "/impact",
+});
 
 export default async function ImpactPage() {
   const caseStudies = await getCaseStudies();
