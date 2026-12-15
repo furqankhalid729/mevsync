@@ -11,6 +11,8 @@ import { programs } from "@/content/pages/programs";
 import { clients, clientsTitle, stats, statsTitle, workSection } from "@/content/home";
 import { getCaseStudies, getServices } from "@/lib/crm/queries";
 import { toService, toWorkCards } from "@/lib/crm/mappers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, servicesCollectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Services",
@@ -31,6 +33,15 @@ export default async function ServicesPage() {
 
   return (
     <div data-header-theme="dark" className="bg-black text-white">
+      <JsonLd
+        data={[
+          servicesCollectionSchema(crmServices),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+          ]),
+        ]}
+      />
       {/* Intro + the four services */}
       <section className="content-container pt-40 pb-24 md:pt-52 md:pb-32">
         <div className="mx-auto max-w-[820px] text-center">

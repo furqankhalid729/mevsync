@@ -15,6 +15,8 @@ import { impactCards } from "@/content/pages/impact";
 import { team } from "@/content/pages/team";
 import { getCaseStudies } from "@/lib/crm/queries";
 import { toWorkCards } from "@/lib/crm/mappers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, impactCollectionSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Impact",
@@ -27,6 +29,15 @@ export default async function ImpactPage() {
 
   return (
     <div className="bg-black text-white">
+      <JsonLd
+        data={[
+          impactCollectionSchema(caseStudies),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Impact", path: "/impact" },
+          ]),
+        ]}
+      />
       <ImpactHero />
 
       <div data-header-theme="dark" className="bg-black py-10">

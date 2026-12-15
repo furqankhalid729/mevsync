@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import { CaseStudyDetailView } from "@/components/pages/CaseStudyDetailView";
 import { getCaseStudies } from "@/lib/crm/queries";
 import { toCaseStudyDetail, toWorkCards } from "@/lib/crm/mappers";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, caseStudySchema } from "@/lib/schema";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -40,5 +42,19 @@ export default async function CaseStudyPage({ params }: Props) {
     4,
   );
 
-  return <CaseStudyDetailView study={study} more={more} />;
+  return (
+    <>
+      <JsonLd
+        data={[
+          caseStudySchema(crm),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Impact", path: "/impact" },
+            { name: crm.clientName || crm.title, path: `/impact/${slug}` },
+          ]),
+        ]}
+      />
+      <CaseStudyDetailView study={study} more={more} />
+    </>
+  );
 }

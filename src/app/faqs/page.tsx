@@ -8,6 +8,8 @@ import { generalFaqs } from "@/content/pages/faqs";
 import { getServices } from "@/lib/crm/queries";
 import { toFaqGroups } from "@/lib/crm/mappers";
 import { team } from "@/content/pages/team";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, faqPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "FAQs",
@@ -21,6 +23,15 @@ export default async function FaqsPage() {
 
   return (
     <>
+      <JsonLd
+        data={[
+          faqPageSchema(groups),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "FAQs", path: "/faqs" },
+          ]),
+        ]}
+      />
       {/* Light part: intro + grouped questions */}
       <div className="bg-white pt-40 pb-24 text-black md:pt-52 md:pb-32">
         <div className="content-container">

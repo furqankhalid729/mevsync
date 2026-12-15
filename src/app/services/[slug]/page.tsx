@@ -4,6 +4,8 @@ import { ServiceDetailView } from "@/components/pages/ServiceDetailView";
 import { getCaseStudies, getService, getServices } from "@/lib/crm/queries";
 import { toImg, toService, toServiceDetail, toWorkCards } from "@/lib/crm/mappers";
 import type { Img } from "@/types/content";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, serviceSchema } from "@/lib/schema";
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -63,11 +65,23 @@ export default async function ServiceDetailPage({ params }: Props) {
     .filter((i): i is Img => i !== null);
 
   return (
-    <ServiceDetailView
-      service={toService(crm, index)}
-      detail={toServiceDetail(crm, index, gallery)}
-      work={toWorkCards(crm.relatedCaseStudies ?? [], 4)}
-      others={others}
-    />
+    <>
+      <JsonLd
+        data={[
+          serviceSchema(crm),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Services", path: "/services" },
+            { name: crm.title, path: `/services/${slug}` },
+          ]),
+        ]}
+      />
+      <ServiceDetailView
+        service={toService(crm, index)}
+        detail={toServiceDetail(crm, index, gallery)}
+        work={toWorkCards(crm.relatedCaseStudies ?? [], 4)}
+        others={others}
+      />
+    </>
   );
 }

@@ -11,6 +11,8 @@ import { CtaLink } from "@/components/motion/CtaLink";
 import { generalFaqs, type Faq } from "@/content/pages/faqs";
 import { team } from "@/content/pages/team";
 import { officesBody, studios, voices } from "@/content/home";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { breadcrumbSchema, contactPageSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -39,6 +41,15 @@ const contactFaqs: Faq[] = PICKS.map((q) => generalFaqs.items.find((f) => f.q ==
 export default function ContactPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          contactPageSchema(),
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Contact", path: "/contact" },
+          ]),
+        ]}
+      />
       <HeroDisplay
         size="lg"
         data={{
