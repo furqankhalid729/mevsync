@@ -35,11 +35,13 @@ export const metadata: Metadata = {
     title: "MEVSYNC",
     description: SITE_DESCRIPTION,
     locale: "en_US",
+    images: [{ url: "/og.png", width: 1200, height: 630 }],
   },
   twitter: {
     card: "summary_large_image",
     title: "MEVSYNC",
     description: SITE_DESCRIPTION,
+    images: ["/og.png"],
   },
 };
 
