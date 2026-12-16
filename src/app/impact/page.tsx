@@ -8,12 +8,10 @@ import { PeopleGallery } from "@/components/sections/PeopleGallery";
 import { ImpactHero } from "@/components/pages/ImpactHero";
 import { PageIntro } from "@/components/pages/PageIntro";
 import { ImpactStatCards } from "@/components/pages/ImpactStatCards";
-import { ProcessSteps } from "@/components/pages/ProcessSteps";
 import { TeamCarousel } from "@/components/pages/TeamCarousel";
 import { CtaLink } from "@/components/motion/CtaLink";
 import { awards, awardsTitle, clients, clientsTitle, officesBody, studios, voices } from "@/content/home";
 import { impactCards } from "@/content/pages/impact";
-import { processSteps } from "@/content/pages/process";
 import { team } from "@/content/pages/team";
 import { getCaseStudies } from "@/lib/crm/queries";
 import { toWorkCards } from "@/lib/crm/mappers";
@@ -67,18 +65,6 @@ export default async function ImpactPage() {
         </div>
       </section>
 
-      <section
-        data-header-theme="dark"
-        aria-labelledby="process-heading"
-        className="content-container py-24 md:py-32"
-      >
-        <PageIntro id="process-heading" title="Process" subtitle="How we work.">
-          Every project moves through the same seven steps, from the first conversation to the growth
-          that follows launch.
-        </PageIntro>
-        <ProcessSteps steps={processSteps} />
-      </section>
-
       <StatementScene
         data={{
           title: "Ready to go further",
@@ -101,9 +87,9 @@ export default async function ImpactPage() {
 
       <section data-header-theme="dark" aria-labelledby="people-team-heading" className="bg-black py-24 md:py-32">
         <div className="content-container">
-          <PageIntro id="people-team-heading" title="People" subtitle="The team behind the work.">
-            Different perspectives, one shared way of working. Meet some of the people behind our
-            projects.
+          <PageIntro id="people-team-heading" title="Process" subtitle="How we work.">
+            Every project moves through the same seven steps, from the first conversation to the
+            growth that follows launch.
           </PageIntro>
         </div>
         <div className="mt-14 md:mt-20">

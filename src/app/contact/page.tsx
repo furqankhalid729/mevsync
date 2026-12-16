@@ -73,7 +73,7 @@ export default function ContactPage() {
         className="bg-black py-24 text-white md:py-32"
       >
         <div className="content-container">
-          <PageIntro id="contact-people-heading" title="People" subtitle="You'll hear from one of us." />
+          <PageIntro id="contact-people-heading" title="Process" subtitle="How we work." />
         </div>
         <div className="mt-14 md:mt-20">
           <TeamCarousel people={team} />

@@ -61,9 +61,8 @@ export default async function FaqsPage() {
         className="bg-black py-24 text-white md:py-32"
       >
         <div className="content-container">
-          <PageIntro id="faq-people-heading" title="People" subtitle="You'll hear from one of us.">
-            If you still have questions, get in touch. Someone from our team will help you define the
-            next step.
+          <PageIntro id="faq-people-heading" title="Process" subtitle="How we work.">
+            From the first conversation to the growth after launch, here is how every project moves.
           </PageIntro>
         </div>
         <div className="mt-14 md:mt-20">
