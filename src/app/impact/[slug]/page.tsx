@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CaseStudyDetailView } from "@/components/pages/CaseStudyDetailView";
 import { getCaseStudies } from "@/lib/crm/queries";
+import { getCaseStudyBody } from "@/lib/crm/case-study-detail";
 import { toCaseStudyDetail, toWorkCards } from "@/lib/crm/mappers";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, caseStudySchema } from "@/lib/schema";
@@ -41,6 +42,9 @@ export default async function CaseStudyPage({ params }: Props) {
   const study = toCaseStudyDetail(crm);
   if (!study) notFound();
 
+  // CRM-authored page-builder body (rendered by the isolated case-study module).
+  const content = await getCaseStudyBody(slug);
+
   const more = toWorkCards(
     caseStudies.filter((c) => c.slug !== slug),
     4,
@@ -58,7 +62,7 @@ export default async function CaseStudyPage({ params }: Props) {
           ]),
         ]}
       />
-      <CaseStudyDetailView study={study} more={more} />
+      <CaseStudyDetailView study={study} more={more} content={content} />
     </>
   );
 }

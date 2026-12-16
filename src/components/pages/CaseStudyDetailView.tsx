@@ -1,11 +1,51 @@
 import Image from "next/image";
 import { WorkGrid } from "@/components/sections/WorkGrid";
+import { BlockRenderer } from "@/components/case-study/BlockRenderer";
+import { RichText } from "@/components/case-study/RichText";
+import type { CaseStudyBody } from "@/lib/crm/case-study-detail";
 import type { CaseStudyDetail, Img, WorkCard } from "@/types/content";
 
 interface Props {
   study: CaseStudyDetail;
   /** Other projects shown under the page. */
   more: WorkCard[];
+  /** CRM page-builder body + legacy fallback fields. */
+  content?: CaseStudyBody;
+}
+
+/**
+ * The CRM-authored narrative: the page-builder `body` when present, otherwise
+ * the legacy challenge/solution/results HTML (doc §2.1). Rendered by the
+ * isolated case-study module, kept apart from this bespoke layout.
+ */
+function CaseStudyBodyContent({ content }: { content: CaseStudyBody }) {
+  if (content.body.length) return <BlockRenderer blocks={content.body} />;
+
+  const legacy = [
+    ["The challenge", content.challenge],
+    ["Our solution", content.solution],
+    ["The results", content.results],
+  ].filter(([, html]) => html?.trim()) as [string, string][];
+
+  if (!legacy.length) return null;
+
+  return (
+    <div className="pb-8 md:pb-12">
+      {legacy.map(([label, html]) => (
+        <section key={label} className="content-container py-10 md:py-14">
+          <div className="md:grid md:grid-cols-12 md:gap-8">
+            <div className="md:col-span-10 md:col-start-2">
+              <p className="text-body-xs mb-5 font-bold uppercase tracking-[0.04em]">
+                <span className="text-accent-dark">/ </span>
+                {label}
+              </p>
+              <RichText html={html} />
+            </div>
+          </div>
+        </section>
+      ))}
+    </div>
+  );
 }
 
 /** Animated GIFs can't be optimised by next/image, so serve them as-is. */
@@ -32,7 +72,7 @@ function Media({ img, priority }: { img: Img; priority?: boolean }) {
  * meta-flanked hero headline, full-width cover, an overview with a facts
  * column, then the project images stacked full width.
  */
-export function CaseStudyDetailView({ study, more }: Props) {
+export function CaseStudyDetailView({ study, more, content }: Props) {
   const facts = [
     ["Sector", study.tag],
     ["Location", study.location],
@@ -93,6 +133,8 @@ export function CaseStudyDetailView({ study, more }: Props) {
           </div>
         </div>
       </section>
+
+      {content ? <CaseStudyBodyContent content={content} /> : null}
 
       {study.gallery.length ? (
         <div className="space-y-6 pb-8 md:space-y-10 md:pb-12">
